@@ -11,6 +11,8 @@ Pull requests to master run the browser tests. Each push to master, including me
 
 ## Design guidelines
 
-Use Geist with a white canvas, near-black headings, slate body text and a single blue accent for actions and diagrams. Keep brand colors in the tool strip. Align the introduction and experience headings to the same left edge. Use 88% of the viewport up to 1140px, stacking sections at 760px. Keep paragraphs below 65 characters per line where possible. Pair charts with text equivalents and attribute results to their original role.
+Use DM Sans on warm white, with an evergreen introduction and amber for moving signals. Keep the header wordmark typographic. Use 88% of the viewport up to 1180px, stacking sections at 800px. Explain visualizations through text, hover, focus and touch. Respect reduced motion and keep a pause control available.
 
-Geist is distributed under the SIL Open Font License in assets/OFL.txt. Brand marks belong to their respective owners. The tool icons come from company favicons, Zapier (Salesforce and Wiza) and HubSpot Marketplace (Chorus.ai).
+Bectran results are self-reported. The cost chart uses the initial cost as a 100% baseline. Each flag represents a deal, independent of deal size. The combined MRR is distinct from generated pipeline.
+
+DM Sans is distributed under the SIL Open Font License in assets/dm-license.txt. Brand marks belong to their respective owners. The tool icons come from company favicons, Zapier (Salesforce and Wiza) and HubSpot Marketplace (Chorus.ai).
