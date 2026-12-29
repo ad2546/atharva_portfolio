@@ -1,6 +1,8 @@
 [
   {
     "slug": "gtm-analyst-funnel-audit",
+    "cover": "funnel",
+    "alt": "A golden stream joins a wider blue river in a green valley.",
     "date": "2026-12-29",
     "topic": "GTM analytics",
     "title": "Why a better conversion rate can hide a weaker funnel",
@@ -14,6 +16,8 @@
   },
   {
     "slug": "gtm-engineering-crm-retries",
+    "cover": "crm",
+    "alt": "A paper airplane loops toward a single mailbox in a meadow.",
     "date": "2026-12-29",
     "topic": "GTM engineering",
     "title": "How to retry a CRM sync without creating duplicate leads",
@@ -27,6 +31,8 @@
   },
   {
     "slug": "pipeline-forecast-calibration",
+    "cover": "forecast",
+    "alt": "A brass telescope overlooks layers of mist in a mountain valley.",
     "date": "2026-12-29",
     "topic": "Revenue operations",
     "title": "Can you trust the probabilities in a sales forecast?",
@@ -40,6 +46,8 @@
   },
   {
     "slug": "territory-planning-workload",
+    "cover": "territory",
+    "alt": "A winding road separates a flat orchard from steep terraced farmland.",
     "date": "2027-01-06",
     "topic": "Revenue operations",
     "title": "Equal account counts can make sales territories uneven",

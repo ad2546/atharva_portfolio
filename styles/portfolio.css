@@ -342,3 +342,12 @@ html,#human-view{scroll-padding-top:var(--nav-offset,112px)}
   .site-bar .identity{font-size:20px}
   .site-bar nav{gap:10px}
 }
+.note-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+.study .note-art{margin-top:32px}
+#blog .note-art{margin-bottom:18px}
+#blog .project{display:flow-root}
+@media(min-width:1050px){
+  #blog .project{display:grid;grid-template-columns:32% 1fr;column-gap:24px}
+  #blog .note-art{grid-row:1/3;margin:4px 0 12px;border-radius:12px}
+  #blog .project p{grid-column:1/-1}
+}

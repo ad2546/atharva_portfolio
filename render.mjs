@@ -26,7 +26,7 @@ function metadata(path, title, description, entity) {
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${escape(url(path))}">
-<meta property="og:image" content="${escape(url('assets/preview.png'))}">
+<meta property="og:image" content="${escape(entity.image || url('assets/preview.png'))}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
 }
@@ -35,7 +35,7 @@ const articles = JSON.parse(readFileSync('posts.json','utf8'))
   .filter(post => post.date <= today)
   .sort((a,b) => b.date.localeCompare(a.date));
 const dated = item => new Date(item.date).toLocaleDateString('en-US',{dateStyle:'medium',timeZone:'UTC'});
-const links = articles.map(item => `<a class="project" href="${item.slug}/"><time datetime="${item.date}">${dated(item)}</time><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></a>`).join('\n');
+const links = articles.map(item => `<a class="project" href="${item.slug}/"><img class="note-art" src="assets/blog/${item.cover}-small.jpg" width="560" height="315" alt="" decoding="async"><time datetime="${item.date}">${dated(item)}</time><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></a>`).join('\n');
 const home = readFileSync('index.html','utf8')
   .replace('<!-- metadata -->', metadata('', 'Atharva Deshmukh | GTM Analyst & GTM Engineer',
     'Explore Atharva Deshmukh’s portfolio in GTM analytics, CRM automation and applied AI. Read practical guides on funnel analysis, data quality and sales forecasting.',
@@ -186,7 +186,7 @@ for (const [index,item] of articles.entries()) {
   mkdirSync('dist/' + item.slug,{recursive:true});
   const next = articles[(index+1)%articles.length];
   const meta = metadata(item.slug+'/', item.title + ' | ' + profile.name,
-    item.summary, {'@type':'BlogPosting',headline:item.title,description:item.summary,author:person,datePublished:item.date,image:url('assets/preview.png')});
+    item.summary, {'@type':'BlogPosting',headline:item.title,description:item.summary,author:person,datePublished:item.date,image:url('assets/blog/'+item.cover+'.jpg')});
   publish(item.slug+'/', `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${meta}
@@ -195,6 +195,7 @@ ${meta}
 <main class="study"><article><a href="../#blog">← GTM field notes</a>
 <p>${escape(item.topic)} by <a href="../#about">Atharva Deshmukh</a> · <time datetime="${item.date}">${dated(item)}</time></p><h1>${escape(item.title)}</h1>
 <p>${escape(item.summary)}</p>
+<img class="note-art" width="1440" height="810" src="../assets/blog/${item.cover}.jpg" srcset="../assets/blog/${item.cover}-small.jpg 560w, ../assets/blog/${item.cover}.jpg 1440w" sizes="(max-width:818px) 88vw, 720px" alt="${escape(item.alt)}">
 ${item.sections.map(([q,a])=>`<h2>${escape(q)}</h2><p>${escape(a)}</p>`).join('\n')}
 </article><a href="../${next.slug}/">${escape(next.title)} →</a><p><a href="../competitor-brief/">Track your competitors here ↗</a></p></main></body></html>`,
     `# ${item.title}
