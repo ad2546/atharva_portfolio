@@ -1,6 +1,27 @@
 if (location.hash === '#brief') location.replace('competitor-brief/');
 const machine = document.querySelector('#machine');
 const pause = document.querySelector('#pause');
+let inView = true;
+const film = document.querySelector('.meadow-film');
+function updateFilm() {
+  if (!film) return;
+  if (document.hidden || !inView || document.body.classList.contains('paused') || document.documentElement.classList.contains('agent-open')) {
+    film.pause();
+    return;
+  }
+  if (!film.src) {
+    const mp4 = innerWidth <= 800 ? 'assets/meadow-small.mp4' : 'assets/meadow-loop.mp4';
+    film.src = film.canPlayType('video/mp4; codecs="avc1.42E01E"') ? mp4 : 'assets/meadow.webm';
+  }
+  film.muted = true;
+  film.play().catch(()=>{ /* The poster remains visible if playback is restricted. */ });
+}
+document.addEventListener('visibilitychange', updateFilm);
+new MutationObserver(updateFilm).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  updateFilm();
+}).observe(film);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setPaused(paused) {
@@ -9,10 +30,11 @@ function setPaused(paused) {
   document.querySelector("#flow-toggle").setAttribute("aria-label",paused ? "Play motion" : "Pause motion");
   if (paused) machine.pauseAnimations();
   else machine.unpauseAnimations();
+  updateFilm();
   pause.textContent = paused ? '▶' : 'Ⅱ';
   pause.setAttribute('aria-label', paused ? 'Play motion' : 'Pause motion');
 }
-setPaused(motion.matches);
+setPaused(motion.matches || !!navigator.connection?.saveData);
 motion.addEventListener('change', () => setPaused(motion.matches));
 pause.addEventListener('click', () => setPaused(!machine.animationsPaused()));
 document.querySelector("#flow-toggle").addEventListener("click", () => setPaused(!machine.animationsPaused()));

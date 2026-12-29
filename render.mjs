@@ -46,7 +46,7 @@ const backend = process.env.BACKEND_URL || '';
 const publicKey = process.env.PUBLIC_KEY || '';
 if ((backend || publicKey) && (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(backend) ||
     !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(publicKey))) throw Error('Expected Supabase URL and publishable key');
-const revisions = new Map(['styles/portfolio.css','mode.js','research.js','portfolio.js'].map(file =>
+const revisions = new Map(['styles/portfolio.css','mode.js','research.js','portfolio.js','listen.js'].map(file =>
   [file,createHash('sha256').update(readFileSync('dist/'+file)).digest('hex').slice(0,16)]));
 function publish(path, html, markdown) {
   if (backend) {
@@ -62,8 +62,8 @@ function publish(path, html, markdown) {
   write(path+'index.md',markdown.trim()+'\n');
   const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
   const navbar = `<div class="site-bar"><header>
-  <a class="identity" href="${prefix}#top">Atharva Deshmukh</a>
-  <nav aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a><a class="free-link" href="${prefix}competitor-brief/">Track <span>your </span>competitors<span> here</span> ↗</a></nav>
+  <a class="identity" href="${prefix}#top"><img width="34" height="34" alt="" src="${prefix}assets/mark.svg?v=2">Atharva Deshmukh</a>
+  <nav aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
   <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
 </header></div>`;
   const panel=`</div>
@@ -76,7 +76,7 @@ function publish(path, html, markdown) {
       <button aria-pressed="false" aria-controls="agent-view">Agent</button>
     </div>
     <script src="${prefix}mode.js"></script></body>`;
-  let page = html.replace('</head>',alt+'\n</head>')
+  let page = html.replace('assets/mark.svg"', 'assets/mark.svg?v=2"').replace('</head>',alt+'\n</head>')
     .replace(/<body[^>]*>/,match=>match+'<div id="human-view">'+navbar).replace('</body>',()=>panel);
   for (const [file,hash] of revisions) {
     const attr = file.endsWith('.css') ? 'href' : 'src';
@@ -166,6 +166,7 @@ Master’s in IT and analytics, Rochester Institute of Technology, 2025.
 - [Email](mailto:${profile.email})
 - [LinkedIn](${profile.profiles[0]})
 - [GitHub](${profile.profiles[1]})
+- [Download resume (PDF)](${url('assets/Atharva-Deshmukh-GTM.pdf')})
 - [Structured profile](${url('profile.json')})
 `);
 write('llms.txt',`# Atharva Deshmukh
@@ -194,6 +195,8 @@ ${meta}
 <body>
 <main class="study"><article><a href="../#blog">← GTM field notes</a>
 <p>${escape(item.topic)} by <a href="../#about">Atharva Deshmukh</a> · <time datetime="${item.date}">${dated(item)}</time></p><h1>${escape(item.title)}</h1>
+<div class="listen" hidden role="group" aria-label="Article narration"><button>Listen to article</button><button hidden>Stop</button><span></span></div>
+<script defer src="../listen.js"></script>
 <p>${escape(item.summary)}</p>
 <img class="note-art" width="1440" height="810" src="../assets/blog/${item.cover}.jpg" srcset="../assets/blog/${item.cover}-small.jpg 560w, ../assets/blog/${item.cover}.jpg 1440w" sizes="(max-width:818px) 88vw, 720px" alt="${escape(item.alt)}">
 ${item.sections.map(([q,a])=>`<h2>${escape(q)}</h2><p>${escape(a)}</p>`).join('\n')}

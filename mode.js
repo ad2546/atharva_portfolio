@@ -51,9 +51,15 @@ if (document.body.hasAttribute('data-count')) {
   panel.className='privacy-panel';
   panel.setAttribute('aria-label','Cookie preferences');
   panel.innerHTML='<strong>Help me improve this site</strong><p>Essential cookies remember your choice and restore your brief. Optional cookies link page visits, clicks and campaign tags to a random browser ID for 30 days. Form details stay separate.</p><div><button>Essential only</button><button>Allow analytics</button></div>';
+  if(document.body.id==='top' && !location.hash){
+    panel.classList.add('compact');
+    panel.querySelector('strong').textContent='Optional analytics';
+    panel.querySelector('p').textContent='Allow a 30-day browser ID to link visits, clicks and campaign tags?';
+  }
   const settings = document.createElement('button');
   settings.className='cookie-settings';
   settings.textContent='Cookie settings';
+  settings.setAttribute('aria-label','Cookie settings');
   document.querySelector('footer, #human-view > main')?.append(settings);
   document.body.append(panel);
   settings.onclick=()=>{ panel.hidden=false;panel.querySelector('button').focus(); };
@@ -82,7 +88,8 @@ if (document.body.hasAttribute('data-count')) {
     if (Object.keys(campaign).length) save('portfolioUTM',encodeURIComponent(JSON.stringify(campaign)));
     record('view','page');
   }
-  panel.hidden=['yes','no'].includes(read('portfolioChoice'));
+  panel.hidden=['yes','no'].includes(read('portfolioChoice')) ||
+    (document.body.id==='top' && !location.hash && innerHeight < 740 && innerWidth > innerHeight);
   if(read('portfolioChoice')==='yes') startTracking();
   panel.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
     panel.hidden=true;

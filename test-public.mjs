@@ -8,6 +8,7 @@ const get = async path => {
   return response.text();
 };
 assert.equal(await get('health'),'ok');
+assert.equal((await fetch(new URL('assets/Atharva-Deshmukh-GTM.pdf',base))).headers.get('content-type'),'application/pdf');
 const home = await get('');
 assert(home.includes('mailto:'+profile.email));
 assert(!home.includes('@rit.edu'));
