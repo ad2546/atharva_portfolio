@@ -58,6 +58,11 @@ function publish(path, html, markdown) {
   mkdirSync('dist/'+path,{recursive:true});
   write(path+'index.md',markdown.trim()+'\n');
   const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
+  const navbar = `<div class="site-bar"><header>
+  <a class="identity" href="${prefix}#top">Atharva Deshmukh</a>
+  <nav aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a><a class="free-link" href="${prefix}competitor-brief/">Track <span>your </span>competitors<span> here</span> ↗</a></nav>
+  <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
+</header></div>`;
   const panel=`</div>
     <section id="agent-view" inert aria-hidden="true" aria-label="Agent view">
       <div class="agent-inner"><div class="agent-actions"><a href="index.md">Raw Markdown ↗</a><button>Copy Markdown</button></div>
@@ -69,7 +74,7 @@ function publish(path, html, markdown) {
     </div>
     <script src="${prefix}mode.js"></script></body>`;
   write(path+'index.html',html.replace('</head>',alt+'\n</head>')
-    .replace(/<body[^>]*>/,match=>match+'<div id="human-view">').replace('</body>',()=>panel));
+    .replace(/<body[^>]*>/,match=>match+'<div id="human-view">'+navbar).replace('</body>',()=>panel));
 }
 const toolPath='competitor-brief/';
 const toolTitle='Free competitor brief for sales teams | Atharva Deshmukh';
@@ -178,7 +183,7 @@ for (const [index,item] of articles.entries()) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${meta}
 <link rel="stylesheet" href="../styles/portfolio.css"><link rel="icon" href="../assets/mark.svg"></head>
-<body><div class="cover"><header><a class="identity" href="../">Atharva Deshmukh</a><a class="contact" href="mailto:${profile.email}">Email me ↗</a></header></div>
+<body>
 <main class="study"><article><a href="../#blog">← GTM field notes</a>
 <p>${escape(item.topic)} by <a href="../#about">Atharva Deshmukh</a> · <time datetime="${item.date}">${dated(item)}</time></p><h1>${escape(item.title)}</h1>
 <p>${escape(item.summary)}</p>

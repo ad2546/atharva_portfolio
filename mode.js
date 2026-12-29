@@ -105,3 +105,16 @@ if (document.body.hasAttribute('data-count')) {
   });
   document.addEventListener('submit',()=>record('submit','competitor-brief'));
 }
+
+const siteBar=document.querySelector('.site-bar');
+function syncNavigation(){
+  siteBar.classList.toggle('scrolled',Math.max(window.scrollY,human.scrollTop)>12);
+}
+new ResizeObserver(()=>{
+  document.documentElement.style.setProperty('--nav-offset',(siteBar.offsetHeight+8)+'px');
+}).observe(siteBar);
+window.addEventListener('scroll',syncNavigation,{passive:true});
+human.addEventListener('scroll',syncNavigation,{passive:true});
+window.addEventListener('pageshow',syncNavigation);
+syncNavigation();
+window.addEventListener('resize',syncNavigation,{passive:true});
