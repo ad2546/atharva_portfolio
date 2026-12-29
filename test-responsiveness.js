@@ -12,6 +12,11 @@ async function test() {
       page.on('requestfailed', request => errors.push(request.url()));
       await page.goto(pathToFileURL('dist/index.html').href);
       await page.evaluate(() => document.fonts.ready);
+      const consent = page.getByRole('button', {name:'Essential only'});
+      if (await consent.isVisible()) {
+        await consent.click();
+        assert(!await page.locator('.privacy-panel').isVisible());
+      }
       assert.equal(await page.locator(".hero h1").textContent(), "GTM Analyst");
       assert.equal(await page.evaluate(() => document.querySelector("#experience").getBoundingClientRect().top), height);
       assert(await page.evaluate(() => {
@@ -38,6 +43,12 @@ async function test() {
       assert(!await page.isVisible('#tip'));
       await page.click('.primary');
       assert(page.url().endsWith('#experience'));
+      await page.waitForFunction(() => {
+        const bar = document.querySelector('.site-bar');
+        const offset = document.querySelector('#experience').getBoundingClientRect().top;
+        return bar.classList.contains('scrolled') && bar.getBoundingClientRect().top === 0 &&
+          Math.abs(offset - bar.offsetHeight - 8) < 2;
+      }, null, {timeout:5000});
       for (const panel of ['automation', 'research-view', 'funnel']) {
         await page.click('[aria-controls="' + panel + '"]');
         assert.equal(await page.locator('.case-view:visible').count(), 1);
