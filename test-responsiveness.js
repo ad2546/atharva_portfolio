@@ -29,6 +29,14 @@ async function test() {
       assert(page.url().endsWith('#experience'));
       if (process.env.PREVIEW) await page.screenshot({path: '/tmp/results-' + width + '.png'});
       assert.deepEqual(errors, []);
+      for (const link of await page.locator("#blog .project").all()) {
+        const article = await link.getAttribute("href");
+        await page.goto(pathToFileURL("dist/" + article + "index.html").href);
+        assert(await page.isVisible("article h1"));
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+        await page.goBack();
+      }
+      assert.deepEqual(errors, []);
       await page.close();
       console.log('Passed at ' + width + 'px');
     }

@@ -15,3 +15,11 @@ Use DM Sans on warm white, with an evergreen introduction and amber for moving s
 
 
 DM Sans is distributed under the SIL Open Font License in assets/dm-license.txt. Brand marks belong to their respective owners. The tool icons come from company favicons, Zapier (Salesforce and Wiza) and HubSpot Marketplace (Chorus.ai).
+
+## Publishing and hosting
+
+Edit profile.json, index.html and posts.json. Article slugs become public paths. Publication dates use UTC. The daily Actions build picks up scheduled articles. The source repository is public, including future articles. Only commit publishable material.
+
+Run `npm run build && npm start` with Node 22 or later. The server uses PORT (default 3000), serves the built site, and provides /health and /api/articles?q=crm. The Pages version includes a static profile.json, RSS feed and sitemap. Set SITE_URL before building to change the canonical origin. The default is the existing GitHub Pages URL.
+
+For Railway, connect the master branch with the repository root as the service directory. The Dockerfile runs the build at startup. Generate a public domain for the service. Leave SITE_URL unset for a mirror. If moving the primary site, configure the same SITE_URL on both hosts, including a trailing slash. Restart the Railway service for scheduled publication dates or deploy on the publication day. Submit sitemap.xml on the chosen canonical host in Search Console.

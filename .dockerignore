@@ -1,0 +1,15 @@
+*
+!build.sh
+!index.html
+!portfolio.js
+!profile.json
+!posts.json
+!render.mjs
+!server.mjs
+!styles/portfolio.css
+!assets/tools/*.png
+!assets/mark.svg
+!assets/cursor.svg
+!assets/preview.png
+!assets/dm.woff2
+!assets/dm-license.txt
