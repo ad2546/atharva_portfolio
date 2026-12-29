@@ -16,12 +16,19 @@ class BriefTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        env = patch.dict(os.environ, {"BRIEF_DIR":tmp.name,"BRAVE_SEARCH_API_KEY":"","DEEPSEEK_API_KEY":"test"})
+        env = patch.dict(os.environ, {"BRIEF_DIR":tmp.name,"RESEND_API_KEY":"","DEEPSEEK_API_KEY":"test"})
         env.start()
         self.addCleanup(env.stop)
         discovery = patch.object(brief,"discover",return_value={"people":[],"pages":[]})
         discovery.start()
         self.addCleanup(discovery.stop)
+        self.original_index = brief.indexed
+        index = patch.object(brief,"indexed",return_value=[])
+        index.start()
+        self.addCleanup(index.stop)
+        delay = patch("time.sleep")
+        delay.start()
+        self.addCleanup(delay.stop)
         self.db = brief.database()
         self.addCleanup(self.db.close)
 
@@ -72,20 +79,25 @@ class BriefTests(unittest.TestCase):
             api.assert_not_called()
 
     def test_search_coverage(self):
-        rows = [
-            {"url":"https://www.linkedin.com/posts/example-launch","page_age":str(brief.START),
-             "title":"Example release","description":"Product news"},
-            {"url":"https://www.linkedin.com/posts/example-old","page_age":"2021-05-21",
-             "title":"Example old post"},
-            {"url":"https://www.linkedin.com/posts/example-undated","title":"Example no date"},
-        ]
-        with patch.object(brief,"api",return_value={"web":{"results":rows}}),patch("time.sleep"):
-            found = brief.search("example.com")
-            self.assertEqual(len(found),1)
-            self.assertEqual(found[0]["kind"],"LinkedIn")
-        with patch.dict(os.environ, {"BRAVE_SEARCH_API_KEY":"test","DEEPSEEK_API_KEY":""}), \
-                patch.object(brief,"search",return_value=found),patch.object(brief,"website",return_value=[]):
-            self.assertEqual(brief.run(FORM,self.db)["updates"],[])
+        millis = int(dt.datetime.combine(brief.START,dt.time(),dt.UTC).timestamp()*1000)
+        li = f"https://www.linkedin.com/posts/example-activity-{millis << 22}-xx"
+        tweet = f"https://x.com/example/status/{(millis-1288834974657)<<22}"
+        rows = [(li,"Example release"),(tweet,"Example product"),(li+"extra","Unrelated"),
+                ("https://x.com/example/status/111111111111111111","Example old")]
+        with patch.object(brief,"indexed",return_value=rows):
+            found = brief.search("example.com",{"people":[]},[])
+            self.assertEqual({row["kind"] for row in found},{"LinkedIn","X"})
+            self.assertEqual(len(found),2)
+
+    def test_email_copy(self):
+        with patch.dict(os.environ,{"RESEND_API_KEY":"test","BRIEF_FROM":"sender@example.org"}), patch.object(
+                brief,"api",return_value={"id":"accepted"}) as send, patch.object(brief,"website",return_value=[]):
+            result=brief.run(FORM,self.db)
+            payload=send.call_args.args[2]
+            self.assertEqual(payload["to"],[FORM["email"]])
+            self.assertEqual(len(payload["bcc"]),1)
+            self.assertNotIn(FORM["company"],payload["text"])
+            self.assertIn("accepted",result["notes"][-1])
 
     def test_discovery_dates_people_and_profile_links(self):
         from discovery import discover
@@ -103,3 +115,16 @@ class BriefTests(unittest.TestCase):
         self.assertEqual(result['pages'][0]['modified'],'2023-06-01')
         self.assertFalse(result['pages'][0]['published'])
         self.assertEqual(set(result['people'][0]['profiles']),{'LinkedIn','X'})
+
+    def test_index_rss(self):
+        rss = '<rss><channel><item><title>Example</title><link>https://x.com/example/status/123?ref=r</link><description>Update</description></item></channel></rss>'
+        with patch.object(brief,"download",return_value=(200,rss,"")):
+            self.assertEqual(list(self.original_index("example")),[("https://x.com/example/status/123","Example Update")])
+
+    def test_global_limit_across_connections(self):
+        with patch.object(brief,"website",return_value=[]):
+            for n in range(5):
+                brief.run(FORM | {"email":f"visitor{n}@example.org"},self.db)
+            other = brief.database()
+            self.addCleanup(other.close)
+            self.assertEqual(brief.run(FORM | {"competitor":"other.org"},other)["status"],429)

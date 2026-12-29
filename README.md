@@ -36,9 +36,9 @@ sh local.sh
 
 Visit http://127.0.0.1:4173/competitor-brief/. Restart the server after changes. The public static build contains a fictional sample and never submits contact details. The local app binds to loopback. It saves consented submissions to .private/requests.sqlite3 on this Mac. Inspect them in a private terminal using `.venv/bin/python brief.py leads`. The database contains personal data in plain text. Keep it outside dist and delete records when no longer needed.
 
-Optional keys go in a private .env file in the project directory. Set DEEPSEEK_API_KEY for DeepSeek Flash summaries and BRAVE_SEARCH_API_KEY for public search discovery. Restart sh local.sh after setting keys. Never put these values into browser code or commit them. Without keys the app uses Scrapling to extract dated items from public website feeds and articles. Use the competitor’s domain, such as example.com. Searches use the seven complete UTC days before today. A missing result does not establish that a company posted nothing.
+Optional keys go in a private .env file. DEEPSEEK_API_KEY enables AI summaries. To enable one-time email delivery, configure RESEND_API_KEY and BRIEF_FROM with a verified sender address. Restart sh local.sh after changes. Resend sends the visitor a plain text report and copies the profile email by BCC. No emails are queued when delivery is disabled.
 
-Brave searches public indexed LinkedIn snippets without signing in to LinkedIn. Role attribution depends on available evidence and AI classification. Verify the source links before quoting a claim. One accepted request can use up to seven Brave searches and one DeepSeek call. Five accepted requests per UTC day share one SQLite quota. Failed upstream requests still count. Name, email and company are stored locally and excluded from provider payloads. No email is sent.
+Scrapling reads the company website and Bing RSS search results without a search key. Public LinkedIn and X coverage is incomplete. Results use dates derived from recognizable post IDs rather than the search feed refresh time. Mentions may be third-party posts. Always verify the author. One accepted competitor request includes website checks, up to five index lookups and at most one DeepSeek call. All visitors share five requests per UTC day in one SQLite database, including failed upstream attempts. Refreshes reuse the session. Keep this database persistent.
 
 Run `.venv/bin/python -m unittest test_brief` and `npm run build && npm test`. The standard Docker image serves the portfolio only. To host briefs later, include the Python worker, Python 3.12 dependencies and curl, set ENABLE_BRIEFS=1 and BRIEF_ORIGIN to the HTTPS origin, and mount a persistent private directory via BRIEF_DIR. Use one service replica with SQLite.
 
@@ -48,4 +48,10 @@ Open /competitor-brief/ to research a company. The server issues an opaque HTTP-
 
 The Node server supports Accept: text/markdown and every page links to its own index.md. The root llms.txt lists the public Markdown documents. Set SITE_URL when building for a different domain. The local launcher uses loopback links.
 
-LOCAL_COUNTS=1 enables anonymous aggregate counts in .private/traffic-YYYY-MM-DD.json. Counts include page requests, automatic tests, refreshes and link actions. They do not identify unique visitors or measure search position. Raw destinations, IPs, form values and query strings are not recorded by the counter.
+## Consent and campaign attribution
+
+LOCAL_COUNTS=1 enables the first-party consent panel and event endpoint on the Node server. Cookie settings in the footer lets visitors change their choice. After opt-in, a 30-day random browser ID links page views, click targets and form submission attempts to the most recent tagged visit. Browser IDs remain separate from leads. Visits can span multiple sessions and do not identify a person. Avoid personal details in campaign tags.
+
+Example campaign link: http://127.0.0.1:4173/?utm_source=linkedin&utm_medium=social&utm_campaign=gtm_roles&utm_content=bio
+
+Run `node traffic.mjs` privately to see campaigns, browser IDs and clicks. Raw events live in .private/events-YYYY-MM-DD.jsonl. Deleting cookies stops future tracking, while existing files remain until manually removed. Keep logs outside the public build. Static Pages has no event endpoint or live worker.

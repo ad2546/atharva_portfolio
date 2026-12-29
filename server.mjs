@@ -1,4 +1,4 @@
-import {enabled,count,track} from './counts.mjs';
+import {enabled,track} from './counts.mjs';
 import {renderSession,handleBrief} from "./brief-server.mjs";
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -21,10 +21,7 @@ const server = createServer((req,res) => {
     res.end(req.method==='HEAD' ? undefined : body);
   };
   if (req.url === "/api/brief" && process.env.ENABLE_BRIEFS === "1") return handleBrief(req,res);
-  if (enabled && req.method === 'POST' && req.url.startsWith('/events/')) {
-    if (req.headers['sec-fetch-site']==='same-origin') track(req.url);
-    return send(204,'');
-  }
+  if (req.method === "POST" && req.url === "/events") return track(req,res);
   if (!['GET','HEAD'].includes(req.method)) return send(405,'Method not allowed');
   let url;
   try { url = new URL(req.url, 'http://localhost'); }
@@ -37,7 +34,7 @@ const server = createServer((req,res) => {
     return send(200,JSON.stringify(results),'application/json');
   }
   if (files.has(path + '/index.html')) {
-    res.writeHead(308,{Location:path+'/'});
+    res.writeHead(308,{Location:path+'/'+url.search});
     return res.end();
   }
   const accept = req.headers.accept || '';
@@ -46,7 +43,6 @@ const server = createServer((req,res) => {
   const file = files.get(resource);
   if (path.endsWith('/')) res.setHeader('Vary','Accept');
   if (!file) return send(404,'Page not found');
-  if (req.method==='GET' && /\.(html|md)$/.test(resource)) count('view '+resource);
   if (resource.endsWith('.md')) res.setHeader('X-Robots-Tag','noindex');
   if (resource.endsWith('.html')) {
     let html=file.body.toString();

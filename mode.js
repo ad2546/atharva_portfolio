@@ -41,13 +41,60 @@ copy.onclick = async () => {
   }
   setTimeout(()=>copy.textContent='Copy Markdown',2000);
 };
-if(document.body.hasAttribute('data-count')){
-  document.addEventListener('click',event=>{
-    const link = event.target.closest('a');
-    if (!link && !event.target.closest('.view-switch')) return;
-    const action = !link ? 'view-mode' : link.protocol==='mailto:' ? 'email' :
-      link.host!==location.host ? 'outbound' : link.pathname.endsWith('.md') ? 'markdown' :
-      link.pathname.includes('competitor-brief') ? 'free-brief' : 'internal';
-    navigator.sendBeacon('/events/'+action);
+if (document.body.hasAttribute('data-count')) {
+  const read = name => document.cookie.split('; ').find(c=>c.startsWith(name+'='))?.slice(name.length+1);
+  const save = (name,value) => {
+    document.cookie = name+'='+value+'; Path=/; SameSite=Lax; Max-Age='+(value?2592000:0)+
+      (location.protocol==='https:'?'; Secure':'');
+  };
+  const panel = document.createElement('aside');
+  panel.className='privacy-panel';
+  panel.setAttribute('aria-label','Cookie preferences');
+  panel.innerHTML='<strong>Help me improve this site</strong><p>Essential cookies remember your choice and restore your brief. Optional cookies link page visits, clicks and campaign tags to a random browser ID for 30 days. Form details stay separate.</p><div><button>Essential only</button><button>Allow analytics</button></div>';
+  const settings = document.createElement('button');
+  settings.className='cookie-settings';
+  settings.textContent='Cookie settings';
+  document.querySelector('footer, #human-view > main')?.append(settings);
+  document.body.append(panel);
+  settings.onclick=()=>{ panel.hidden=false;panel.querySelector('button').focus(); };
+  const safe = value => /^[a-z0-9_ .:/#~-]{1,96}$/i.test(value||'') ? value : '';
+  function record(action,target) {
+    if (read('portfolioChoice')!=='yes' || !read('portfolioId')) return;
+    let campaign={};
+    try {campaign=JSON.parse(decodeURIComponent(read('portfolioUTM')||'{}'));} catch {}
+    navigator.sendBeacon('/events',JSON.stringify({action,page:location.pathname,target:safe(target)||'other',campaign}));
+  }
+  function startTracking() {
+    if (!read('portfolioId')) save('portfolioId',crypto.randomUUID());
+    const params = new URLSearchParams(location.search);
+    const campaign={};
+    for (const name of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content']) {
+      const value=safe(params.get(name));
+      if (value) campaign[name]=value;
+    }
+    if (Object.keys(campaign).length) save('portfolioUTM',encodeURIComponent(JSON.stringify(campaign)));
+    record('view','page');
+  }
+  panel.hidden=['yes','no'].includes(read('portfolioChoice'));
+  if(read('portfolioChoice')==='yes') startTracking();
+  panel.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+    panel.hidden=true;
+    save('portfolioChoice',i?'yes':'no');
+    if (i) startTracking();
+    else {save('portfolioId','');save('portfolioUTM','');}
   });
+  document.addEventListener('click',event=>{
+    const el=event.target.closest('a,button');
+    if (!el || panel.contains(el) || el===settings) return;
+    let target;
+    if (el.tagName==='A') {
+      target=el.protocol==='mailto:'?'email':el.host!==location.host?el.hostname:el.pathname+el.hash;
+      if(el.closest('nav')) target='nav:'+target;
+    } else {
+      target=el.id || el.getAttribute('aria-controls') || el.textContent.trim();
+      if(el.closest('#report')) target='report-tab';
+    }
+    record('click',target);
+  });
+  document.addEventListener('submit',()=>record('submit','competitor-brief'));
 }

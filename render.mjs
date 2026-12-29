@@ -11,7 +11,8 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').rep
 const write = (path, content) => writeFileSync('dist/' + path, content);
 const person = {
   '@type': 'Person', '@id': url('#atharva'), name: profile.name, url: base.href,
-  jobTitle: profile.jobTitle,
+  jobTitle: profile.jobTitle, worksFor:{'@type':'Organization',name:'Bectran'},
+  description:'GTM Analyst with experience in funnel analysis, competitive intelligence, CRM automation and AI engineering.',
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Rochester Institute of Technology' },
   email: profile.email, sameAs: profile.profiles, knowsAbout: profile.skills
 };
@@ -83,10 +84,40 @@ Enter your name, email, company and a competitor domain. Explicit consent is req
 
 [Author: Atharva Deshmukh](${base.href})
 `);
+const groups = new Map();
+for (const [,group,name] of home.matchAll(/data-group="([^"]+)".*?<span>([^<]+)/g)) {
+  if (!groups.has(group)) groups.set(group,[]);
+  groups.get(group).push(name);
+}
+const toolGroups = [...groups].map(([group,names])=>'- '+group.replaceAll('&amp;','&')+' — '+names.join(', ')).join('\n');
 const workLinks=articles.map(a=>'- ['+a.title+']('+url(a.slug+'/index.md')+')').join('\n');
 publish('',home,`# ${profile.name}
 
 GTM Analyst at Bectran. Go-to-market analytics, sales automation, competitive intelligence and GTM engineering.
+
+## What roles fit Atharva Deshmukh?
+
+Atharva Deshmukh is a GTM Analyst at Bectran with prior experience as a Forward Deployed AI Engineer. He is interested in GTM Analyst and GTM Engineer roles. His work connects buyer research and sales performance with the software that moves data between systems.
+
+### GTM Analyst
+- Audience selection. Translate an ideal customer profile into account criteria, then separate evidence of fit from buying intent.
+- Campaign analysis. Compare reply rates by segment. Check whether those replies turn into meetings and opportunities before expanding a campaign.
+- Funnel analysis. Trace where leads stall, check stage definitions and compare cohorts before recommending a change to routing or messaging.
+- Competitive intelligence. Turn public product news and buyer objections into evidence a sales rep can check before a call.
+
+### GTM Engineer
+- CRM workflows. Map enrichment fields, identify duplicate records and design safe retries for failed CRM writes.
+- Sales automation. Connect public research, structured data and AI summaries with a review step before outreach.
+- [Competitor research demonstration](${url(toolPath)}). The local application uses Python, Scrapling, SQLite and Node.js. It separates dated updates from older website pages and links suggested actions to public sources.
+- [GTM engineering field notes](${url('gtm-engineering-crm-retries/')}). A worked example of recovering failed CRM updates without creating duplicate records.
+
+## Where can a hiring team evaluate the work?
+- [Experience and interactive examples](${url('#experience')}). The charts illustrate methods with fictional data. They do not represent employer results.
+- [Projects and source links](${url('#projects')}).
+- [Contact Atharva about either role](mailto:${profile.email}).
+
+## Tools by use case
+${toolGroups}
 
 ## Experience
 - Bectran — Go-to-Market Analyst. Audience research, campaign design, funnel analysis and sales enablement. The portfolio charts use fictional data.
@@ -114,9 +145,10 @@ Master’s in IT and analytics, Rochester Institute of Technology, 2025.
 `);
 write('llms.txt',`# Atharva Deshmukh
 
-> Portfolio of a GTM Analyst working in sales automation, analytics and applied AI.
+> Atharva Deshmukh is a GTM Analyst with AI engineering experience. See role fit for GTM Analyst and GTM Engineer opportunities, work examples and contact information.
 
 ## Portfolio
+- [Structured professional profile](${url('profile.json')})
 - [Profile](${url('index.md')})
 - [Competitor brief](${url(toolPath+'index.md')})
 
@@ -139,7 +171,7 @@ ${meta}
 <p>${escape(item.topic)} by <a href="../#about">Atharva Deshmukh</a> · <time datetime="${item.date}">${dated(item)}</time></p><h1>${escape(item.title)}</h1>
 <p>${escape(item.summary)}</p>
 ${item.sections.map(([q,a])=>`<h2>${escape(q)}</h2><p>${escape(a)}</p>`).join('\n')}
-</article><a href="../${next.slug}/">${escape(next.title)} →</a><p><a href="../competitor-brief/">Try a free competitor brief ↗</a></p></main></body></html>`,
+</article><a href="../${next.slug}/">${escape(next.title)} →</a><p><a href="../competitor-brief/">Track your competitors here ↗</a></p></main></body></html>`,
     `# ${item.title}
 
 By ${profile.name} · ${item.date}

@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {createInterface} from 'node:readline';
 
 const python = existsSync('.venv/bin/python') ? '.venv/bin/python' : 'python3';
-const mode = ['website', process.env.BRAVE_SEARCH_API_KEY && 'search',
+const mode = ['website', 'search',
   process.env.DEEPSEEK_API_KEY && 'ai'].filter(Boolean).join('-');
 const lifetime = 2 * 60 * 60 * 1000;
 const sessions = new Map();
@@ -35,7 +35,7 @@ export function renderSession(req,res,html) {
 }
 
 function start(entry, body) {
-  const worker = spawn(python,['brief.py'],{timeout:115000,stdio:['pipe','pipe','ignore']});
+  const worker = spawn(python,['brief.py'],{timeout:155000,stdio:['pipe','pipe','ignore']});
   running = true;
   entry.state = {phase:'running',stage:'Starting research'};
   let result;

@@ -129,7 +129,7 @@ function displayBrief(result) {
     add(item,'p',post.text);
     link(item,post.kind+' · '+post.date,post.url);
   }
-  if(!result.posts.length) add(social,'p',mode.includes('search')?'No dated posts were found for the week.':'Live social search needs a Brave Search key. You can still check public profiles and search manually.');
+  if(!result.posts.length) add(social,'p','No matching public posts could be dated to this week. Search each network directly for additional coverage.');
   for (const [name,url] of Object.entries(org.profiles)) link(social,name,url);
   const query=encodeURIComponent('"'+org.name+'"');
   link(social,'Search X','https://x.com/search?f=live&q='+query);
@@ -185,7 +185,7 @@ if (mode) {
   for (const input of fields) input.value=saved[input.name]||'';
   research.addEventListener('input',()=>draft(Object.fromEntries(fields.map(i=>[i.name,i.value]))));
   document.querySelector('#coverage').textContent='Website and sitemap research'+(mode.includes('search')?' with public LinkedIn and X search':'')+
-    (mode.includes('ai')?' and DeepSeek analysis.':'.')+' Five requests per UTC day. Refresh to resume this session.';
+    (mode.includes('ai')?' and DeepSeek analysis.':'.')+' Five briefs shared across all visitors per UTC day. Refresh to resume this session.';
   document.querySelector('#brief-example').hidden=true;
   renderState(JSON.parse(document.querySelector('#brief-state').textContent));
 }

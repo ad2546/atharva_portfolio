@@ -118,6 +118,8 @@ def discover(domain, site, allowed, today, emit):
                 person(obj.get('name'),obj.get('jobTitle'),url,links,published)
         for a in page.css('a[href]')[:500]:
             href = a.attrib['href']
+            if ("/status/" in href or "/posts/" in href or "/feed/update/" in href) and len(result.setdefault("mentions",[]))<60:
+                result["mentions"].append((href.split("?")[0],a.get_all_text(separator=" ",strip=True)[:300]))
             net = social(href)
             if not net:
                 continue

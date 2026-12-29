@@ -36,7 +36,7 @@ def validate(raw):
         fields.append(value.strip())
     name, email, company, domain = fields
     domain = domain.lower().removeprefix("https://").removeprefix("www.").rstrip("/")
-    if not DOMAIN.fullmatch(domain) or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+    if not DOMAIN.fullmatch(domain) or not re.fullmatch(r"[a-zA-Z0-9._%+'-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,24}", email):
         raise ValueError
     return name, email.lower(), company, domain
 
@@ -200,37 +200,61 @@ def api(url, headers, data=None):
         return json.loads(response.read(2_000_000))
 
 
-def search(domain):
+def indexed(query):
+    status, body, _ = download("https://www.bing.com/search?" + urls.urlencode(
+        {"format": "rss", "q": query}))
+    if status != 200 or "<rss" not in body.lower():
+        raise ValueError("Index unavailable")
+    for row in Selector(body.encode()).css("item")[:12]:
+        link = row.css("link::text").get() or row.xpath("./link/following-sibling::text()[1]").get()
+        text = clean(" ".join(row.css("title::text,description::text").getall()))
+        if link:
+            yield link.split("?")[0].split("#")[0], text
+
+
+def post(link, text):
+    # RSS publication time can be the index refresh. Use the post ID instead.
+    x = re.fullmatch(r"https://(?:www\.)?(?:twitter|x)\.com/\w{1,15}/status/(\d{17,20})/?", link)
+    li = re.fullmatch(r"https://(?:www\.)?linkedin\.com/(?:posts/[\w-]*?activity-|feed/update/urn:li:activity:)(\d{18,20})(?:-[\w-]+)?/?", link)
+    if not (x or li):
+        return
+    millis = (int((x or li)[1]) >> 22) + (1288834974657 if x else 0)
+    day = dated(dt.datetime.fromtimestamp(millis/1000, dt.UTC).isoformat())
+    if day:
+        return dict(kind="X" if x else "LinkedIn", date=day, url=link, text=clean(text))
+
+
+def search(domain, company, notes):
     found = {}
+    for link, text in company.pop("mentions", []):
+        entry = post(link, text or "Linked from the competitor website")
+        if entry:
+            found[link] = entry
     label = domain.split(".")[0]
-    queries = [f"site:{domain} news OR release OR blog",
-               f'site:linkedin.com/posts/ "{label}"', f'site:x.com "{label}" "/status/"',
-               f'site:linkedin.com/posts/ "{label}" ("CEO" OR "CTO" OR "Head of Product" OR "VP Product")']
+    name = company.get("name") or domain
+    term = label if name == domain else name
+    queries = [f'site:{site} "{term}"' for site in ("linkedin.com/posts/", "x.com")]
+    for person in company["people"][:3]:
+        queries.append(f'"{person["name"]}" "{term}" (site:linkedin.com OR site:x.com)')
     for i, query in enumerate(queries):
-        if i:
-            time.sleep(1.1)
-        params = urls.urlencode({"q":query,"freshness":f"{START}to{TODAY-dt.timedelta(days=1)}",
-                                 "count":10,"text_decorations":"false"})
-        data = api("https://api.search.brave.com/res/v1/web/search?"+params,
-                   {"X-Subscription-Token":os.environ["BRAVE_SEARCH_API_KEY"],"Accept":"application/json"})
-        for row in data.get("web",{}).get("results",[]):
-            url = row.get("url","")
-            day = dated(row.get("page_age") or row.get("profile",{}).get("date"))
-            if not day:
-                continue
-            text = clean(row.get("title","")+" "+row.get("description",""))
+        try:
             if i:
-                if not re.match(r"^https://(?:(?:www\.)?linkedin\.com/posts/[\w-]+|(?:x|twitter)\.com/\w+/status/\d+)", url):
+                time.sleep(1)
+            for link, text in indexed(query):
+                if not any(re.search(r"(?<!\w)"+re.escape(t)+r"(?!\w)", text, re.I) for t in (label,term)):
                     continue
-                if label not in text.lower():
-                    continue
-                kind = "LinkedIn" if "linkedin.com/posts/" in url else "X"
-            elif allowed(url,domain):
-                kind = "Website"
-            else:
-                continue
-            found[url] = dict(kind=kind, date=day, url=url, text=text)
-    return list(found.values())
+                entry = post(link, text)
+                if entry:
+                    found[link] = entry
+                network = social(link)
+                if network:
+                    for person in company["people"]:
+                        if person["name"].casefold() in text.casefold():
+                            person.setdefault("candidates",{}).setdefault(network,link)
+        except (ValueError, OSError, subprocess.SubprocessError):
+            notes.append("Public search was incomplete. Company website links are still included when available.")
+            break
+    return sorted(found.values(), key=lambda item:item["date"], reverse=True)[:12]
 
 
 def progress(label):
@@ -238,22 +262,34 @@ def progress(label):
         print(json.dumps({"stage":label}),flush=True)
 
 
-def indexed_profiles(company):
-    """Search by verified name, without inventing handles or scraping login pages."""
-    for person in company['people'][:3]:
-        if len(person['profiles']) == 2:
-            continue
-        time.sleep(1.1)
-        query = f'"{person["name"]}" "{company["name"]}" (site:linkedin.com/in/ OR site:x.com)'
-        data=api('https://api.search.brave.com/res/v1/web/search?'+urls.urlencode(
-            {"q":query,"count":8,"text_decorations":"false"}),
-            {"X-Subscription-Token":os.environ["BRAVE_SEARCH_API_KEY"],"Accept":"application/json"})
-        for row in data.get("web",{}).get("results",[]):
-            link=row.get("url","")
-            network=social(link)
-            text=(row.get("title","")+" "+row.get("description","")).casefold()
-            if network and person["name"].casefold() in text and company["name"].casefold() in text:
-                person.setdefault("candidates",{}).setdefault(network,link)
+def deliver(recipient, report):
+    key, sender = os.getenv("RESEND_API_KEY"), os.getenv("BRIEF_FROM")
+    if not key or not sender:
+        return "Email delivery is off. Your report is available here."
+    owner = json.loads(Path("profile.json").read_text())["email"]
+    lines = [f'Competitor brief for {report["domain"]}', f'{report["start"]} to {report["end"]} UTC']
+    for title, rows in [("Weekly updates",report["updates"]), ("Public posts",report["posts"]),
+                        ("What this means for you",report["actions"]), ("Pages to review",report["company"]["pages"][:5])]:
+        lines.extend(["", title])
+        if not rows:
+            lines.append("No confirmed findings.")
+        for row in rows:
+            text = clean(row.get("text") or row.get("title") or "Source")
+            lines.extend([row.get("date","")+" "+text, row["url"]])
+    lines.extend(["", *report["notes"], "Check the original sources before acting on this research.",
+                  "You requested this one-time report from Atharva Deshmukh."])
+    payload = {"from":sender, "to":[recipient], "subject":"Your competitor brief for "+report["domain"],
+               "text":"\n".join(lines)}
+    if owner.lower() != recipient.lower():
+        payload["bcc"] = [owner]
+    try:
+        response = api("https://api.resend.com/emails",
+            {"Authorization":"Bearer "+key,"Content-Type":"application/json","User-Agent":AGENT},payload)
+        if response.get("id"):
+            return "Email accepted for delivery. Atharva receives a copy."
+    except Exception:
+        pass
+    return "We couldn’t confirm email delivery. Your report is available here."
 
 
 def intelligence(domain, items, company):
@@ -311,15 +347,9 @@ def run(raw, db):
             items.append(dict(kind="Website", date=row["published"], url=row["url"],
                               text=clean(row["title"]+" "+row.get("description",""))))
     notes=[]
-    if os.getenv("BRAVE_SEARCH_API_KEY"):
-        progress("Searching public LinkedIn and X results")
-        try:
-            items.extend(search(domain))
-            indexed_profiles(company)
-        except Exception:
-            notes.append("Some public search results were unavailable.")
-    else:
-        notes.append("Social search is offline. Profile links come from the company website.")
+    progress("Searching public LinkedIn and X results")
+    posts = search(domain,company,notes)
+    items = posts + items
     items=list({s["url"]:s for s in items}.values())[:24]
     updates,actions=[],[]
     progress("Preparing your takeaways")
@@ -334,9 +364,11 @@ def run(raw, db):
         page=next((row for row in company['pages'] if row.get('description')),None)
         if page:
             actions.append({"text":"Compare the promise in “"+page['title']+"” with your sales pitch. What evidence could you show a buyer who asks about the same problem?", "url":page["url"]})
-    return {"domain":domain,"start":str(START),"end":str(TODAY-dt.timedelta(days=1)),
+    report = {"domain":domain,"start":str(START),"end":str(TODAY-dt.timedelta(days=1)),
             "updates":updates,"notes":notes,"company":company,"actions":actions,
-            "posts":[s for s in items if s["kind"] in ("LinkedIn","X")]}
+            "posts":posts}
+    notes.append(deliver(fields[1],report))
+    return report
 
 
 if __name__ == "__main__":
