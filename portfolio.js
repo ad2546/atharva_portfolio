@@ -20,17 +20,6 @@ new ResizeObserver(() => {
   }
 }).observe(machine);
 
-const metrics = document.querySelectorAll('.metrics button');
-for (const metric of metrics) {
-  metric.addEventListener('click', () => {
-    for (const option of metrics) {
-      const selected = metric === option;
-      option.setAttribute('aria-expanded', String(selected));
-      document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
-    }
-  });
-}
-
 const tip = document.querySelector('#tip');
 let active;
 function hide() {

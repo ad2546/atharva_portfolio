@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "gtm-analyst-funnel-audit",
+    "date": "2026-12-29",
+    "topic": "GTM analytics",
+    "title": "Why a better conversion rate can hide a weaker funnel",
+    "summary": "Before celebrating a higher conversion rate, check whether the mix of leads changed. A small shift in who enters the funnel can reverse the story your dashboard tells.",
+    "sections": [
+      ["How can both channels decline while the total improves?", "Take a fictional software company with two channels. In April, 40 of 100 referrals and 90 of 900 newsletter leads book a meeting. That gives the team 130 meetings from 1,000 leads, or 13% overall."],
+      ["Change the mix", "In May, 180 of 500 referrals and 40 of 500 newsletter leads book a meeting. The total climbs to 220 meetings, or 22%. Yet referrals fell from 40% to 36%, and newsletter leads fell from 10% to 8%. The company simply had more referrals, the higher-converting source."],
+      ["Hold the audience constant", "Apply May’s rates to April’s volumes. You get 36 referral meetings and 72 newsletter meetings. That’s 108 in total, or 10.8%. The same team that saw a nine-point gain overall now has a specific problem to investigate in each channel."],
+      ["What I would put in the review", "Show the actual meeting count beside a conversion rate calculated with a fixed channel mix. Keep the raw counts visible. Give both groups the same amount of time to book. Then ask two separate questions. Can we sustain the new referral volume? Why did fewer referrals convert?"]
+    ]
+  },
+  {
+    "slug": "gtm-engineering-crm-retries",
+    "date": "2026-12-29",
+    "topic": "GTM engineering",
+    "title": "How to retry a CRM sync without creating duplicate leads",
+    "summary": "Give each submission a stable identity and make repeated deliveries safe. A timeout can happen after a CRM has already saved the record.",
+    "sections": [
+      ["Imagine a demo form that times out", "A visitor requests a demo. The CRM saves the contact, but the response never arrives. Your integration retries. A second contact appears, two tasks land in the sales queue and the prospect gets two introductions. This is the failure I would simulate before connecting a new form."],
+      ["Separate the person from the request", "Use one identifier for the contact and another for each submitted form. Two requests from the same person a month apart can both be legitimate. Two deliveries of the same request should produce one activity. An email address alone cannot tell those cases apart."],
+      ["Make ownership explicit", "Store a unique submission key on the destination activity when the CRM supports it. Use an atomic create-or-update operation keyed on that value. If the destination cannot enforce uniqueness, reconcile uncertain writes before replaying them. A local success flag alone leaves a gap between a remote save and a crash."],
+      ["Test the downstream effects", "Send the same test submission twice, then submit a genuinely new request from the same test contact. Look for one person, two activities and exactly one notification per request. Check the rep’s queue as well as the contact table. A clean table can still hide duplicate tasks."]
+    ]
+  },
+  {
+    "slug": "pipeline-forecast-calibration",
+    "date": "2026-12-29",
+    "topic": "Revenue operations",
+    "title": "Can you trust the probabilities in a sales forecast?",
+    "summary": "A forecast is calibrated when opportunities given a 60% chance of closing actually close about six times out of ten over many comparable predictions.",
+    "sections": [
+      ["Freeze a prediction before checking it", "Suppose you want to know how accurate the forecast was 30 days before quarter-end. Save the probability, amount and expected close date as they stood that day. Reading today’s cleaned-up CRM records will give you information the forecaster never had."],
+      ["Define what counts as a win", "For a quarterly revenue forecast, a deal that closes next quarter misses the target even if the customer eventually signs. Keep separate columns for won by the deadline and won eventually. The difference helps distinguish timing problems from qualification problems."],
+      ["Compare similar predictions", "In a fictional sample, 12 of 30 opportunities assigned a 60% chance close on time. The observed rate is 40%. That gap is worth checking, but a single small group is a weak basis for changing every stage probability. Repeat the comparison across several quarters."],
+      ["Check the money separately", "A team might predict the number of wins accurately while missing its revenue target because the largest deals slip. Compare expected dollars with booked dollars alongside the count. When only one measure misses, you know where to start the next review."]
+    ]
+  },
+  {
+    "slug": "territory-planning-workload",
+    "date": "2027-01-06",
+    "topic": "Revenue operations",
+    "title": "Equal account counts can make sales territories uneven",
+    "summary": "Estimate the time needed to serve a territory before splitting accounts evenly. A simple workload model makes the assumptions behind a territory plan visible.",
+    "sections": [
+      ["Start with a weekly time budget", "Imagine two territories with 50 accounts each. In the first, ten accounts require an hour of work each week and 40 need fifteen minutes. That adds up to 20 hours. In the second, the proportions are reversed. The same number of accounts consumes 42.5 hours."],
+      ["Check the assumptions with the team", "Ask reps to sample their calendars for a week. Include preparation, follow-up and internal coordination. A short call can represent a much longer piece of work. Use ranges if the estimates vary widely."],
+      ["Keep opportunity and workload separate", "Plot estimated hours against potential revenue. A demanding territory with little upside needs a different response from a demanding territory full of high-value accounts. Review the outliers before moving relationships between reps."]
+    ]
+  }
+]

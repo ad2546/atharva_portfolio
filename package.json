@@ -4,6 +4,8 @@
   "description": "Responsiveness testing for Atharva's portfolio",
   "main": "test-responsiveness.js",
   "scripts": {
+    "build": "sh build.sh",
+    "start": "node server.mjs",
     "test": "node test-responsiveness.js"
   },
   "dependencies": {
