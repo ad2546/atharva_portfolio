@@ -25,6 +25,7 @@ async function test() {
         assert(!await page.locator('.privacy-panel').isVisible());
       }
       assert.equal(await page.locator(".hero h1").textContent(), "GTM Analyst");
+      assert.equal(await page.locator("#blog img").count(),0);
       assert.equal(await page.evaluate(() => document.querySelector("#experience").getBoundingClientRect().top), height);
       assert(await page.evaluate(() => {
         const rect = selector => document.querySelector(selector).getBoundingClientRect();
@@ -80,6 +81,7 @@ async function test() {
         const article = await link.getAttribute("href");
         await page.goto(pathToFileURL("dist/" + article + "index.html").href);
         assert(await page.isVisible("article h1"));
+        assert(await page.isVisible("article img.note-art"));
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
         await page.goBack();
       }

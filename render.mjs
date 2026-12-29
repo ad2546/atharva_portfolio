@@ -35,7 +35,7 @@ const articles = JSON.parse(readFileSync('posts.json','utf8'))
   .filter(post => post.date <= today)
   .sort((a,b) => b.date.localeCompare(a.date));
 const dated = item => new Date(item.date).toLocaleDateString('en-US',{dateStyle:'medium',timeZone:'UTC'});
-const links = articles.map(item => `<a class="project" href="${item.slug}/"><img class="note-art" src="assets/blog/${item.cover}-small.jpg" width="560" height="315" alt="" decoding="async"><time datetime="${item.date}">${dated(item)}</time><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></a>`).join('\n');
+const links = articles.map(item => `<a class="project" href="${item.slug}/"><time datetime="${item.date}">${dated(item)}</time><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></a>`).join('\n');
 const home = readFileSync('index.html','utf8')
   .replace('<!-- metadata -->', metadata('', 'Atharva Deshmukh | GTM Analyst & GTM Engineer',
     'Explore Atharva Deshmukh’s portfolio in GTM analytics, CRM automation and applied AI. Read practical guides on funnel analysis, data quality and sales forecasting.',
