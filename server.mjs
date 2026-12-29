@@ -1,3 +1,4 @@
+import {mode,handleBrief} from "./brief-server.mjs";
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname } from 'node:path';
@@ -18,6 +19,7 @@ const server = createServer((req,res) => {
     res.writeHead(status,{'Content-Type':type});
     res.end(req.method==='HEAD' ? undefined : body);
   };
+  if (req.url === "/api/brief" && process.env.ENABLE_BRIEFS === "1") return handleBrief(req,res);
   if (!['GET','HEAD'].includes(req.method)) return send(405,'Method not allowed');
   let url;
   try { url = new URL(req.url, 'http://localhost'); }
@@ -35,6 +37,9 @@ const server = createServer((req,res) => {
   }
   const file = files.get(path.endsWith('/') ? path+'index.html' : path);
   if (!file) return send(404,'Page not found');
+  if ((path === "/" || path === "/index.html") && process.env.ENABLE_BRIEFS === "1") {
+    return send(200,file.body.toString().replace('<body id="top">','<body id="top" data-research="'+mode+'">'),file.type);
+  }
   return send(200,file.body,file.type);
 });
-server.listen(Number(process.env.PORT || 3000),'0.0.0.0');
+server.listen(Number(process.env.PORT || 3000),process.env.HOST || '0.0.0.0');

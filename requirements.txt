@@ -1,0 +1,8 @@
+cssselect==1.6.0
+frostwork==0.2.2
+lxml==6.2.1
+msgspec==0.23.0
+scrapling==0.5.4
+tld==0.13.2
+typing-extensions==4.16.0
+w3lib==2.6.0

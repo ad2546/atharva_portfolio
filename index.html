@@ -15,7 +15,7 @@
 <div class="cover">
 <header>
   <a class="identity" href="#top">Atharva Deshmukh</a>
-  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#about">About</a></nav>
+  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#brief">Brief</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#about">About</a></nav>
   <a class="contact" href="#contact">Get in touch ↗</a>
 </header>
 <section class="hero" aria-label="Introduction">
@@ -45,7 +45,10 @@
           <dt>GTM analytics</dt><dd>I compare how different audiences move through the sales funnel and help teams decide what to test next.</dd>
           <dt>Sales automation</dt><dd>I look for repetitive work in the sales process and build tools that give reps more time with buyers.</dd>
           <dt>Competitive intelligence</dt><dd>I turn buyer questions and competitive research into practical guidance for sales conversations.</dd>
+          <dt>Audience research</dt><dd>I translate an ideal customer profile into criteria a rep can use to decide whether an account is worth pursuing.</dd>
+          <dt>Sales enablement</dt><dd>I distill market news and recurring objections into concise talking points that reps can use before a call.</dd>
         </dl>
+        <details class="approach"><summary>How I evaluate a campaign</summary><p>I start with a question the team can act on. If replies go up, are we reaching more of the right buyers? I compare similar audiences and follow responses through to qualified conversations before recommending what to repeat.</p></details>
       </article>
       <article>
         <div class="company"><h3>ContextQA</h3><time>Feb – Mar 2026</time></div>
@@ -64,6 +67,35 @@
     </div>
   </section>
 
+  <section class="block" id="brief">
+    <div>
+      <h2>Competitor<br><em>brief</em></h2>
+      <p>Catch up on the past seven days of company news, product updates and public posts from leadership.</p>
+    </div>
+    <div class="brief-panel">
+      <div id="brief-example">
+        <h3>Sample brief</h3>
+        <p>A fictional example of a weekly update.</p>
+        <p><strong>Website</strong> Northwind launched a self-service plan for smaller teams.</p>
+        <p><strong>Product</strong> The product lead shared a walkthrough of the new onboarding flow.</p>
+      </div>
+      <form id="research" hidden method="post" action="/api/brief">
+        <h3>Get a weekly snapshot</h3>
+        <p id="coverage"></p>
+        <div class="fields">
+          <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+          <label>Your company<input name="company" autocomplete="organization" maxlength="120" required></label>
+          <label>Competitor website<input name="competitor" placeholder="example.com" autocapitalize="none" maxlength="253" required></label>
+        </div>
+        <label class="consent"><input name="consent" type="checkbox" required> I agree that Atharva can save these details for this request and contact me about the brief.</label>
+        <p class="privacy">Only the competitor domain and public material go to research providers. <a href="mailto:{{email}}">Request deletion</a> at any time.</p>
+        <button type="submit">Generate brief ↗</button>
+        <p id="progress" role="status"></p>
+      </form>
+      <div id="report" hidden tabindex="-1"></div>
+    </div>
+  </section>
   <section class="toolkit" aria-label="GTM toolkit">
     <h2>My GTM toolkit</h2>
     <p>Explore an example of how a sales team can follow up on a website visit.</p>

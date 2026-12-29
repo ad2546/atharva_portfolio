@@ -23,3 +23,21 @@ Edit profile.json, index.html and posts.json. Article slugs become public paths.
 Run `npm run build && npm start` with Node 22 or later. The server uses PORT (default 3000), serves the built site, and provides /health and /api/articles?q=crm. The Pages version includes a static profile.json, RSS feed and sitemap. Set SITE_URL before building to change the canonical origin. The default is the existing GitHub Pages URL.
 
 For Railway, connect the master branch with the repository root as the service directory. The Dockerfile runs the build at startup. Generate a public domain for the service. Leave SITE_URL unset for a mirror. If moving the primary site, configure the same SITE_URL on both hosts, including a trailing slash. Restart the Railway service for scheduled publication dates or deploy on the publication day. Submit sitemap.xml on the chosen canonical host in Search Console.
+
+## Local competitor brief
+
+Use Node 22.9+ and Python 3.12 with curl on PATH. Run these from the project directory.
+
+```sh
+uv venv --python 3.12 .venv
+uv pip install -r requirements.txt
+sh local.sh
+```
+
+Visit http://127.0.0.1:4173/#brief. Restart the server after changes. The public static build contains a fictional sample and never submits contact details. The local app binds to loopback. It saves consented submissions to .private/requests.sqlite3 on this Mac. Inspect them in a private terminal using `.venv/bin/python brief.py leads`. The database contains personal data in plain text. Keep it outside dist and delete records when no longer needed.
+
+Optional keys go in a private .env file in the project directory. Set DEEPSEEK_API_KEY for DeepSeek Flash summaries and BRAVE_SEARCH_API_KEY for public search discovery. Restart sh local.sh after setting keys. Never put these values into browser code or commit them. Without keys the app uses Scrapling to extract dated items from public website feeds and articles. Use the competitor’s domain, such as example.com. Searches use the seven complete UTC days before today. A missing result does not establish that a company posted nothing.
+
+Brave searches public indexed LinkedIn snippets without signing in to LinkedIn. Role attribution depends on available evidence and AI classification. Verify the source links before quoting a claim. One accepted request can use up to three Brave searches and one DeepSeek call. Five accepted requests per UTC day share one SQLite quota. Failed upstream requests still count. Name, email and company are stored locally and excluded from provider payloads. No email is sent.
+
+Run `.venv/bin/python -m unittest test_brief` and `npm run build && npm test`. The standard Docker image serves the portfolio only. To host briefs later, include the Python worker, Python 3.12 dependencies and curl, set ENABLE_BRIEFS=1 and BRIEF_ORIGIN to the HTTPS origin, and mount a persistent private directory via BRIEF_DIR. Use one service replica with SQLite.
