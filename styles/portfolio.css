@@ -1,3 +1,4 @@
+@font-face{font-family:Allura;src:url(../assets/allura.ttf) format("truetype");font-display:swap}
 @font-face{font-family:DM;src:url(../assets/dm.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:News;src:url(../assets/news-normal.woff2);font-weight:200 800;font-display:swap}
 @font-face{font-family:News;src:url(../assets/news-italic.woff2);font-weight:200 800;font-style:italic;font-display:swap}
@@ -18,7 +19,7 @@ header,.stack{justify-content:space-between}
 #top .cover:after{background:linear-gradient(#1421159c,rgba(20,30,19,.16) 35%,rgba(16,28,21,.20) 74%,#18281542)}
 header{height:100px;font-weight:500}
 .site-bar header{width:88%;max-width:none}
-.identity{font:500 30px/1 News,Georgia,serif;letter-spacing:-.04em}
+
 nav{gap:36px}
 .contact,.actions a{border:1px solid #ffffffa3;border-radius:40px;padding:12px 22px;font-weight:550}
 .contact,.primary{color:var(--ink);background:var(--paper)}
@@ -114,10 +115,10 @@ footer p{flex-basis:100%;max-width:none}
 #blog h3{line-height:1.25;margin:6px 0 10px}
 #blog .project h3:after{float:none;margin-left:8px}
 @media(max-width:380px){nav{font-size:14px;gap:8px}}
-@media(max-width:950px){.identity{font-size:24px}nav{gap:14px}}
+@media(max-width:950px){nav{gap:14px}}
 @media(max-width:800px){
 .site-bar header{width:90%}
-.identity{font-size:clamp(19px,5vw,25px)}
+
 h1{font-size:clamp(48px,13.2vw,85px)}
 .hero p,.tasks{font-size:clamp(16px,4.4vw,20px)}
 .actions a{padding:11px 15px;font-size:14px}
@@ -125,7 +126,7 @@ h1{font-size:clamp(48px,13.2vw,85px)}
 dl{grid-template-columns:1fr;gap:5px}
 dd{margin-bottom:14px}
 }
-@media(max-width:370px){.identity{font-size:18px}.contact{padding:7px}nav{gap:5px}}
+@media(max-width:370px){.contact{padding:7px}nav{gap:5px}}
 @media(max-height:540px){
   .site-bar header{height:auto;padding:10px 0;gap:4px}
   .site-bar nav a{padding:3px 0}
@@ -288,7 +289,7 @@ body :is(a,button,[data-tip]),body :is(a,button,[data-tip]) *{cursor:url(../asse
 .agent-actions button{border-radius:28px;padding:9px 16px;background:var(--paper);color:var(--green);border:0}
 @media(min-width:801px) and (max-width:1100px){
 .site-bar header{width:94%;font-size:14px}
-.site-bar .identity{font-size:23px}
+
 .site-bar nav{gap:12px}
 .site-bar .contact{padding:8px 10px}
 }
@@ -338,7 +339,7 @@ html,#human-view{scroll-padding-top:var(--nav-offset,112px)}
 }
 @media(min-width:801px) and (max-width:910px){
   .site-bar header{font-size:13px}
-  .site-bar .identity{font-size:20px}
+
   .site-bar nav{gap:10px}
 }
 .note-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
@@ -385,7 +386,7 @@ html,#human-view{scroll-padding-top:var(--nav-offset,112px)}
 }
 @media(min-width:600px) and (max-width:800px) and (max-height:540px){
   .site-bar header{width:95%;flex-wrap:nowrap}
-  .site-bar .identity{font-size:19px}
+
   .site-bar nav{order:0;width:auto;gap:12px;font-size:12px}
 }
 .listen:not([hidden]){position:sticky;top:var(--nav-offset,108px);display:flex;align-items:center;gap:8px;z-index:3;background:var(--paper);padding:6px 0;margin:0 0 16px;border-bottom:1px solid var(--line)}
@@ -393,6 +394,10 @@ html,#human-view{scroll-padding-top:var(--nav-offset,112px)}
 .listen button+button{background:var(--tint);color:var(--ink)}
 .listen span{margin-left:auto;font-size:13px;color:var(--muted)}
 .study .reading{background:#f6e5a9;color:#142619;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.site-bar .identity{display:inline-flex;align-items:center;gap:10px}
-.site-bar .identity img{width:1.22em;height:1.22em;border-radius:26%;box-shadow:0 0 0 1px #fff5}
-@media(max-width:380px){.site-bar .identity{font-size:17px;gap:6px}.site-bar .contact{font-size:12px}}
+
+
+@media(max-width:380px){.site-bar .contact{font-size:12px}}
+
+.site-bar .identity{font:400 clamp(32px,3.2vw,46px)/1.1 Allura,cursive;text-decoration:none;white-space:nowrap}
+@media(max-width:800px){.site-bar .identity{font-size:clamp(22px,6.9vw,35px)}}
+@media(min-width:600px) and (max-width:800px) and (max-height:540px){.site-bar .identity{font-size:25px}}

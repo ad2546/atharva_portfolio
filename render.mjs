@@ -62,7 +62,7 @@ function publish(path, html, markdown) {
   write(path+'index.md',markdown.trim()+'\n');
   const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
   const navbar = `<div class="site-bar"><header>
-  <a class="identity" href="${prefix}#top"><img width="34" height="34" alt="" src="${prefix}assets/mark.svg?v=2">Atharva Deshmukh</a>
+  <a class="identity" href="${prefix}#top">Atharva Deshmukh</a>
   <nav aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
   <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
 </header></div>`;
@@ -76,7 +76,7 @@ function publish(path, html, markdown) {
       <button aria-pressed="false" aria-controls="agent-view">Agent</button>
     </div>
     <script src="${prefix}mode.js"></script></body>`;
-  let page = html.replace('assets/mark.svg"', 'assets/mark.svg?v=2"').replace('</head>',alt+'\n</head>')
+  let page = html.replace('assets/mark.svg"', 'assets/mark.svg?v=3"').replace('</head>',alt+'\n</head>')
     .replace(/<body[^>]*>/,match=>match+'<div id="human-view">'+navbar).replace('</body>',()=>panel);
   for (const [file,hash] of revisions) {
     const attr = file.endsWith('.css') ? 'href' : 'src';

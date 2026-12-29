@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname } from 'node:path';
 
-const types = {'.webm':'video/webm','.mp4':'video/mp4','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+const types = {'.ttf':'font/ttf','.webm':'video/webm','.mp4':'video/mp4','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
   '.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.xml':'application/xml',
   '.json':'application/json','.txt':'text/plain; charset=utf-8'};
 const files = new Map();
