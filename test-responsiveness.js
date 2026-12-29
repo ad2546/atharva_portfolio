@@ -5,6 +5,21 @@ const { pathToFileURL } = require('node:url');
 async function test() {
   const browser = await chromium.launch();
   try {
+    const brief = await browser.newPage({ reducedMotion:'reduce', viewport:{width:1280,height:650} });
+    await brief.goto(pathToFileURL('dist/competitor-brief/index.html').href);
+    const link = brief.locator('.free-link');
+    await link.hover();
+    const colors = () => link.evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.color,style.backgroundColor];
+    });
+    assert.deepEqual(await colors(), ['rgb(53, 78, 52)','rgb(250, 249, 244)']);
+    await brief.evaluate(() => window.scrollTo(0,200));
+    await brief.waitForSelector('.site-bar.scrolled', {timeout:3000});
+    const box = await link.boundingBox();
+    await brief.mouse.move(box.x+20,box.y+15);
+    assert.deepEqual(await colors(), ['rgb(255, 255, 255)','rgb(35, 49, 34)']);
+    await brief.close();
     for (const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[667,320],[1024,768],[1440,900]]) {
       const page = await browser.newPage({ viewport: { width, height } });
       const errors = [];

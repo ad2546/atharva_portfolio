@@ -326,7 +326,7 @@ body :is(a,button,[data-tip]),body :is(a,button,[data-tip]) *{cursor:url(../asse
 .site-bar{position:sticky;top:0;z-index:10;background:var(--green);color:white}
 #top .site-bar{position:fixed;inset:0 0 auto}
 #top .site-bar:not(.scrolled){background:transparent}
-.site-bar:not(.scrolled) a:not(.contact):hover{color:white}
+.site-bar:not(.scrolled) a:not(.contact,.free-link):hover{color:white}
 .site-bar .contact:hover{background:#f6eab9;color:var(--ink);text-decoration:none}
 .site-bar.scrolled{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 #23312222,0 4px 24px #2331220a}
 .site-bar.scrolled .contact{background:var(--green);color:white;border-color:var(--green)}
