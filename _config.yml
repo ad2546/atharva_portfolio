@@ -1,6 +1,6 @@
 # Site Configuration
-title: "Atharva Deshmukh | Data Scientist & AI Engineer"
-description: "Portfolio of Atharva Deshmukh, a Data Scientist and AI Engineer building GenAI systems, multi-agent workflows, and production ML solutions."
+title: "Atharva Deshmukh | GTM Analyst at Bectran"
+description: "Atharva Deshmukh’s portfolio in GTM analytics, competitive intelligence and automation."
 author: "Atharva Deshmukh"
 lang: "en_US"
 baseurl: "/atharva_portfolio"
@@ -13,7 +13,7 @@ social:
   name: "Atharva Deshmukh"
   links:
     - "https://github.com/ad2546"
-    - "https://www.linkedin.com/in/atharva-deshmuk/"
+    - "https://www.linkedin.com/in/atharva-s-deshmukh/"
     - "mailto:ad2546@rit.edu"
 
 # Plugins
