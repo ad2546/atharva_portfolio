@@ -6,6 +6,7 @@
 <!-- metadata -->
 <link rel="alternate" type="application/json" href="profile.json" title="Atharva Deshmukh — professional profile">
 <link rel="alternate" type="application/rss+xml" href="feed.xml" title="GTM field notes">
+<link rel="preload" href="assets/meadow.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="styles/portfolio.css">
 <link rel="icon" href="assets/mark.svg">
 </head>
@@ -18,69 +19,33 @@
   <a class="contact" href="#contact">Get in touch ↗</a>
 </header>
 <section class="hero" aria-label="Introduction">
-  <h1>GTM Analyst<br>&amp; Engineer</h1>
-  <div>
-    <p>I help sales teams spot companies showing interest, find the right people and turn conversations into pipeline.</p>
-    <div class="actions">
-      <a class="primary" href="#experience">View my work ↓</a>
-      <a href="https://www.linkedin.com/in/atharva-s-deshmukh/">LinkedIn ↗</a>
-    </div>
+  <h1>GTM Analyst<br><em>at Bectran.</em></h1>
+  <p>I build tools that help sales teams</p>
+  <div class="tasks">
+    <span>find the right accounts</span>
+    <span>make sense of buyer signals</span>
+    <span>spend less time on admin</span>
+  </div>
+  <div class="actions">
+    <a class="primary" href="#experience">View my work ↓</a>
+    <a href="https://www.linkedin.com/in/atharva-s-deshmukh/">LinkedIn ↗</a>
   </div>
 </section>
-
-<div class="machine" role="group" aria-label="Interactive account workflow">
-  <svg viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true" id="machine">
-    <defs>
-      <path id="pipe" d="M-40 76H215Q252 76 252 113V166Q252 203 289 203H506Q544 203 544 165V109Q544 71 582 71H811Q848 71 848 108V158Q848 195 885 195H1240"/>
-      <radialGradient id="ball" cx=".32" cy=".2" r=".78">
-        <stop stop-color="#fffada"/><stop offset=".32" stop-color="#ffda60"/><stop offset=".8" stop-color="#f79a22"/><stop offset="1" stop-color="#b65509"/>
-      </radialGradient>
-    </defs>
-    <g fill="none">
-      <use href="#pipe" stroke="#002c25" stroke-opacity=".4" stroke-width="54" y="10"/>
-      <use href="#pipe" stroke="#a8efcd" stroke-width="52"/>
-      <use href="#pipe" stroke="#0b7761" stroke-width="48"/>
-      <use href="#pipe" stroke="#034635" stroke-width="40"/>
-      <use href="#pipe" stroke="#149473" stroke-width="34" y="-2"/>
-    </g>
-    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-0s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
-    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-1.125s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
-    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-2.25s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
-    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-3.375s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
-    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
-    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-5.625s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
-    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-6.75s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
-    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-7.875s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
-    <g fill="none">
-      <use href="#pipe" stroke="#e4ffeb" opacity=".42" stroke-width="5" y="-15"/>
-      <use href="#pipe" stroke="white" opacity=".18" stroke-width="2" y="12"/>
-    </g>
-    <g transform="translate(252 137)"><rect x="-33" y="-11" width="66" height="22" rx="6" fill="#ef883b" stroke="#813714" stroke-width="2"/><path d="M-29 -6H29" stroke="#ffda92" stroke-width="4"/><path d="M-29 7H29" stroke="#ca5022" stroke-width="5"/></g><g transform="translate(544 137)"><rect x="-33" y="-11" width="66" height="22" rx="6" fill="#ef883b" stroke="#813714" stroke-width="2"/><path d="M-29 -6H29" stroke="#ffda92" stroke-width="4"/><path d="M-29 7H29" stroke="#ca5022" stroke-width="5"/></g><g transform="translate(848 137)"><rect x="-33" y="-11" width="66" height="22" rx="6" fill="#ef883b" stroke="#813714" stroke-width="2"/><path d="M-29 -6H29" stroke="#ffda92" stroke-width="4"/><path d="M-29 7H29" stroke="#ca5022" stroke-width="5"/></g>
-  </svg>
-  <button class="stage" data-tip="Match a website visit to a company and check for an existing account." style="left:11%;top:27%" aria-label="Warmly — Identify"><img src="assets/tools/warmly.png" alt=""><span>Identify</span></button>
-  <button class="stage" data-tip="Add industry, company size and verified contact information." style="left:34%;top:72.5%" aria-label="Clay — Enrich"><img src="assets/tools/clay.png" alt=""><span>Enrich</span></button>
-  <button class="stage" data-tip="Route qualified contacts to a relevant outreach sequence." style="left:59%;top:25.4%" aria-label="Outreach — Engage"><img src="assets/tools/outreach.png" alt=""><span>Engage</span></button>
-  <button class="stage" data-tip="Track opportunity stages and pipeline value in the CRM." style="left:85%;top:69.6%" aria-label="Salesforce — Track"><img src="assets/tools/salesforce.png" alt=""><span>Track</span></button>
-  <button id="pause" aria-label="Pause workflow">Ⅱ</button>
-</div>
+<button id="pause" aria-label="Pause motion">Ⅱ</button>
 </div>
 <main>
-  <section class="stack" aria-label="GTM tools">
-    <span><img src="assets/tools/clay.png" alt="">Clay</span>
-    <span><img src="assets/tools/salesforce.png" alt="">Salesforce</span>
-    <span><img src="assets/tools/amplemarket.png" alt="">Amplemarket</span>
-    <span><img src="assets/tools/wiza.png" alt="">Wiza</span>
-    <span><img src="assets/tools/chorus.png" alt="">Chorus.ai</span>
-    <span><img src="assets/tools/outreach.png" alt="">Outreach</span>
-    <span><img src="assets/tools/warmly.png" alt="">Warmly</span>
-  </section>
   <section class="block" id="experience">
     <h2>Experience</h2>
     <div>
-      <article>
-        <div class="company"><h3>Bectran</h3><small>Current</small></div>
-        <h4>GTM Analyst</h4>
-        <p>I work across sales and marketing, using data to understand buyer behavior and measure go-to-market performance.</p>
+      <article class="featured">
+        <div class="company"><h3>Bectran</h3><small>Current role</small></div>
+        <h4>Go-to-Market Analyst</h4>
+        <p>I work across sales and marketing to understand how buyers discover a product, what makes them respond and where opportunities stall.</p>
+        <dl>
+          <dt>GTM analytics</dt><dd>I compare how different audiences move through the sales funnel and help teams decide what to test next.</dd>
+          <dt>Sales automation</dt><dd>I look for repetitive work in the sales process and build tools that give reps more time with buyers.</dd>
+          <dt>Competitive intelligence</dt><dd>I turn buyer questions and competitive research into practical guidance for sales conversations.</dd>
+        </dl>
       </article>
       <article>
         <div class="company"><h3>ContextQA</h3><time>Feb – Mar 2026</time></div>
@@ -97,6 +62,33 @@
         <p>I combined satellite imagery and sensor data to detect wildfires with PyTorch and AWS SageMaker. The model reached 87% precision and 82% recall, reducing false alerts by 30%.</p>
       </article>
     </div>
+  </section>
+
+  <section class="toolkit" aria-label="GTM toolkit">
+    <h2>My GTM toolkit</h2>
+    <p>Explore an example of how a sales team can follow up on a website visit.</p>
+    <div class="machine" role="group" aria-label="Example account workflow">
+      <svg id="machine" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 15H600" stroke="#8a937d" stroke-dasharray="3 4"/>
+        <ellipse rx="4" ry="4" fill="#4b633b"><animateMotion path="M0 15H600" dur="6s" begin="-0s" repeatCount="indefinite"/></ellipse><ellipse rx="4" ry="4" fill="#4b633b"><animateMotion path="M0 15H600" dur="6s" begin="-2s" repeatCount="indefinite"/></ellipse><ellipse rx="4" ry="4" fill="#4b633b"><animateMotion path="M0 15H600" dur="6s" begin="-4s" repeatCount="indefinite"/></ellipse>
+      </svg>
+        <button class="stage" data-tip="Match a website visit to a company and check for an existing account."  aria-label="Warmly — Identify"><img src="assets/tools/warmly.png" alt=""><span>Identify</span></button>
+  <button class="stage" data-tip="Add industry, company size and verified contact information."  aria-label="Clay — Enrich"><img src="assets/tools/clay.png" alt=""><span>Enrich</span></button>
+  <button class="stage" data-tip="Route qualified contacts to a relevant outreach sequence."  aria-label="Outreach — Engage"><img src="assets/tools/outreach.png" alt=""><span>Engage</span></button>
+  <button class="stage" data-tip="Track opportunity stages and pipeline value in the CRM."  aria-label="Salesforce — Track"><img src="assets/tools/salesforce.png" alt=""><span>Track</span></button>
+
+    </div>
+    <button id="flow-toggle" aria-label="Pause workflow">Pause workflow</button>
+  <section class="stack" aria-label="GTM tools">
+    <span><img src="assets/tools/clay.png" alt="">Clay</span>
+    <span><img src="assets/tools/salesforce.png" alt="">Salesforce</span>
+    <span><img src="assets/tools/amplemarket.png" alt="">Amplemarket</span>
+    <span><img src="assets/tools/wiza.png" alt="">Wiza</span>
+    <span><img src="assets/tools/chorus.png" alt="">Chorus.ai</span>
+    <span><img src="assets/tools/outreach.png" alt="">Outreach</span>
+    <span><img src="assets/tools/warmly.png" alt="">Warmly</span>
+  </section>
+
   </section>
   <section class="block" id="projects">
     <h2>Selected projects</h2>

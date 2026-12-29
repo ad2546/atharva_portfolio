@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { extname } from 'node:path';
 
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
-  '.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.xml':'application/xml',
+  '.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.xml':'application/xml',
   '.json':'application/json','.txt':'text/plain; charset=utf-8'};
 const files = new Map();
 for (const file of readdirSync('dist', {recursive:true})) {

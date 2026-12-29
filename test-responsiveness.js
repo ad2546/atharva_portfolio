@@ -21,6 +21,7 @@ async function test() {
       assert(await page.evaluate(() => document.querySelector('#machine').animationsPaused()));
       await page.click('#pause');
       assert(!await page.evaluate(() => document.querySelector('#machine').animationsPaused()));
+      await page.locator(".stage").first().scrollIntoViewIfNeeded();
       await page.hover('.stage');
       assert(await page.isVisible('#tip'));
       await page.keyboard.press('Escape');

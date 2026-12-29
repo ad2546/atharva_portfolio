@@ -3,20 +3,24 @@ const pause = document.querySelector('#pause');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setPaused(paused) {
+  document.body.classList.toggle("paused",paused);
+  document.querySelector("#flow-toggle").textContent = paused ? "Play motion" : "Pause motion";
+  document.querySelector("#flow-toggle").setAttribute("aria-label",paused ? "Play motion" : "Pause motion");
   if (paused) machine.pauseAnimations();
   else machine.unpauseAnimations();
   pause.textContent = paused ? '▶' : 'Ⅱ';
-  pause.setAttribute('aria-label', paused ? 'Play workflow' : 'Pause workflow');
+  pause.setAttribute('aria-label', paused ? 'Play motion' : 'Pause motion');
 }
 setPaused(motion.matches);
 motion.addEventListener('change', () => setPaused(motion.matches));
 pause.addEventListener('click', () => setPaused(!machine.animationsPaused()));
+document.querySelector("#flow-toggle").addEventListener("click", () => setPaused(!machine.animationsPaused()));
 
-// Keep the moving balls round as the pipe stretches across different viewports.
+// Keep the signal markers round at every screen width.
 new ResizeObserver(() => {
-  const ratio = (machine.clientHeight / 280) / (machine.clientWidth / 1200);
+  const ratio = (machine.clientHeight / 30) / (machine.clientWidth / 600);
   for (const ball of machine.querySelectorAll("ellipse")) {
-    ball.setAttribute("rx", 16 * ratio);
+    ball.setAttribute("rx", 4 * ratio);
   }
 }).observe(machine);
 
