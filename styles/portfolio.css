@@ -485,17 +485,15 @@ html,#human-view{scroll-padding-top:var(--nav-offset,112px)}
   --initials:clamp(0,calc(var(--expanded) / .18),1)
 }
 .identity em{font-style:italic}
-.identity .wordmark{display:flex;opacity:var(--initials)}
+.identity .wordmark{display:flex;align-items:baseline}
+.identity .wordmark svg{display:inline-block;height:.792em;width:auto;vertical-align:-.036em}
 .identity .tail{
   display:inline-block;vertical-align:bottom;overflow:hidden;
   width:calc(var(--full-width,4em)*var(--letters));
   opacity:var(--letters)
 }
-.identity .surname{transform:translateX(calc((var(--initials) - 1)*.22em))}
-.identity .monogram{
-  position:absolute;left:0;width:1.55em;height:1em;
-  opacity:calc(1 - var(--initials));pointer-events:none
-}
+/* Close the 18-unit gap between SVG boxes to align the stems. */
+.identity .surname{transform:translateX(calc((var(--initials) - 1)*.324em))}
 @media(max-width:800px){.site-bar .identity{font-size:clamp(18px,5.3vw,28px)}}
 @media(min-width:600px) and (max-width:800px) and (max-height:540px){.site-bar .identity{font-size:20px}}
 @media(prefers-reduced-motion:no-preference){

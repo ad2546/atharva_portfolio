@@ -46,8 +46,14 @@ const backend = process.env.BACKEND_URL || '';
 const publicKey = process.env.PUBLIC_KEY || '';
 if ((backend || publicKey) && (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(backend) ||
     !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(publicKey))) throw Error('Expected Supabase URL and publishable key');
-const revisions = new Map(['styles/portfolio.css','mode.js','research.js','portfolio.js','listen.js'].map(file =>
+const revisions = new Map(['assets/mark.svg','styles/portfolio.css','mode.js','research.js','portfolio.js','listen.js'].map(file =>
   [file,createHash('sha256').update(readFileSync('dist/'+file)).digest('hex').slice(0,16)]));
+// Keep the same two favicon outlines visible throughout the scroll.
+const mark = readFileSync('assets/mark.svg','utf8');
+function initial(letter, box) {
+  const [, path] = mark.match(new RegExp('<path id="letter-'+letter+'" d="([^"]+)"'));
+  return '<svg viewBox="'+box+'" fill="currentColor" fill-rule="evenodd"><path d="'+path+'"/></svg>';
+}
 function publish(path, html, markdown) {
   if (backend) {
     const research = path==='competitor-brief/' ? ' data-research="website-search"' : '';
@@ -62,9 +68,7 @@ function publish(path, html, markdown) {
   write(path+'index.md',markdown.trim()+'\n');
   const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
   const navbar = `<div class="site-bar"><header>
-  <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><span class="wordmark" aria-hidden="true"><em>A<span class="tail">tharva&nbsp;</span></em><span class="surname">D<span class="tail">eshmukh</span></span></span><svg class="monogram" aria-hidden="true" viewBox="0 0 68 44" fill="currentColor">
-    <path fill-rule="evenodd" d="M1 42v-2l5-1L30 2h12C57 2 66 9 66 21.5S56 42 42 42H24v-2l6-1v-9H16l-5.5 9 5.5 1v2ZM18 27h12V8ZM37 5v34h5c10 0 16-6 16-17S52 5 42 5Z"/>
-  </svg></a>
+  <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><span class="wordmark" aria-hidden="true"><em>${initial('a','0 0 42 44')}<span class="tail">tharva&nbsp;</span></em><span class="surname">${initial('d','24 0 44 44')}<span class="tail">eshmukh</span></span></span></a>
   <nav aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
   <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
 </header></div>`;
@@ -78,10 +82,10 @@ function publish(path, html, markdown) {
       <button aria-pressed="false" aria-controls="agent-view">Agent</button>
     </div>
     <script src="${prefix}mode.js"></script></body>`;
-  let page = html.replace('assets/mark.svg"', 'assets/mark.svg?v=4"').replace('</head>',alt+'\n</head>')
+  let page = html.replace('</head>',alt+'\n</head>')
     .replace(/<body[^>]*>/,match=>match+'<div id="human-view">'+navbar).replace('</body>',()=>panel);
   for (const [file,hash] of revisions) {
-    const attr = file.endsWith('.css') ? 'href' : 'src';
+    const attr = !file.endsWith('.js') ? 'href' : 'src';
     page = page.replaceAll(`${attr}="${prefix}${file}"`, `${attr}="${prefix}${file}?v=${hash}"`);
   }
   write(path+'index.html',page);
