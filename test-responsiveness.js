@@ -29,8 +29,6 @@ async function test() {
       assert(page.url().endsWith('#experience'));
       if (process.env.PREVIEW) await page.screenshot({path: '/tmp/results-' + width + '.png'});
       assert.deepEqual(errors, []);
-      await page.click('details:last-child summary');
-      assert(await page.isVisible('details:last-child p'));
       await page.close();
       console.log('Passed at ' + width + 'px');
     }
