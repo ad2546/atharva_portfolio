@@ -62,7 +62,14 @@ if (document.body.hasAttribute('data-count')) {
     if (read('portfolioChoice')!=='yes' || !read('portfolioId')) return;
     let campaign={};
     try {campaign=JSON.parse(decodeURIComponent(read('portfolioUTM')||'{}'));} catch {}
-    navigator.sendBeacon('/events',JSON.stringify({action,page:location.pathname,target:safe(target)||'other',campaign}));
+    const payload={action,page:location.pathname,target:safe(target)||'other',campaign};
+    const cloud=document.body.dataset.backend;
+    if (cloud) {
+      payload.visitor=read('portfolioId');
+      fetch(cloud+'/rest/v1/rpc/portfolio_event',{method:'POST',keepalive:true,referrerPolicy:'no-referrer',
+        headers:{apikey:document.body.dataset.publicKey,'Content-Type':'application/json'},
+        body:JSON.stringify({payload})}).catch(()=>{});
+    } else navigator.sendBeacon('/events',JSON.stringify(payload));
   }
   function startTracking() {
     if (!read('portfolioId')) save('portfolioId',crypto.randomUUID());

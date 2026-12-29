@@ -1,3 +1,26 @@
+const cloud = document.body.dataset.backend;
+async function requestBrief(options={}) {
+  if (!cloud) return fetch('/api/brief',options);
+  const storageKey='portfolio-brief-ticket';
+  if (options.method==='DELETE') {
+    sessionStorage.removeItem(storageKey);
+    return new Response('{}');
+  }
+  const details=options.body ? JSON.parse(options.body) : null;
+  let ticket=sessionStorage.getItem(storageKey);
+  if (details) {
+    ticket=crypto.randomUUID();
+    sessionStorage.setItem(storageKey,ticket);
+  }
+  if (!ticket) return new Response('{"phase":"idle"}');
+  const response=await fetch(cloud+'/rest/v1/rpc/portfolio_request',{
+    method:'POST', cache:'no-store', referrerPolicy:'no-referrer',
+    headers:{'Content-Type':'application/json',apikey:document.body.dataset.publicKey},
+    body:JSON.stringify({ticket_id:ticket,details})
+  });
+  if (!response.ok) throw Error('Queue unavailable');
+  return response;
+}
 const research = document.querySelector('#research');
 const progress = document.querySelector('#progress');
 const report = document.querySelector('#report');
@@ -40,7 +63,7 @@ function displayBrief(result) {
   const reset=add(heading,'button','New brief');
   reset.onclick=async()=>{
     try {
-      const response=await fetch('/api/brief',{method:'DELETE',headers:{'Content-Type':'application/json'}});
+      const response=await requestBrief({method:'DELETE',headers:{'Content-Type':'application/json'}});
       if(!response.ok) throw Error();
       draft(null);
       research.reset();
@@ -153,18 +176,18 @@ function renderState(state) {
     const bar=working.querySelector('progress');
     bar.max=steps.length;
     bar.value=steps.findIndex(step=>state.stage.startsWith(step))+1;
-    timer=setTimeout(poll,1000);
+    timer=setTimeout(poll,cloud?15000:1000);
   } else if (ready) displayBrief(state.result);
   else if(state.error) progress.textContent=state.error;
 }
 async function poll() {
   try {
-    const response=await fetch('/api/brief',{cache:'no-store'});
+    const response=await requestBrief({cache:'no-store'});
     if (!response.ok) throw Error();
     renderState(await response.json());
   } catch {
     working.querySelector('p').textContent='Reconnecting to your brief…';
-    timer=setTimeout(poll,3000);
+    timer=setTimeout(poll,cloud?20000:3000);
   }
 }
 research.addEventListener('submit',async event=>{
@@ -176,9 +199,12 @@ research.addEventListener('submit',async event=>{
   renderState({phase:'running',stage:'Starting research'});
   clearTimeout(timer);
   try{
-    const response=await fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const response=await requestBrief({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     renderState(await response.json());
-  }catch{poll();}
+  }catch{
+    if (cloud) renderState({phase:'failed',error:'Could not confirm your request. Refresh before trying again.'});
+    else poll();
+  }
 });
 if (mode) {
   const saved=draft();
@@ -187,5 +213,11 @@ if (mode) {
   document.querySelector('#coverage').textContent='Website and sitemap research'+(mode.includes('search')?' with public LinkedIn and X search':'')+
     (mode.includes('ai')?' and DeepSeek analysis.':'.')+' Five briefs shared across all visitors per UTC day. Refresh to resume this session.';
   document.querySelector('#brief-example').hidden=true;
-  renderState(JSON.parse(document.querySelector('#brief-state').textContent));
+  if (cloud) {
+    renderState({phase:'idle'});
+    if (sessionStorage.getItem('portfolio-brief-ticket')) {
+      renderState({phase:'running',stage:'Checking your saved request'});
+      poll();
+    }
+  } else renderState(JSON.parse(document.querySelector('#brief-state').textContent));
 }

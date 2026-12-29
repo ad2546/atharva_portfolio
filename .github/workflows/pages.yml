@@ -26,6 +26,9 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium --only-shell
       - run: sh build.sh
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+          PUBLIC_KEY: ${{ vars.PUBLIC_KEY }}
       - run: npm test
       - name: Verify Railway container and discovery endpoints
         run: |

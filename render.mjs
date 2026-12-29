@@ -41,7 +41,19 @@ const home = readFileSync('index.html','utf8')
     {'@type':'ProfilePage', mainEntity:person}))
   .replace('<!-- studies -->', links)
   .replaceAll('{{email}}',profile.email);
+const backend = process.env.BACKEND_URL || '';
+const publicKey = process.env.PUBLIC_KEY || '';
+if ((backend || publicKey) && (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(backend) ||
+    !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(publicKey))) throw Error('Expected Supabase URL and publishable key');
 function publish(path, html, markdown) {
+  if (backend) {
+    const research = path==='competitor-brief/' ? ' data-research="website-search"' : '';
+    html=html.replace('<body','<body data-count data-backend="'+backend+'" data-public-key="'+publicKey+'"'+research)
+      .replace('I agree to save these details with Atharva and receive this one-time report by email when delivery is enabled. Atharva receives a copy.',
+        'I agree that Atharva can store my details in Supabase for 90 days to process this request.')
+      .replace('Research uses public sources. Resend processes your email address and report when email delivery is enabled.',
+        'GitHub Actions researches the public domain on a schedule. Return to this tab within two hours for your report. Email delivery is off.');
+  }
   const prefix = path ? '../' : '';
   mkdirSync('dist/'+path,{recursive:true});
   write(path+'index.md',markdown.trim()+'\n');
@@ -74,7 +86,7 @@ ${toolSummary}
 [Open the research tool](${url(toolPath)})
 
 ## How to use it
-Enter your name, email, company and a competitor domain. Explicit consent is required before saving contact information. Results are private to the browser session. The static version contains an example only.
+Enter your name, email, company and a competitor domain. Explicit consent is required before saving contact information. Results are private to the browser session. The hosted tool runs on a schedule and returns the report in the requesting browser tab.
 
 ## Coverage
 - Seven complete UTC days of recent public updates, plus older sitemap entries marked separately.

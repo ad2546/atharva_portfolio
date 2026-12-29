@@ -55,3 +55,16 @@ LOCAL_COUNTS=1 enables the first-party consent panel and event endpoint on the N
 Example campaign link: http://127.0.0.1:4173/?utm_source=linkedin&utm_medium=social&utm_campaign=gtm_roles&utm_content=bio
 
 Run `node traffic.mjs` privately to see campaigns, browser IDs and clicks. Raw events live in .private/events-YYYY-MM-DD.jsonl. Deleting cookies stops future tracking, while existing files remain until manually removed. Keep logs outside the public build. Static Pages has no event endpoint or live worker.
+
+## Free hosted deployment
+
+Production uses GitHub Pages with the public BACKEND_URL and PUBLIC_KEY repository variables. Build without those variables for a sample-only static site. Apply supabase/portfolio.sql once to a fresh Supabase project. Store a random 32-byte hex token as the PORTFOLIO_WORKER_KEY Actions secret and insert only its lowercase SHA-256 hex digest into portfolio.worker. Never place a Supabase secret key in the build.
+
+The research workflow checks for queued domains every ten minutes on master. GitHub schedules can be delayed. Manual runs use the same queue. Supabase limits requests to five per UTC day, retains contacts for 90 days, and expires access to reports after two hours. Scheduled polling cleans up expired data. Only the domain and an unrelated job ID go to the worker. No paid AI or email API runs in production. Keep the repository public and use standard GitHub-hosted Linux runners.
+
+In the private Supabase SQL editor, inspect leads and opted-in events with the queries below. Keep results private. Public clients cannot read either table. Analytics records browser IDs separately from contact requests and retains events for 30 days, up to 1,000 per UTC day.
+
+```sql
+select created,domain,contact from portfolio.jobs order by created desc;
+select created,data from portfolio.events order by created desc limit 100;
+```
