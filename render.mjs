@@ -76,7 +76,7 @@ function publish(path, html, markdown) {
       <button aria-pressed="false" aria-controls="agent-view">Agent</button>
     </div>
     <script src="${prefix}mode.js"></script></body>`;
-  let page = html.replace('assets/mark.svg"', 'assets/mark.svg?v=3"').replace('</head>',alt+'\n</head>')
+  let page = html.replace('assets/mark.svg"', 'assets/mark.svg?v=4"').replace('</head>',alt+'\n</head>')
     .replace(/<body[^>]*>/,match=>match+'<div id="human-view">'+navbar).replace('</body>',()=>panel);
   for (const [file,hash] of revisions) {
     const attr = file.endsWith('.css') ? 'href' : 'src';
