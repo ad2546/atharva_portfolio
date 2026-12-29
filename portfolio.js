@@ -131,3 +131,22 @@ if (document.body.dataset.research) {
   document.querySelector('#brief-example').hidden = true;
   research.hidden = false;
 }
+
+const views = document.querySelectorAll('.focus-switch button');
+for (const button of views) {
+  button.addEventListener('click', () => {
+    hide();
+    for (const option of views) {
+      const selected = button === option;
+      option.setAttribute('aria-pressed', String(selected));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+    }
+  });
+}
+
+const graphObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    entry.target.classList.toggle('on-screen', entry.isIntersecting);
+  }
+}, {threshold:0.3});
+document.querySelectorAll('.landscape').forEach(figure => graphObserver.observe(figure));

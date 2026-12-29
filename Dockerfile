@@ -2,7 +2,7 @@ FROM node:22-alpine
 WORKDIR /app
 COPY --chown=node:node build.sh index.html portfolio.js render.mjs profile.json posts.json server.mjs brief-server.mjs ./
 COPY --chown=node:node styles/portfolio.css styles/
-COPY --chown=node:node assets/mark.svg assets/meadow.jpg assets/news-normal.woff2 assets/news-italic.woff2 assets/news-license.txt assets/cursor.svg assets/cursor-active.svg assets/preview.png assets/dm.woff2 assets/dm-license.txt assets/
+COPY --chown=node:node assets/mark.svg assets/meadow.jpg assets/hills.jpg assets/news-normal.woff2 assets/news-italic.woff2 assets/news-license.txt assets/cursor.svg assets/cursor-active.svg assets/preview.png assets/dm.woff2 assets/dm-license.txt assets/
 COPY --chown=node:node assets/tools/ assets/tools/
 RUN mkdir dist && chown node:node dist
 USER node

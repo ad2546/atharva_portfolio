@@ -34,22 +34,90 @@
 <button id="pause" aria-label="Pause motion">Ⅱ</button>
 </div>
 <main>
-  <section class="block" id="experience">
-    <h2>Experience</h2>
+  <section id="experience" aria-labelledby="experience-title">
+    <div class="role-heading">
+      <div>
+        <h2 id="experience-title">Experience</h2>
+        <h3>Bectran</h3>
+        <p>Go-to-Market Analyst <small>Current role</small></p>
+      </div>
+      <p>I work across sales and marketing to understand which buyers to reach, what earns a response and where opportunities stall. I use that research to improve outreach and build tools that give reps more time with buyers.</p>
+    </div>
+    <div class="focus-switch" role="group" aria-label="Explore my work">
+      <button aria-pressed="true" aria-controls="funnel">GTM analytics</button>
+      <button aria-pressed="false" aria-controls="automation">Automation</button>
+      <button aria-pressed="false" aria-controls="research-view">Buyer research</button>
+    </div>
+    <div class="case-view" id="funnel">
+      <figure class="landscape">
+        <figcaption>Qualified conversations per week</figcaption>
+        <p>Illustrative data · Fictional campaign</p>
+        <div class="trend" role="group" aria-label="Weekly qualified conversations, scale from zero to twenty">
+          <svg viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#f8d68a" stop-opacity=".42"/><stop offset="1" stop-color="#f8d68a" stop-opacity=".02"/></linearGradient></defs>
+            <path d="M0 140L100 110L200 120L300 70L400 80L500 30V200H0Z" fill="url(#wash)"/>
+            <path class="rising" pathLength="1" d="M0 140L100 110L200 120L300 70L400 80L500 30" stroke="#ffdc90" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/>
+          </svg>
+          <button style="left:0%;bottom:30%" data-tip="Week 1 · 6 qualified conversations"><b>6</b></button><span style="left:0%">W1</span>
+          <button style="left:20%;bottom:45%" data-tip="Week 2 · 9 qualified conversations"><b>9</b></button><span style="left:20%">W2</span>
+          <button style="left:40%;bottom:40%" data-tip="Week 3 · 8 qualified conversations"><b>8</b></button><span style="left:40%">W3</span>
+          <button style="left:60%;bottom:65%" data-tip="Week 4 · 13 qualified conversations"><b>13</b></button><span style="left:60%">W4</span>
+          <button style="left:80%;bottom:60%" data-tip="Week 5 · 12 qualified conversations"><b>12</b></button><span style="left:80%">W5</span>
+          <button style="left:100%;bottom:85%" data-tip="Week 6 · 17 qualified conversations"><b>17</b></button><span style="left:100%">W6</span>
+        </div>
+      </figure>
+      <div class="reading">
+        <h4>Which replies become real conversations?</h4>
+        <p>I compare similar audiences at each stage, from the first response to a qualified conversation. A jump in replies can hide a shift toward buyers who are less likely to move forward.</p>
+        <p>In this example, week six brings 17 qualified conversations. Before expanding the campaign, I’d check whether the team reached more people or converted a larger share of them.</p>
+        <a href="gtm-analyst-funnel-audit/">Read my funnel analysis ↗</a>
+      </div>
+    </div>
+    <div class="case-view" id="automation" hidden>
+      <figure class="landscape">
+        <figcaption>Time per account</figcaption>
+        <p>Illustrative data · Fictional workflow</p>
+        <div class="duration">
+          <button data-tip="Manual research, record entry and review take 12 minutes per account in this example.">Manual <b>12 min</b><i></i></button>
+          <button data-tip="Automating repetitive steps leaves five minutes for human review.">With automation <b>5 min</b><i style="width:41.667%"></i></button>
+        </div>
+      </figure>
+      <div class="reading">
+        <h4>What should a rep still review?</h4>
+        <p>I map the work between finding a company and starting a conversation. I look for repetitive steps like retyping information, then identify decisions that need a person’s judgment.</p>
+        <p>In this example, saving seven minutes across 60 accounts gives a rep seven hours back. I’d also check for duplicate contacts and incorrect assignments before calling it a success.</p>
+        <a href="gtm-engineering-crm-retries/">Explore my CRM example ↗</a>
+      </div>
+    </div>
+    <div class="case-view" id="research-view" hidden>
+      <figure class="landscape">
+        <figcaption>What buyers ask about</figcaption>
+        <p>Illustrative data · 20 fictional conversations</p>
+        <div class="questions">
+          <div class="ring" role="img" aria-label="20 conversations, 45% setup, 35% integrations, 20% pricing"><strong>20</strong></div>
+          <div>
+            <button data-tip="9 of 20 conversations focused on getting started.">Setup <b>45%</b></button>
+            <button data-tip="7 of 20 conversations focused on integrations.">Integrations <b>35%</b></button>
+            <button data-tip="4 of 20 conversations focused on cost.">Pricing <b>20%</b></button>
+          </div>
+        </div>
+      </figure>
+      <div class="reading">
+        <h4>What would make the next call easier?</h4>
+        <p>I group recurring questions by theme and compare them with how alternatives are positioned. That helps me turn competitive research into short talking points reps can use in a conversation.</p>
+        <p>Here, nearly half the buyers ask about setup. I’d start with a short walkthrough that shows what happens on day one and who needs to be involved.</p>
+        <a href="#brief">Explore the competitor brief ↓</a>
+      </div>
+    </div>
+    <div class="practice">
+      <div><h4>Audience research</h4><p>I translate an ideal customer profile into criteria a rep can apply to an individual account. I separate evidence of a good fit from signals that the timing might be right.</p></div>
+      <div><h4>Campaign design</h4><p>I tailor outreach to the buyer’s industry and responsibilities. I compare similar groups and change one part of the message at a time so I can interpret the result.</p></div>
+      <div><h4>Sales enablement</h4><p>I distill product news, common objections and market changes into concise notes. Each note gives the rep a question to ask and a source to check.</p></div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Earlier roles</h2>
     <div>
-      <article class="featured">
-        <div class="company"><h3>Bectran</h3><small>Current role</small></div>
-        <h4>Go-to-Market Analyst</h4>
-        <p>I work across sales and marketing to understand how buyers discover a product, what makes them respond and where opportunities stall.</p>
-        <dl>
-          <dt>GTM analytics</dt><dd>I compare how different audiences move through the sales funnel and help teams decide what to test next.</dd>
-          <dt>Sales automation</dt><dd>I look for repetitive work in the sales process and build tools that give reps more time with buyers.</dd>
-          <dt>Competitive intelligence</dt><dd>I turn buyer questions and competitive research into practical guidance for sales conversations.</dd>
-          <dt>Audience research</dt><dd>I translate an ideal customer profile into criteria a rep can use to decide whether an account is worth pursuing.</dd>
-          <dt>Sales enablement</dt><dd>I distill market news and recurring objections into concise talking points that reps can use before a call.</dd>
-        </dl>
-        <details class="approach"><summary>How I evaluate a campaign</summary><p>I start with a question the team can act on. If replies go up, are we reaching more of the right buyers? I compare similar audiences and follow responses through to qualified conversations before recommending what to repeat.</p></details>
-      </article>
       <article>
         <div class="company"><h3>ContextQA</h3><time>Feb – Mar 2026</time></div>
         <h4>Forward Deployed AI Engineer · Contract</h4>

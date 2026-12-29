@@ -38,6 +38,17 @@ async function test() {
       assert(!await page.isVisible('#tip'));
       await page.click('.primary');
       assert(page.url().endsWith('#experience'));
+      for (const panel of ['automation', 'research-view', 'funnel']) {
+        await page.click('[aria-controls="' + panel + '"]');
+        assert.equal(await page.locator('.case-view:visible').count(), 1);
+        const view = page.locator('#' + panel);
+        assert(await view.isVisible());
+        assert.match(await view.innerText(), /Illustrative data/);
+        await view.locator('[data-tip]').first().click();
+        assert(await page.isVisible('#tip'));
+        await page.keyboard.press('Escape');
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      }
       if (process.env.PREVIEW) await page.screenshot({path: '/tmp/results-' + width + '.png'});
       assert.deepEqual(errors, []);
       for (const link of await page.locator("#blog .project").all()) {
