@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const profile = JSON.parse(readFileSync('profile.json', 'utf8'));
@@ -45,6 +46,8 @@ const backend = process.env.BACKEND_URL || '';
 const publicKey = process.env.PUBLIC_KEY || '';
 if ((backend || publicKey) && (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(backend) ||
     !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(publicKey))) throw Error('Expected Supabase URL and publishable key');
+const revisions = new Map(['styles/portfolio.css','mode.js','research.js','portfolio.js'].map(file =>
+  [file,createHash('sha256').update(readFileSync('dist/'+file)).digest('hex').slice(0,16)]));
 function publish(path, html, markdown) {
   if (backend) {
     const research = path==='competitor-brief/' ? ' data-research="website-search"' : '';
@@ -73,8 +76,13 @@ function publish(path, html, markdown) {
       <button aria-pressed="false" aria-controls="agent-view">Agent</button>
     </div>
     <script src="${prefix}mode.js"></script></body>`;
-  write(path+'index.html',html.replace('</head>',alt+'\n</head>')
-    .replace(/<body[^>]*>/,match=>match+'<div id="human-view">'+navbar).replace('</body>',()=>panel));
+  let page = html.replace('</head>',alt+'\n</head>')
+    .replace(/<body[^>]*>/,match=>match+'<div id="human-view">'+navbar).replace('</body>',()=>panel);
+  for (const [file,hash] of revisions) {
+    const attr = file.endsWith('.css') ? 'href' : 'src';
+    page = page.replaceAll(`${attr}="${prefix}${file}"`, `${attr}="${prefix}${file}?v=${hash}"`);
+  }
+  write(path+'index.html',page);
 }
 const toolPath='competitor-brief/';
 const toolTitle='Free competitor brief for sales teams | Atharva Deshmukh';

@@ -17,6 +17,13 @@ async function test() {
         await consent.click();
         assert(!await page.locator('.privacy-panel').isVisible());
       }
+      assert(await page.evaluate(() => {
+        const css = selector => getComputedStyle(document.querySelector(selector));
+        return parseFloat(css('#experience').paddingTop) >= 48 &&
+          css('.role-heading').display === 'grid' &&
+          parseFloat(css('.focus-switch button').borderRadius) >= 20 &&
+          document.querySelector('link[rel=stylesheet]').href.includes('?v=');
+      }), 'Experience layout and versioned styles must load');
       assert.equal(await page.locator(".hero h1").textContent(), "GTM Analyst");
       assert.equal(await page.evaluate(() => document.querySelector("#experience").getBoundingClientRect().top), height);
       assert(await page.evaluate(() => {
