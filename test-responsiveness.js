@@ -28,6 +28,10 @@ async function test() {
       await page.click('#pause');
       assert(!await page.evaluate(() => document.querySelector('#machine').animationsPaused()));
       await page.locator(".stage").first().scrollIntoViewIfNeeded();
+      assert(await page.evaluate(() => ["body", ".hero", "a", "#pause", ".stage img", ".chart i"].every(selector => {
+        const cursor = getComputedStyle(document.querySelector(selector)).cursor;
+        return cursor.includes("cursor") && !cursor.includes("help") && !cursor.includes("none");
+      })));
       await page.hover('.stage');
       assert(await page.isVisible('#tip'));
       await page.keyboard.press('Escape');

@@ -59,7 +59,6 @@ dl{margin:32px 0 0;display:grid;grid-template-columns:30% 1fr;row-gap:20px}
 dt{font-weight:600;padding-right:12px}
 dd{margin:0;color:var(--muted)}
 #tip{position:fixed;z-index:5;background:#20241f;color:white;font-size:14px;width:min(248px,92vw);padding:12px 16px;border-radius:10px;pointer-events:none;box-shadow:0 6px 24px #121a1426}
-[data-tip]{cursor:help}
 .stack{border-block:1px solid var(--line);padding:36px 0;gap:14px}
 .stack span{font-size:clamp(15px,1.45vw,20px);letter-spacing:-.03em;font-weight:620;gap:8px}
 .stack img{width:1.55em;height:1.55em;object-fit:contain;border-radius:6px}
@@ -102,9 +101,6 @@ footer h2{width:100%}
 .chart i{transform-origin:left;animation:grow .8s ease-out}
 @keyframes grow{from{transform:scaleX(0)}}
 }
-@media(pointer:fine){
-body{cursor:url(../assets/cursor.svg) 2 2,auto}
-}
 footer p{flex-basis:100%;max-width:none}
 .study{max-width:720px;padding:60px 0 96px}
 .study a{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:4px}
@@ -140,3 +136,6 @@ dd{margin-bottom:14px}
   .actions a{padding:8px 14px}
   #pause{bottom:8px}
 }
+html{cursor:url(../assets/cursor.svg) 2 2,default}
+body,body *{cursor:inherit}
+body :is(a,button,[data-tip]),body :is(a,button,[data-tip]) *{cursor:url(../assets/cursor-active.svg) 2 2,pointer}
