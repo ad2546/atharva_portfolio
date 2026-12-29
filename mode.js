@@ -119,9 +119,8 @@ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reduceMotion.addEventListener('change',syncNavigation);
 function sizeName(){
   for(const part of siteBar.querySelectorAll('.tail')){
-    const span=part.firstElementChild;
     const range=document.createRange();
-    range.selectNodeContents(span);
+    range.selectNodeContents(part);
     part.style.setProperty('--full-width',(range.getBoundingClientRect().width+2)+'px');
   }
 }

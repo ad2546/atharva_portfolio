@@ -62,7 +62,9 @@ function publish(path, html, markdown) {
   write(path+'index.md',markdown.trim()+'\n');
   const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
   const navbar = `<div class="site-bar"><header>
-  <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><span aria-hidden="true">A<span class="tail"><span>tharva&nbsp;</span></span><em>D<span class="tail"><span>eshmukh</span></span></em></span></a>
+  <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><span class="wordmark" aria-hidden="true"><em>A<span class="tail">tharva&nbsp;</span></em><span class="surname">D<span class="tail">eshmukh</span></span></span><svg class="monogram" aria-hidden="true" viewBox="0 0 68 44" fill="currentColor">
+    <path fill-rule="evenodd" d="M1 42v-2l5-1L30 2h12C57 2 66 9 66 21.5S56 42 42 42H24v-2l6-1v-9H16l-5.5 9 5.5 1v2ZM18 27h12V8ZM37 5v34h5c10 0 16-6 16-17S52 5 42 5Z"/>
+  </svg></a>
   <nav aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
   <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
 </header></div>`;
