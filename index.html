@@ -15,7 +15,7 @@
 <div class="cover">
 <header>
   <a class="identity" href="#top">Atharva Deshmukh</a>
-  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#brief">Brief</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#about">About</a></nav>
+  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#about">About</a><a class="free-link" href="competitor-brief/">Try a free brief ↗</a></nav>
   <a class="contact" href="#contact">Get in touch ↗</a>
 </header>
 <section class="hero" aria-label="Introduction">
@@ -106,7 +106,7 @@
         <h4>What would make the next call easier?</h4>
         <p>I group recurring questions by theme and compare them with how alternatives are positioned. That helps me turn competitive research into short talking points reps can use in a conversation.</p>
         <p>Here, nearly half the buyers ask about setup. I’d start with a short walkthrough that shows what happens on day one and who needs to be involved.</p>
-        <a href="#brief">Explore the competitor brief ↓</a>
+        <a href="competitor-brief/">Explore the competitor brief ↗</a>
       </div>
     </div>
     <div class="practice">
@@ -135,35 +135,6 @@
     </div>
   </section>
 
-  <section class="block" id="brief">
-    <div>
-      <h2>Competitor<br><em>brief</em></h2>
-      <p>Catch up on the past seven days of company news, product updates and public posts from leadership.</p>
-    </div>
-    <div class="brief-panel">
-      <div id="brief-example">
-        <h3>Sample brief</h3>
-        <p>A fictional example of a weekly update.</p>
-        <p><strong>Website</strong> Northwind launched a self-service plan for smaller teams.</p>
-        <p><strong>Product</strong> The product lead shared a walkthrough of the new onboarding flow.</p>
-      </div>
-      <form id="research" hidden method="post" action="/api/brief">
-        <h3>Get a weekly snapshot</h3>
-        <p id="coverage"></p>
-        <div class="fields">
-          <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
-          <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-          <label>Your company<input name="company" autocomplete="organization" maxlength="120" required></label>
-          <label>Competitor website<input name="competitor" placeholder="example.com" autocapitalize="none" maxlength="253" required></label>
-        </div>
-        <label class="consent"><input name="consent" type="checkbox" required> I agree that Atharva can save these details for this request and contact me about the brief.</label>
-        <p class="privacy">Only the competitor domain and public material go to research providers. <a href="mailto:{{email}}">Request deletion</a> at any time.</p>
-        <button type="submit">Generate brief ↗</button>
-        <p id="progress" role="status"></p>
-      </form>
-      <div id="report" hidden tabindex="-1"></div>
-    </div>
-  </section>
   <section class="toolkit" aria-label="GTM toolkit">
     <h2>My GTM toolkit</h2>
     <p>Explore an example of how a sales team can follow up on a website visit.</p>
@@ -179,20 +150,47 @@
 
     </div>
     <button id="flow-toggle" aria-label="Pause workflow">Pause workflow</button>
-  <section class="stack" aria-label="GTM tools">
-    <span><img src="assets/tools/clay.png" alt="">Clay</span>
-    <span><img src="assets/tools/salesforce.png" alt="">Salesforce</span>
-    <span><img src="assets/tools/amplemarket.png" alt="">Amplemarket</span>
-    <span><img src="assets/tools/wiza.png" alt="">Wiza</span>
-    <span><img src="assets/tools/chorus.png" alt="">Chorus.ai</span>
-    <span><img src="assets/tools/outreach.png" alt="">Outreach</span>
-    <span><img src="assets/tools/warmly.png" alt="">Warmly</span>
-  </section>
+    <div class="tool-filters" role="group" aria-label="Filter toolkit">
+      <button aria-pressed="true">All</button>
+      <button aria-pressed="false">AI &amp; research</button>
+      <button aria-pressed="false">Sales</button>
+      <button aria-pressed="false">Automation</button>
+      <button aria-pressed="false">Development</button>
+    </div>
+    <div class="directory">
+      <a data-group="AI &amp; research" href="https://thejevai.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/jev.png" alt="" width="32" height="32"><span>Jev<small>Decision scoring</small></span></a>
+      <a data-group="AI &amp; research" href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/claude.png" alt="" width="32" height="32"><span>Claude<small>Research synthesis</small></span></a>
+      <a data-group="AI &amp; research" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/chatgpt.png" alt="" width="32" height="32"><span>ChatGPT<small>Message drafting</small></span></a>
+      <a data-group="AI &amp; research" href="https://deepseek.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/deepseek.png" alt="" width="32" height="32"><span>DeepSeek<small>Brief generation</small></span></a>
+      <a data-group="AI &amp; research" href="https://clay.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/clay.png" alt="" width="32" height="32"><span>Clay<small>Enrichment</small></span></a>
+      <a data-group="AI &amp; research" href="https://wiza.co/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/wiza.png" alt="" width="32" height="32"><span>Wiza<small>Contact data</small></span></a>
+      <a data-group="AI &amp; research" href="https://apollo.io/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/apollo.png" alt="" width="32" height="32"><span>Apollo<small>Prospecting</small></span></a>
+      <a data-group="AI &amp; research" href="https://warmly.ai/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/warmly.png" alt="" width="32" height="32"><span>Warmly<small>Visitor signals</small></span></a>
+      <a data-group="Sales" href="https://salesforce.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/salesforce.png" alt="" width="32" height="32"><span>Salesforce<small>Pipeline tracking</small></span></a>
+      <a data-group="Sales" href="https://hubspot.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/hubspot.png" alt="" width="32" height="32"><span>HubSpot<small>Lifecycle reporting</small></span></a>
+      <a data-group="Sales" href="https://amplemarket.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/amplemarket.png" alt="" width="32" height="32"><span>Amplemarket<small>Multichannel outreach</small></span></a>
+      <a data-group="Sales" href="https://outreach.io/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/outreach.png" alt="" width="32" height="32"><span>Outreach<small>Sales sequences</small></span></a>
+      <a data-group="Sales" href="https://chorus.ai/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/chorus.png" alt="" width="32" height="32"><span>Chorus.ai<small>Conversation insights</small></span></a>
+      <a data-group="Sales" href="https://gong.io/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/gong.png" alt="" width="32" height="32"><span>Gong<small>Call analysis</small></span></a>
+      <a data-group="Automation" href="https://n8n.io/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/n8n.png" alt="" width="32" height="32"><span>n8n<small>Workflow execution</small></span></a>
+      <a data-group="Automation" href="https://zapier.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/zapier.png" alt="" width="32" height="32"><span>Zapier<small>App integrations</small></span></a>
+      <a data-group="Automation" href="https://make.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/make.png" alt="" width="32" height="32"><span>Make<small>Visual automation</small></span></a>
+      <a data-group="Automation" href="https://airbyte.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/airbyte.png" alt="" width="32" height="32"><span>Airbyte<small>Data movement</small></span></a>
+      <a data-group="Development" href="https://python.org/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/python.png" alt="" width="32" height="32"><span>Python<small>Data processing</small></span></a>
+      <a data-group="Development" href="https://github.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/github.png" alt="" width="32" height="32"><span>GitHub<small>Source control</small></span></a>
+      <a data-group="Development" href="https://postman.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/postman.png" alt="" width="32" height="32"><span>Postman<small>API testing</small></span></a>
+      <a data-group="Development" href="https://supabase.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/supabase.png" alt="" width="32" height="32"><span>Supabase<small>Postgres backend</small></span></a>
+      <a data-group="Development" href="https://cursor.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/cursor.png" alt="" width="32" height="32"><span>Cursor<small>AI-assisted coding</small></span></a>
+      <a data-group="Development" href="https://railway.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/railway.png" alt="" width="32" height="32"><span>Railway<small>Deployment</small></span></a>
+      <a data-group="Development" href="https://scrapling.readthedocs.io/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/scrapling.png" alt="" width="32" height="32"><span>Scrapling<small>Website extraction</small></span></a>
+    </div>
+
 
   </section>
   <section class="block" id="projects">
     <h2>Selected projects</h2>
     <div>
+      <a class="project" href="competitor-brief/"><h3>Free competitor brief</h3><p>Explore a competitor’s website, public leadership profiles and recent updates in one sourced report.</p></a>
       <a class="project" href="https://github.com/ad2546/data-visualization-platform"><h3>Vizard AI</h3><p>Turns raw datasets into charts and answers business questions using LangChain.</p></a>
       <a class="project" href="https://github.com/ad2546/LendSafe"><h3>LendSafe</h3><p>Explains lending decisions in plain language with a fine-tuned IBM Granite model.</p></a>
       <a class="project" href="https://github.com/ad2546/sloppy-stoppie-plugin"><h3>Sloppy-Stoppie</h3><p>A Claude Code plugin that flags repetitive design patterns in generated interfaces.</p></a>

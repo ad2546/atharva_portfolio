@@ -29,3 +29,15 @@ for (const path of ['posts.json','server.mjs','.git/config','README.md']) {
   assert.equal((await fetch(new URL(path,base))).status,404);
 }
 console.log('Verified public routes, profile, feed, schema and sitemap');
+const tool = await get('competitor-brief/');
+assert(home.includes('href="competitor-brief/"'));
+assert(tool.includes('WebApplication'));
+assert(sitemap.includes('/competitor-brief/'));
+assert((await get('llms.txt')).includes('competitor-brief/index.md'));
+for (const path of ['', 'competitor-brief/', ...profile.articles.map(a=>a.url.slice(profile.url.length))]) {
+  const markdown = await get(path+'index.md');
+  assert(markdown.startsWith('# '));
+  const negotiated = await fetch(new URL(path,base),{headers:{Accept:'text/markdown'}});
+  assert.equal(markdown,await negotiated.text());
+  assert(!markdown.includes('brief-state'));
+}

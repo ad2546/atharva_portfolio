@@ -19,6 +19,9 @@ class BriefTests(unittest.TestCase):
         env = patch.dict(os.environ, {"BRIEF_DIR":tmp.name,"BRAVE_SEARCH_API_KEY":"","DEEPSEEK_API_KEY":"test"})
         env.start()
         self.addCleanup(env.stop)
+        discovery = patch.object(brief,"discover",return_value={"people":[],"pages":[]})
+        discovery.start()
+        self.addCleanup(discovery.stop)
         self.db = brief.database()
         self.addCleanup(self.db.close)
 
@@ -83,3 +86,20 @@ class BriefTests(unittest.TestCase):
         with patch.dict(os.environ, {"BRAVE_SEARCH_API_KEY":"test","DEEPSEEK_API_KEY":""}), \
                 patch.object(brief,"search",return_value=found),patch.object(brief,"website",return_value=[]):
             self.assertEqual(brief.run(FORM,self.db)["updates"],[])
+
+    def test_discovery_dates_people_and_profile_links(self):
+        from discovery import discover
+        from types import SimpleNamespace
+        fixtures = {
+            'https://example.com/': '<meta property="og:site_name" content="Blue"><a href="/team">Team</a>',
+            'https://example.com/team': '<div><h3>Robin Green</h3><p>CEO</p><a href="https://www.linkedin.com/in/robingreen">Bio</a><a href="https://x.com/robingreen">Posts</a></div>',
+            'https://example.com/sitemap.xml': '<urlset><url><loc>https://example.com/news</loc><lastmod>2023-06-01</lastmod></url><url><loc>https://other.example/news</loc><lastmod>2024-10-31</lastmod></url></urlset>',
+            'https://example.com/news':'<h1>News</h1>',
+        }
+        site = SimpleNamespace(policies={},read=lambda url:(Selector(fixtures[url]),url) if url in fixtures else None)
+        result=discover('example.com',site,brief.allowed,brief.TODAY,lambda stage:None)
+        self.assertEqual(result['name'],'Blue')
+        self.assertEqual(len(result['pages']),1)
+        self.assertEqual(result['pages'][0]['modified'],'2023-06-01')
+        self.assertFalse(result['pages'][0]['published'])
+        self.assertEqual(set(result['people'][0]['profiles']),{'LinkedIn','X'})

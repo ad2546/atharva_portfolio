@@ -1,3 +1,4 @@
+if (location.hash === '#brief') location.replace('competitor-brief/');
 const machine = document.querySelector('#machine');
 const pause = document.querySelector('#pause');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,70 +67,14 @@ document.addEventListener('keydown', e => {
 window.addEventListener('scroll', hide);
 window.addEventListener('resize', hide);
 
-const research = document.querySelector('#research');
-const progress = document.querySelector('#progress');
-const report = document.querySelector('#report');
-
-function displayBrief(result) {
-  report.replaceChildren();
-  const line = (tag, text) => {
-    const element = document.createElement(tag);
-    element.textContent = text;
-    report.append(element);
-    return element;
-  };
-  line('h3', result.domain);
-  line('p', result.start + ' to ' + result.end + ' UTC');
-  for (const item of result.updates) {
-    line('h4', item.kind);
-    line('p', item.text);
-    const link = line('a', item.date + ' · Read source ↗');
-    link.href = item.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  }
-  for (const note of result.notes) line('p', note);
-  report.hidden = false;
-  report.focus();
-}
-
-research.addEventListener('submit', async event => {
-  event.preventDefault();
-  const button = research.querySelector('button');
-  if (button.disabled) return;
-  const payload = Object.fromEntries(new FormData(research));
-  payload.consent = research.elements.consent.checked;
-  button.disabled = true;
-  report.hidden = true;
-  progress.textContent = 'Checking dated sources. This can take up to a minute…';
-  try {
-    const response = await fetch('/api/brief', {
-      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      progress.textContent = result.error;
-      return;
+const filters=document.querySelectorAll('.tool-filters button');
+for(const filter of filters){
+  filter.onclick=()=>{
+    for(const option of filters) option.setAttribute('aria-pressed',String(option===filter));
+    for(const tool of document.querySelectorAll('.directory a')){
+      tool.hidden=filter.textContent!=='All' && tool.dataset.group!==filter.textContent;
     }
-    progress.textContent = 'Request saved. Review the sources below.';
-    displayBrief(result);
-    research.reset();
-  } catch {
-    progress.textContent = 'The service could not return a brief. Please try later.';
-  } finally {
-    button.disabled = false;
-  }
-});
-
-if (document.body.dataset.research) {
-  const mode = document.body.dataset.research;
-  document.querySelector('#coverage').textContent = (mode.includes('search')
-    ? 'Checks the website and publicly indexed LinkedIn posts from the company, CEO, CTO and product team.'
-    : 'Website only. LinkedIn search is offline.') +
-    (mode.includes('ai') ? ' DeepSeek summarizes available sources.' : ' Showing source excerpts without AI.') +
-    ' Five requests per day across all visitors. Results appear here.';
-  document.querySelector('#brief-example').hidden = true;
-  research.hidden = false;
+  };
 }
 
 const views = document.querySelectorAll('.focus-switch button');

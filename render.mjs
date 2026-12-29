@@ -20,7 +20,7 @@ function metadata(path, title, description, entity) {
   return `<title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${escape(url(path))}">
-<meta property="og:type" content="${path ? 'article' : 'profile'}">
+<meta property="og:type" content="${path === 'competitor-brief/' ? 'website' : path ? 'article' : 'profile'}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${escape(url(path))}">
@@ -40,14 +40,97 @@ const home = readFileSync('index.html','utf8')
     {'@type':'ProfilePage', mainEntity:person}))
   .replace('<!-- studies -->', links)
   .replaceAll('{{email}}',profile.email);
-write('index.html',home);
+function publish(path, html, markdown) {
+  const prefix = path ? '../' : '';
+  mkdirSync('dist/'+path,{recursive:true});
+  write(path+'index.md',markdown.trim()+'\n');
+  const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
+  const panel=`</div>
+    <section id="agent-view" inert aria-hidden="true" aria-label="Agent view">
+      <div class="agent-inner"><div class="agent-actions"><a href="index.md">Raw Markdown ↗</a><button>Copy Markdown</button></div>
+      <pre>${escape(markdown.trim())}</pre></div>
+    </section>
+    <div class="view-switch" role="group" aria-label="Page format">
+      <button aria-pressed="true" aria-controls="human-view">Human</button>
+      <button aria-pressed="false" aria-controls="agent-view">Agent</button>
+    </div>
+    <script src="${prefix}mode.js"></script></body>`;
+  write(path+'index.html',html.replace('</head>',alt+'\n</head>')
+    .replace(/<body[^>]*>/,match=>match+'<div id="human-view">').replace('</body>',()=>panel));
+}
+const toolPath='competitor-brief/';
+const toolTitle='Free competitor brief for sales teams | Atharva Deshmukh';
+const toolSummary='Research company pages, leadership profiles and recent public updates. Get a weekly competitor brief with sources and sales questions.';
+const tool=readFileSync('brief.html','utf8').replaceAll('{{email}}',profile.email)
+  .replace('<!-- metadata -->',metadata(toolPath,toolTitle,toolSummary,{
+    '@type':'WebApplication',name:'Free competitor brief',description:toolSummary,
+    applicationCategory:'BusinessApplication',operatingSystem:'Web',creator:person,
+    offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}
+  }));
+publish(toolPath,tool,`# Free competitor brief
+${toolSummary}
+
+[Open the research tool](${url(toolPath)})
+
+## How to use it
+Enter your name, email, company and a competitor domain. Explicit consent is required before saving contact information. Results are private to the browser session. The static version contains an example only.
+
+## Coverage
+- Seven complete UTC days of recent public updates, plus older sitemap entries marked separately.
+- Named people and public profile links from company sources.
+- Indexed LinkedIn and X results when social search is available.
+- Suggested sales questions linked to evidence. Verify all claims with the original sources.
+
+[Author: Atharva Deshmukh](${base.href})
+`);
+const workLinks=articles.map(a=>'- ['+a.title+']('+url(a.slug+'/index.md')+')').join('\n');
+publish('',home,`# ${profile.name}
+
+GTM Analyst at Bectran. Go-to-market analytics, sales automation, competitive intelligence and GTM engineering.
+
+## Experience
+- Bectran — Go-to-Market Analyst. Audience research, campaign design, funnel analysis and sales enablement. The portfolio charts use fictional data.
+- ContextQA — Forward Deployed AI Engineer. Built a CRM for 115+ leads and reduced lead processing time by 60%.
+- CrowdDoing — Data Scientist. Built wildfire detection models using satellite imagery and sensor data.
+
+## Skills
+${profile.skills.join(', ')}.
+
+## Projects
+- [Free competitor brief](${url(toolPath+'index.md')})
+- [Vizard AI](https://github.com/ad2546/data-visualization-platform)
+- [LendSafe](https://github.com/ad2546/LendSafe)
+- [Sloppy-Stoppie](https://github.com/ad2546/sloppy-stoppie-plugin)
+
+## GTM field notes
+${workLinks}
+
+## Education and contact
+Master’s in IT and analytics, Rochester Institute of Technology, 2025.
+- [Email](mailto:${profile.email})
+- [LinkedIn](${profile.profiles[0]})
+- [GitHub](${profile.profiles[1]})
+- [Structured profile](${url('profile.json')})
+`);
+write('llms.txt',`# Atharva Deshmukh
+
+> Portfolio of a GTM Analyst working in sales automation, analytics and applied AI.
+
+## Portfolio
+- [Profile](${url('index.md')})
+- [Competitor brief](${url(toolPath+'index.md')})
+
+## Writing
+${workLinks}
+`);
+
 write('profile.json',JSON.stringify({...profile,url:base.href,articles:articles.map(({topic,title,slug})=>({topic,title,url:url(slug+'/')}))},null,2));
 for (const [index,item] of articles.entries()) {
   mkdirSync('dist/' + item.slug,{recursive:true});
   const next = articles[(index+1)%articles.length];
   const meta = metadata(item.slug+'/', item.title + ' | ' + profile.name,
     item.summary, {'@type':'BlogPosting',headline:item.title,description:item.summary,author:person,datePublished:item.date,image:url('assets/preview.png')});
-  write(item.slug+'/index.html', `<!doctype html>
+  publish(item.slug+'/', `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${meta}
 <link rel="stylesheet" href="../styles/portfolio.css"><link rel="icon" href="../assets/mark.svg"></head>
@@ -56,9 +139,18 @@ ${meta}
 <p>${escape(item.topic)} by <a href="../#about">Atharva Deshmukh</a> · <time datetime="${item.date}">${dated(item)}</time></p><h1>${escape(item.title)}</h1>
 <p>${escape(item.summary)}</p>
 ${item.sections.map(([q,a])=>`<h2>${escape(q)}</h2><p>${escape(a)}</p>`).join('\n')}
-</article><a href="../${next.slug}/">${escape(next.title)} →</a></main></body></html>`);
+</article><a href="../${next.slug}/">${escape(next.title)} →</a><p><a href="../competitor-brief/">Try a free competitor brief ↗</a></p></main></body></html>`,
+    `# ${item.title}
+
+By ${profile.name} · ${item.date}
+
+${item.summary}
+
+${item.sections.map(([q,a])=>'## '+q+'\n\n'+a).join('\n\n')}
+
+[Free competitor brief](${url(toolPath)}) · [Portfolio](${base.href})`);
 }
-const paths = ['',...articles.map(item => item.slug+'/')];
+const paths = ['',toolPath,...articles.map(item => item.slug+'/')];
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(path => '<url><loc>'+escape(url(path))+'</loc></url>').join('\n')}

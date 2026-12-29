@@ -34,10 +34,18 @@ uv pip install -r requirements.txt
 sh local.sh
 ```
 
-Visit http://127.0.0.1:4173/#brief. Restart the server after changes. The public static build contains a fictional sample and never submits contact details. The local app binds to loopback. It saves consented submissions to .private/requests.sqlite3 on this Mac. Inspect them in a private terminal using `.venv/bin/python brief.py leads`. The database contains personal data in plain text. Keep it outside dist and delete records when no longer needed.
+Visit http://127.0.0.1:4173/competitor-brief/. Restart the server after changes. The public static build contains a fictional sample and never submits contact details. The local app binds to loopback. It saves consented submissions to .private/requests.sqlite3 on this Mac. Inspect them in a private terminal using `.venv/bin/python brief.py leads`. The database contains personal data in plain text. Keep it outside dist and delete records when no longer needed.
 
 Optional keys go in a private .env file in the project directory. Set DEEPSEEK_API_KEY for DeepSeek Flash summaries and BRAVE_SEARCH_API_KEY for public search discovery. Restart sh local.sh after setting keys. Never put these values into browser code or commit them. Without keys the app uses Scrapling to extract dated items from public website feeds and articles. Use the competitor’s domain, such as example.com. Searches use the seven complete UTC days before today. A missing result does not establish that a company posted nothing.
 
-Brave searches public indexed LinkedIn snippets without signing in to LinkedIn. Role attribution depends on available evidence and AI classification. Verify the source links before quoting a claim. One accepted request can use up to three Brave searches and one DeepSeek call. Five accepted requests per UTC day share one SQLite quota. Failed upstream requests still count. Name, email and company are stored locally and excluded from provider payloads. No email is sent.
+Brave searches public indexed LinkedIn snippets without signing in to LinkedIn. Role attribution depends on available evidence and AI classification. Verify the source links before quoting a claim. One accepted request can use up to seven Brave searches and one DeepSeek call. Five accepted requests per UTC day share one SQLite quota. Failed upstream requests still count. Name, email and company are stored locally and excluded from provider payloads. No email is sent.
 
 Run `.venv/bin/python -m unittest test_brief` and `npm run build && npm test`. The standard Docker image serves the portfolio only. To host briefs later, include the Python worker, Python 3.12 dependencies and curl, set ENABLE_BRIEFS=1 and BRIEF_ORIGIN to the HTTPS origin, and mount a persistent private directory via BRIEF_DIR. Use one service replica with SQLite.
+
+## Discovery and sessions
+
+Open /competitor-brief/ to research a company. The server issues an opaque HTTP-only session cookie and runs the worker independently of the page. Reloading restores the active request or the last report for two hours of inactivity, until a server restart, or until the visitor starts a new brief. Form drafts and tab selection stay in sessionStorage for the tab. New brief clears the session report and draft, leaving the consented contact record in SQLite. The public Markdown never contains private reports.
+
+The Node server supports Accept: text/markdown and every page links to its own index.md. The root llms.txt lists the public Markdown documents. Set SITE_URL when building for a different domain. The local launcher uses loopback links.
+
+LOCAL_COUNTS=1 enables anonymous aggregate counts in .private/traffic-YYYY-MM-DD.json. Counts include page requests, automatic tests, refreshes and link actions. They do not identify unique visitors or measure search position. Raw destinations, IPs, form values and query strings are not recorded by the counter.

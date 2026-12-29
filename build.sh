@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 mkdir -p dist/assets dist/styles
-cp portfolio.js dist/
+cp portfolio.js mode.js research.js dist/
 cp assets/mark.svg assets/meadow.jpg assets/hills.jpg assets/news-normal.woff2 assets/news-italic.woff2 assets/news-license.txt assets/cursor.svg assets/cursor-active.svg assets/preview.png assets/dm.woff2 assets/dm-license.txt dist/assets/
 cp -R assets/tools dist/assets/
 cp styles/portfolio.css dist/styles/

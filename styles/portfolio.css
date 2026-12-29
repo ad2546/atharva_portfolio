@@ -226,3 +226,88 @@ body :is(a,button,[data-tip]),body :is(a,button,[data-tip]) *{cursor:url(../asse
 .questions .ring{width:38%}
 .role-heading small{font-size:12px;padding:4px 8px}
 }
+#brief{align-items:start;gap:4%;grid-template-columns:30% minmax(0,1fr)}
+#report{margin:0;border:0;padding:0}
+.report-title,.brief-tabs,.tool-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.report-title{justify-content:space-between}
+.report-title h3{font-size:40px}
+.report-title button{margin:0;padding:10px 16px;font-size:14px}
+#report a{margin-right:15px}
+#report h4{font:400 27px/1.15 News,Georgia,serif;margin:28px 0 6px}
+#report .subtle{font-size:14px;color:var(--muted);margin-top:5px}
+.finding{padding:16px 0;border-bottom:1px solid #bfccb6}
+.finding p:first-child{margin:0}
+.finding a:first-child{font-size:16px;font-weight:550}
+.brief-tabs,.tool-filters{margin-top:26px}
+.brief-tabs button,.tool-filters button{background:transparent;border:1px solid #abb7a1;color:var(--ink);font-size:14px;margin:0;padding:9px 15px;border-radius:40px}
+:is(.tool-filters,.brief-tabs) button:is([aria-pressed=true],:hover){background:var(--green);color:white;border-color:var(--green)}
+#working progress{width:100%;accent-color:var(--green);margin-top:24px;height:10px}
+.tool-filters{justify-content:center;padding-top:32px;border-top:1px solid var(--line);margin-top:0}
+.directory{display:grid;text-align:left;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;margin:28px 0 0;padding-bottom:64px;border-bottom:1px solid var(--line)}
+.directory a:not([hidden]){display:flex;align-items:center;gap:14px;padding:18px 4px;border-top:1px solid var(--line);font-weight:600}
+.directory img{object-fit:contain;border-radius:7px}
+.directory small{margin:3px 0 0;display:block;background:none;padding:0;border-radius:0;color:var(--muted);font-size:13px;font-weight:400}
+.directory small:before{display:none}
+@media(max-width:950px){.directory{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){
+#brief{grid-template-columns:1fr;gap:22px}
+#brief>div:first-child p{max-width:52ch}
+.directory{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.directory a:not([hidden]){gap:8px;padding:16px 0;font-size:14px}
+.directory img{width:25px;height:25px}
+.directory small{font-size:12px}
+.brief-tabs button,.tool-filters button{font-size:13px;padding:9px 12px}
+}
+@media(max-width:440px){.brief-tabs{display:grid;grid-template-columns:1fr 1fr}.directory a:not([hidden]){align-items:start;flex-direction:column}}
+
+#human-view{padding-bottom:75px}
+#top nav .free-link{border:1px solid #ffffff8c;background:#1c2e2038;padding:9px 16px;border-radius:32px}
+#top nav .free-link:hover{background:var(--paper);color:var(--green);text-decoration:none}
+.brief-site .cover{background:linear-gradient(#13261895,#13261895),url(../assets/hills.jpg) center 36%/cover}
+.brief-site #brief{grid-template-columns:35% minmax(0,1fr);gap:5%}
+.brief-intro h1{font-size:clamp(46px,4.8vw,74px);margin-top:36px}
+.brief-intro>a,.explainer a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.brief-intro p:last-child{font-size:14px}
+.explainer h3{margin:30px 0 10px}
+.explainer h3:first-child{margin-top:0}
+.explainer a{display:inline-block;margin-top:20px}
+.view-switch{position:fixed;z-index:20;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;isolation:isolate;border:1px solid #d7d9ca;padding:4px;background:#faf9f4f5;border-radius:40px;box-shadow:0 3px 22px #14271c24;backdrop-filter:blur(14px)}
+.view-switch:before{content:"";position:absolute;inset:4px;right:50%;background:#2a432f;border-radius:32px;z-index:-1;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.agent-open .view-switch:before{transform:translateX(100%)}
+.view-switch button{width:88px;padding:9px 0;color:var(--ink);border:0;border-radius:30px;background:none;font-size:14px;font-weight:550;transition:color .3s}
+.view-switch button[aria-pressed=true]{color:white}
+.view-switch button:focus-visible{outline-color:#c98922}
+#agent-view{position:fixed;z-index:15;inset:0;overflow:auto;background:#16291e;color:#faf9f4;clip-path:inset(calc(var(--bar-y,100%) - 2px) calc(100% - var(--bar-x,50%) - 72px) calc(100% - var(--bar-y,100%) - 2px) calc(var(--bar-x,50%) - 72px) round 24px);visibility:hidden;transition:clip-path .62s cubic-bezier(.65,0,.2,1),visibility 0s .62s}
+.agent-open{overflow:hidden}
+.agent-open #agent-view{visibility:visible;clip-path:inset(0 round 0);transition-delay:0s}
+.agent-inner{margin:auto;width:min(88%,880px);padding:60px 0 128px;opacity:0;transform:translateY(24px);transition:.3s ease}
+.agent-open .agent-inner{opacity:1;transform:none;transition-delay:.3s}
+.agent-inner pre{font:clamp(14px,1.3vw,17px)/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.agent-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;border-bottom:1px solid #ffffff42;padding-bottom:20px;margin-bottom:32px}
+.agent-actions a:hover{color:#ffdf98}
+.agent-actions button{border-radius:28px;padding:9px 16px;background:var(--paper);color:var(--green);border:0}
+@media(min-width:801px) and (max-width:1100px){
+#top header{width:94%;left:3%;font-size:14px}
+#top .identity{font-size:23px}
+#top nav{gap:12px}
+#top .contact,#top nav .free-link{padding:8px 10px}
+}
+@media(max-width:800px){
+#top nav{font-size:14px}
+#top nav .free-link{padding:6px 10px}
+.brief-site #brief{grid-template-columns:1fr;gap:32px}
+.brief-intro h1{margin-top:22px}
+.brief-intro h1 br{display:none}
+.brief-intro h1 em{margin-left:.2em}
+}
+@media(max-width:500px){#top nav a[href="#about"]{display:none}#top nav{font-size:13px}}
+@media(max-width:375px){#top nav{font-size:12px}#top nav .free-link{padding:6px}}
+@media(max-height:480px){.view-switch{bottom:6px}.view-switch button{padding:5px 0}}
+@media(prefers-reduced-motion:reduce){#agent-view,.agent-inner,.view-switch:before,.view-switch button{transition:none}}
+@media(min-width:801px){.brief-site .view-switch{left:21%}}
+@media(max-width:800px){
+  .brief-site #human-view{height:calc(100dvh - 72px - env(safe-area-inset-bottom));overflow:auto;padding-bottom:0}
+  .brief-site .view-switch{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .brief-site .brief-intro h1{font-size:clamp(36px,10.2vw,56px)}
+  .brief-site #brief{padding-top:32px}
+}

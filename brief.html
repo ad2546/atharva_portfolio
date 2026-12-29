@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- metadata -->
+<link rel="stylesheet" href="../styles/portfolio.css">
+<link rel="icon" href="../assets/mark.svg">
+</head>
+<body class="brief-site">
+<div class="cover">
+  <header>
+    <a class="identity" href="../">Atharva Deshmukh</a>
+    <nav aria-label="Main"><a href="../#experience">Experience</a><a href="../#projects">Projects</a><a href="../#blog">Blog</a><a href="../#about">About</a></nav>
+    <a class="contact" href="../#contact">Get in touch ↗</a>
+  </header>
+</div>
+<main>
+  <section id="brief" class="block">
+    <div class="brief-intro">
+      <a href="../#projects">← Portfolio</a>
+      <h1>Free competitor<br><em>brief</em></h1>
+      <p>See what a competitor published this week, who’s behind it and what to ask on your next sales call.</p>
+      <p>Research a public domain. Get a report here with links to the original sources.</p>
+    </div>
+    <div class="brief-panel">
+      <div id="brief-example">
+        <h3>Sample brief</h3>
+        <p>A fictional example of a weekly update.</p>
+        <p><strong>Website</strong> Northwind launched a self-service plan for smaller teams.</p>
+        <p><strong>Product</strong> The product lead shared a walkthrough of the new onboarding flow.</p>
+      </div>
+      <form id="research" hidden method="post" action="/api/brief">
+        <h3>Research a competitor</h3>
+        <p id="coverage"></p>
+        <div class="fields">
+          <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+          <label>Your company<input name="company" autocomplete="organization" maxlength="120" required></label>
+          <label>Competitor website<input name="competitor" placeholder="example.com" autocapitalize="none" maxlength="253" required></label>
+        </div>
+        <label class="consent"><input name="consent" type="checkbox" required> I agree that Atharva can save these details for this request and contact me about the brief.</label>
+        <p class="privacy">Only the competitor domain and public material go to research providers. <a href="mailto:{{email}}">Request deletion</a> at any time.</p>
+        <button type="submit">Generate brief ↗</button>
+        <p id="progress" role="status"></p>
+      </form>
+      <div id="working" hidden role="status"><h3>Building your brief</h3><p></p><progress max="6"></progress><p>You can refresh this page while research continues.</p></div>
+      <div id="report" hidden tabindex="-1"></div>
+    </div>
+  </section>
+
+  <section class="block explainer">
+    <h2>How it works</h2>
+    <div>
+      <h3>What does the report cover?</h3>
+      <p>Scrapling reads public company pages, news feeds and sitemaps. The brief separates the last seven complete UTC days from older pages. A sitemap edit alone does not establish a publication date.</p>
+      <h3>Where do people and posts come from?</h3>
+      <p>Company pages can identify team members and their public profiles. When social search is connected, the report also checks indexed LinkedIn and X posts. A search match may mention someone without being written by them.</p>
+      <h3>How should I use the findings?</h3>
+      <p>Follow the source links before using a claim. Compare the topics competitors emphasize with what buyers ask you about. Treat recommendations as hypotheses to test.</p>
+      <a href="../gtm-analyst-funnel-audit/">Read my guide to evaluating a campaign ↗</a>
+    </div>
+  </section>
+</main>
+<footer><a href="../">Back to portfolio</a><a href="mailto:{{email}}">{{email}} ↗</a></footer>
+<script src="../research.js"></script>
+</body></html>
