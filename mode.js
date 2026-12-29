@@ -114,8 +114,28 @@ if (document.body.hasAttribute('data-count')) {
 }
 
 const siteBar=document.querySelector('.site-bar');
+const hero=document.querySelector('.cover .hero')?.parentElement;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+reduceMotion.addEventListener('change',syncNavigation);
+function sizeName(){
+  for(const part of siteBar.querySelectorAll('.tail')){
+    const span=part.firstElementChild;
+    const range=document.createRange();
+    range.selectNodeContents(span);
+    part.style.setProperty('--full-width',(range.getBoundingClientRect().width+2)+'px');
+  }
+}
+sizeName();
+document.fonts.ready.then(sizeName);
+window.addEventListener('resize',sizeName);
 function syncNavigation(){
-  siteBar.classList.toggle('scrolled',Math.max(window.scrollY,human.scrollTop)>12);
+  const y=Math.max(window.scrollY,human.scrollTop);
+  siteBar.classList.toggle('scrolled',y>12);
+  const distance=hero ? hero.offsetHeight-siteBar.offsetHeight-8 : innerHeight*.7;
+  const fraction=Math.min(1,Math.max(0,y/Math.max(1,distance)));
+  const remaining=reduceMotion.matches ? Number(fraction<1) : 1-fraction;
+  siteBar.style.setProperty('--name-width',remaining);
+  if(y>0) siteBar.classList.add('has-moved');
 }
 new ResizeObserver(()=>{
   document.documentElement.style.setProperty('--nav-offset',(siteBar.offsetHeight+8)+'px');

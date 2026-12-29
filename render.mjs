@@ -62,7 +62,7 @@ function publish(path, html, markdown) {
   write(path+'index.md',markdown.trim()+'\n');
   const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
   const navbar = `<div class="site-bar"><header>
-  <a class="identity" href="${prefix}#top">Atharva Deshmukh</a>
+  <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><span aria-hidden="true">A<span class="tail"><span>tharva&nbsp;</span></span><em>D<span class="tail"><span>eshmukh</span></span></em></span></a>
   <nav aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
   <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
 </header></div>`;
@@ -185,6 +185,14 @@ ${workLinks}
 write('profile.json',JSON.stringify({...profile,url:base.href,articles:articles.map(({topic,title,slug})=>({topic,title,url:url(slug+'/')}))},null,2));
 for (const [index,item] of articles.entries()) {
   mkdirSync('dist/' + item.slug,{recursive:true});
+  const audioPath='assets/audio/'+item.slug;
+  const cues=JSON.parse(readFileSync(audioPath+'.json','utf8'));
+  const revision=createHash('sha256').update(readFileSync(audioPath+'.mp3')).digest('hex').slice(0,12);
+  let cue=0;
+  const blocks=[item.title,item.summary,...item.sections.flat()].map((text,i)=>{
+    if (cues.blocks[i]?.join('')!==text) throw Error('Regenerate audio with narrate.py for '+item.slug);
+    return cues.blocks[i].map(sentence=>`<span data-start="${cues.starts[cue++]}">${escape(sentence)}</span>`).join('');
+  });
   const next = articles[(index+1)%articles.length];
   const meta = metadata(item.slug+'/', item.title + ' | ' + profile.name,
     item.summary, {'@type':'BlogPosting',headline:item.title,description:item.summary,author:person,datePublished:item.date,image:url('assets/blog/'+item.cover+'.jpg')});
@@ -194,12 +202,23 @@ ${meta}
 <link rel="stylesheet" href="../styles/portfolio.css"><link rel="icon" href="../assets/mark.svg"></head>
 <body>
 <main class="study"><article><a href="../#blog">← GTM field notes</a>
-<p>${escape(item.topic)} by <a href="../#about">Atharva Deshmukh</a> · <time datetime="${item.date}">${dated(item)}</time></p><h1>${escape(item.title)}</h1>
-<div class="listen" hidden role="group" aria-label="Article narration"><button>Listen to article</button><button hidden>Stop</button><span></span></div>
+<p>${escape(item.topic)} by <a href="../#about">Atharva Deshmukh</a> · <time datetime="${item.date}">${dated(item)}</time></p><h1>${blocks[0]}</h1>
+<div class="listen" hidden role="group" aria-label="Article narration">
+  <audio preload="metadata" src="../assets/audio/${item.slug}.mp3?v=${revision}"></audio>
+  <div class="transport">
+  <button data-skip="-15" aria-label="Rewind 15 seconds" title="Back 15 seconds"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M8 9a12 12 0 1 1-3 11M8 3v6h6"/></svg><small>15</small></button>
+  <button class="play" aria-label="Play article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+  <button data-skip="15" aria-label="Forward 15 seconds" title="Forward 15 seconds"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M8 9a12 12 0 1 1-3 11M8 3v6h6"/></svg><small>15</small></button>
+  </div>
+  <span class="heard">0% heard</span>
+  <span class="time">0:00</span>
+  <button class="speed" title="Playback speed">1×</button>
+  <input aria-label="Seek through article" type="range" min="0" max="1" step="0.01" value="0" disabled>
+</div>
 <script defer src="../listen.js"></script>
-<p>${escape(item.summary)}</p>
+<p>${blocks[1]}</p>
 <img class="note-art" width="1440" height="810" src="../assets/blog/${item.cover}.jpg" srcset="../assets/blog/${item.cover}-small.jpg 560w, ../assets/blog/${item.cover}.jpg 1440w" sizes="(max-width:818px) 88vw, 720px" alt="${escape(item.alt)}">
-${item.sections.map(([q,a])=>`<h2>${escape(q)}</h2><p>${escape(a)}</p>`).join('\n')}
+${item.sections.map((_,i)=>`<h2>${blocks[2+i*2]}</h2><p>${blocks[3+i*2]}</p>`).join('\n')}
 </article><a href="../${next.slug}/">${escape(next.title)} →</a><p><a href="../competitor-brief/">Track your competitors here ↗</a></p></main></body></html>`,
     `# ${item.title}
 

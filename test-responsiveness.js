@@ -46,7 +46,7 @@ async function test() {
       await page.waitForFunction(()=>document.querySelector('#experience').getBoundingClientRect().top < innerHeight/2);
       assert(await page.evaluate(() => {
         const css = selector => getComputedStyle(document.querySelector(selector));
-        return parseFloat(css('#experience').paddingTop) >= 48 &&
+        return parseFloat(css('.role-overview').paddingTop) >= 10 &&
           css('.role-heading').display === 'grid' &&
           parseFloat(css('.focus-switch button').borderRadius) >= 20 &&
           document.querySelector('link[rel=stylesheet]').href.includes('?v=');

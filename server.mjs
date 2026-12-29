@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname } from 'node:path';
 
-const types = {'.ttf':'font/ttf','.webm':'video/webm','.mp4':'video/mp4','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+const types = {'.mp3':'audio/mpeg','.ttf':'font/ttf','.webm':'video/webm','.mp4':'video/mp4','.pdf':'application/pdf','.md':'text/markdown; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
   '.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.xml':'application/xml',
   '.json':'application/json','.txt':'text/plain; charset=utf-8'};
 const files = new Map();
@@ -43,6 +43,23 @@ const server = createServer((req,res) => {
   const file = files.get(resource);
   if (path.endsWith('/')) res.setHeader('Vary','Accept');
   if (!file) return send(404,'Page not found');
+  if (file.type.startsWith('audio/') || file.type.startsWith('video/')) {
+    const length=file.body.length;
+    res.setHeader('Accept-Ranges','bytes');
+    const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+    if(range){
+      const start=Number(range[1]);
+      const end=range[2]?Math.min(Number(range[2]),length-1):length-1;
+      if(start>end){
+        res.setHeader('Content-Range','bytes */'+length);
+        return send(416,'');
+      }
+      res.setHeader('Content-Range',`bytes ${start}-${end}/${length}`);
+      res.setHeader('Content-Length',end-start+1);
+      return send(206,file.body.subarray(start,end+1),file.type);
+    }
+    res.setHeader('Content-Length',length);
+  }
   if (resource.endsWith('.md')) res.setHeader('X-Robots-Tag','noindex');
   if (resource.endsWith('.html')) {
     let html=file.body.toString();

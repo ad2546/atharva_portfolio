@@ -68,3 +68,7 @@ In the private Supabase SQL editor, inspect leads and opted-in events with the q
 select created,domain,contact from portfolio.jobs order by created desc;
 select created,data from portfolio.events order by created desc limit 100;
 ```
+
+## Article audio
+
+Before publishing new or revised article text, run `.private/kokoro/env/bin/python narrate.py` from the project root. For a fresh checkout, create a Python 3.12 virtual environment and install kokoro-onnx==0.7.0 and num2words. Keep kokoro-v1.0.onnx and voices-v1.0.bin from the [Kokoro ONNX model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) in ~/.cache/portfolio-kokoro. The script uses Node to segment sentences and FFmpeg to encode MP3 audio. Commit the generated MP3 and matching JSON timings in assets/audio with the article. The build checks the spoken text against posts.json. The browser uses the audio played ranges for the percentage heard and current playback position for the timeline.
