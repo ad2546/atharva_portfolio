@@ -11,10 +11,10 @@ Pull requests to master run the browser tests. Each push to master, including me
 
 ## Design guidelines
 
-Use DM Sans on warm white, with an evergreen introduction and amber for moving signals. Keep the header wordmark typographic. Use 88% of the viewport up to 1180px, stacking sections at 800px. Explain visualizations through text, hover, focus and touch. Respect reduced motion and keep a pause control available.
+Use Newsreader for headings and DM Sans for body text. Pair the full-width meadow photograph with centered white type. Keep the experience section and independent toolkit separate. Use an 88% content width up to 1160px and stack below 800px. Preserve reduced motion and keyboard and touch tooltips.
 
 
-DM Sans is distributed under the SIL Open Font License in assets/dm-license.txt. Brand marks belong to their respective owners. The tool icons come from company favicons, Zapier (Salesforce and Wiza) and HubSpot Marketplace (Chorus.ai).
+DM Sans and Newsreader use the SIL Open Font License. See assets/dm-license.txt and assets/news-license.txt. Brand marks belong to their respective owners. The tool icons come from company favicons, Zapier (Salesforce and Wiza) and HubSpot Marketplace (Chorus.ai).
 
 ## Publishing and hosting
 
