@@ -5,7 +5,7 @@
 ## Development
 
 Run `npm ci --ignore-scripts`, then `npx playwright install chromium --only-shell`.
-Run `sh build.sh && npm test` to assemble the static site and check five viewport widths. Open `dist/index.html` to preview it.
+Run `sh build.sh && npm test` to assemble the static site and check seven viewport sizes. Open `dist/index.html` to preview it.
 
 Pull requests to master run the browser tests. Each push to master, including merges, deploys the tested artifact through GitHub Pages. To redeploy, run Portfolio manually on master. For rollback, revert the affected change through a pull request. The build copies only public site files. Add new assets explicitly in build.sh.
 

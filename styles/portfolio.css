@@ -12,7 +12,7 @@ a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
 header,nav,.actions,.stack,.stack span,.company,footer{display:flex;align-items:center}
 header,.stack{justify-content:space-between}
 .cover{background:var(--green);color:white;position:relative;isolation:isolate;overflow:hidden}
-#top .cover{min-height:max(680px,96svh);display:grid;place-items:center}
+#top .cover{height:100vh;height:100dvh;display:grid;place-items:center}
 #top .cover:before,#top .cover:after{content:"";position:absolute;inset:0;z-index:-1}
 #top .cover:before{background:url(../assets/meadow.jpg) center/cover;animation:drift 32s ease-in-out infinite alternate}
 #top .cover:after{background:linear-gradient(#1421159c,rgba(20,30,19,.16) 35%,rgba(16,28,21,.20) 74%,#18281542)}
@@ -29,7 +29,7 @@ nav{gap:36px}
 h1,h2,h3,h4,p{margin:0}
 h1,h2,h3{font-family:News,Georgia,serif;font-weight:400}
 h1{font-size:clamp(68px,8.8vw,134px);line-height:.97;letter-spacing:-.04em}
-.hero em{font-weight:400}
+.hero em{font-weight:400;margin-left:.07em}
 p{color:var(--muted);max-width:65ch}
 .hero p,.tasks{color:white;font-size:clamp(18px,1.55vw,23px);line-height:1.4;letter-spacing:-.02em}
 .hero p{margin:34px auto 0}
@@ -120,7 +120,6 @@ footer p{flex-basis:100%;max-width:none}
 @media(max-width:380px){nav{font-size:14px;gap:8px}}
 @media(max-width:950px){.identity{font-size:24px}nav{gap:14px}}
 @media(max-width:800px){
-#top .cover{min-height:max(620px,94svh)}
 #top header{left:5%;width:90%}
 .identity{font-size:clamp(19px,5vw,25px)}
 h1{font-size:clamp(48px,13.2vw,85px)}
@@ -131,3 +130,13 @@ dl{grid-template-columns:1fr;gap:5px}
 dd{margin-bottom:14px}
 }
 @media(max-width:370px){.identity{font-size:18px}.contact{padding:7px}nav{gap:5px}}
+@media(max-height:540px){
+  #top header{height:auto;padding:10px 0;gap:4px}
+  #top nav a{padding:3px 0}
+  .hero{padding:70px 10px 10px}
+  .hero h1{font-size:clamp(38px,12dvh,64px)}
+  .hero p,.tasks{font-size:16px}
+  .hero p,.actions{margin-top:12px}
+  .actions a{padding:8px 14px}
+  #pause{bottom:8px}
+}

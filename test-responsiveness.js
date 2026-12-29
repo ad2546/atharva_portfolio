@@ -5,13 +5,19 @@ const { pathToFileURL } = require('node:url');
 async function test() {
   const browser = await chromium.launch();
   try {
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
+    for (const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[667,320],[1024,768],[1440,900]]) {
+      const page = await browser.newPage({ viewport: { width, height } });
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       page.on('requestfailed', request => errors.push(request.url()));
       await page.goto(pathToFileURL('dist/index.html').href);
       await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.locator(".hero h1").textContent(), "GTM Analyst");
+      assert.equal(await page.evaluate(() => document.querySelector("#experience").getBoundingClientRect().top), height);
+      assert(await page.evaluate(() => {
+        const rect = selector => document.querySelector(selector).getBoundingClientRect();
+        return rect("header").bottom <= rect(".hero h1").top && rect(".actions").bottom <= innerHeight;
+      }));
       assert.deepEqual(errors, []);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert(await page.evaluate(() => Array.from(document.images).every(img => img.naturalWidth)));
