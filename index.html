@@ -9,23 +9,61 @@
 <link rel="icon" href="assets/mark.svg">
 </head>
 <body id="top">
+
+<div class="cover">
 <header>
-  <a class="identity" href="#top"><img src="assets/mark.svg" alt="" width="36" height="36">Atharva Deshmukh</a>
+  <a class="identity" href="#top">Atharva Deshmukh</a>
   <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
-  <a class="contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+  <a class="contact" href="#contact">Get in touch ↗</a>
 </header>
-<main>
-  <section class="hero" aria-label="Introduction">
-    <div>
-      <h1>GTM Analyst<br>at Bectran<span>.</span></h1>
-      <p>I turn buying signals into sales opportunities. I build workflows for account research, competitive intelligence and outbound sales.</p>
-      <div class="actions">
-        <a class="primary" href="#experience">View my work <span aria-hidden="true">↓</span></a>
-        <a href="https://www.linkedin.com/in/atharva-s-deshmukh/"><b aria-hidden="true">in</b>LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
+<section class="hero" aria-label="Introduction">
+  <h1>GTM Analyst<br>at Bectran</h1>
+  <div>
+    <p>I help sales teams spot companies showing interest, find the right people and turn conversations into pipeline.</p>
+    <div class="actions">
+      <a class="primary" href="#experience">View my work ↓</a>
+      <a href="https://www.linkedin.com/in/atharva-s-deshmukh/">LinkedIn ↗</a>
     </div>
-    <img class="flow" src="assets/flow.svg" alt="My GTM workflow, from buying signals through enrichment to sales pipeline">
-  </section>
+  </div>
+</section>
+
+<div class="machine" role="group" aria-label="Interactive account workflow">
+  <svg viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true" id="machine">
+    <defs>
+      <path id="pipe" d="M-40 76H215Q252 76 252 113V166Q252 203 289 203H506Q544 203 544 165V109Q544 71 582 71H811Q848 71 848 108V158Q848 195 885 195H1240"/>
+      <radialGradient id="ball" cx=".32" cy=".2" r=".78">
+        <stop stop-color="#fffada"/><stop offset=".32" stop-color="#ffda60"/><stop offset=".8" stop-color="#f79a22"/><stop offset="1" stop-color="#b65509"/>
+      </radialGradient>
+    </defs>
+    <g fill="none">
+      <use href="#pipe" stroke="#002c25" stroke-opacity=".4" stroke-width="54" y="10"/>
+      <use href="#pipe" stroke="#a8efcd" stroke-width="52"/>
+      <use href="#pipe" stroke="#0b7761" stroke-width="48"/>
+      <use href="#pipe" stroke="#034635" stroke-width="40"/>
+      <use href="#pipe" stroke="#149473" stroke-width="34" y="-2"/>
+    </g>
+    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-0s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
+    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-1.125s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
+    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-2.25s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
+    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-3.375s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
+    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
+    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-5.625s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
+    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-6.75s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
+    <ellipse rx="16" ry="16" fill="url(#ball)"><animateMotion dur="9s" begin="-7.875s" repeatCount="indefinite"><mpath href="#pipe"/></animateMotion></ellipse>
+    <g fill="none">
+      <use href="#pipe" stroke="#e4ffeb" opacity=".42" stroke-width="5" y="-15"/>
+      <use href="#pipe" stroke="white" opacity=".18" stroke-width="2" y="12"/>
+    </g>
+    <g transform="translate(252 137)"><rect x="-33" y="-11" width="66" height="22" rx="6" fill="#ef883b" stroke="#813714" stroke-width="2"/><path d="M-29 -6H29" stroke="#ffda92" stroke-width="4"/><path d="M-29 7H29" stroke="#ca5022" stroke-width="5"/></g><g transform="translate(544 137)"><rect x="-33" y="-11" width="66" height="22" rx="6" fill="#ef883b" stroke="#813714" stroke-width="2"/><path d="M-29 -6H29" stroke="#ffda92" stroke-width="4"/><path d="M-29 7H29" stroke="#ca5022" stroke-width="5"/></g><g transform="translate(848 137)"><rect x="-33" y="-11" width="66" height="22" rx="6" fill="#ef883b" stroke="#813714" stroke-width="2"/><path d="M-29 -6H29" stroke="#ffda92" stroke-width="4"/><path d="M-29 7H29" stroke="#ca5022" stroke-width="5"/></g>
+  </svg>
+  <button class="stage" data-tip="Match a website visit to a company and check for an existing account." style="left:11%;top:27%" aria-label="Warmly — Identify"><img src="assets/tools/warmly.png" alt=""><span>Identify</span></button>
+  <button class="stage" data-tip="Add industry, company size and verified contact information." style="left:34%;top:72.5%" aria-label="Clay — Enrich"><img src="assets/tools/clay.png" alt=""><span>Enrich</span></button>
+  <button class="stage" data-tip="Route qualified contacts to a relevant outreach sequence." style="left:59%;top:25.4%" aria-label="Outreach — Engage"><img src="assets/tools/outreach.png" alt=""><span>Engage</span></button>
+  <button class="stage" data-tip="Track opportunity stages and pipeline value in the CRM." style="left:85%;top:69.6%" aria-label="Salesforce — Track"><img src="assets/tools/salesforce.png" alt=""><span>Track</span></button>
+  <button id="pause" aria-label="Pause workflow">Ⅱ</button>
+</div>
+</div>
+<main>
   <section class="stack" aria-label="GTM tools">
     <span><img src="assets/tools/clay.png" alt="">Clay</span>
     <span><img src="assets/tools/salesforce.png" alt="">Salesforce</span>
@@ -41,17 +79,45 @@
       <article>
         <div class="company"><img src="assets/tools/bectran.png" alt="" width="30" height="30"><h3>Bectran</h3><small>Current</small></div>
         <h4>GTM Analyst</h4>
-        <p>I use Warmly to identify companies visiting the site and streamline how new accounts get added to Salesforce. Clay and Wiza help me fill in missing contact details before a rep reaches out.</p>
-        <details open><summary>Competitive intelligence</summary><p>I track competitor mentions in Chorus.ai calls and compare them with public product updates. I turn recurring objections into talking points for sales reps.</p></details>
-        <details><summary>Outbound workflows</summary><p>I segment accounts by fit and buying signals, then use Amplemarket and Outreach to tailor follow-ups. I track replies and qualified opportunities in Salesforce.</p></details>
+        <p>I use Warmly to identify companies visiting our site and automate account creation in Salesforce. I built a Clay workflow to find credit managers who don’t have a LinkedIn profile.</p>
+        <section class="results" aria-label="Bectran results">
+          <div class="metrics" role="group" aria-label="Choose a result to explore">
+            <button aria-expanded="true" aria-controls="wins"><strong>$80K</strong>MRR won</button>
+            <button aria-expanded="false" aria-controls="replies"><strong>3%</strong>Reply rate</button>
+            <button aria-expanded="false" aria-controls="cost"><strong>−20%</strong>Cost per inbound lead</button>
+          </div>
+          <div class="result" id="wins">
+            <h4>7 deals turned around with battlecards</h4>
+            <div class="wins" tabindex="0" role="img" aria-label="Seven wins worth a combined $80,000 in monthly recurring revenue" data-tip="Each flag represents one deal. $80,000 is the combined monthly recurring revenue across all seven.">
+              <svg viewBox="0 0 60 56" aria-hidden="true"><path d="M14 49V7" stroke="#044c39" stroke-width="3" stroke-linecap="round"/><path d="M15 7C28 0 35 16 50 7V32C35 41 28 25 15 32Z" fill="#06785b"/><path d="M25 18l5 6 10-10" fill="none" stroke="#fff9e9" stroke-width="3"/></svg><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M14 49V7" stroke="#044c39" stroke-width="3" stroke-linecap="round"/><path d="M15 7C28 0 35 16 50 7V32C35 41 28 25 15 32Z" fill="#06785b"/><path d="M25 18l5 6 10-10" fill="none" stroke="#fff9e9" stroke-width="3"/></svg><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M14 49V7" stroke="#044c39" stroke-width="3" stroke-linecap="round"/><path d="M15 7C28 0 35 16 50 7V32C35 41 28 25 15 32Z" fill="#06785b"/><path d="M25 18l5 6 10-10" fill="none" stroke="#fff9e9" stroke-width="3"/></svg><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M14 49V7" stroke="#044c39" stroke-width="3" stroke-linecap="round"/><path d="M15 7C28 0 35 16 50 7V32C35 41 28 25 15 32Z" fill="#06785b"/><path d="M25 18l5 6 10-10" fill="none" stroke="#fff9e9" stroke-width="3"/></svg><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M14 49V7" stroke="#044c39" stroke-width="3" stroke-linecap="round"/><path d="M15 7C28 0 35 16 50 7V32C35 41 28 25 15 32Z" fill="#06785b"/><path d="M25 18l5 6 10-10" fill="none" stroke="#fff9e9" stroke-width="3"/></svg><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M14 49V7" stroke="#044c39" stroke-width="3" stroke-linecap="round"/><path d="M15 7C28 0 35 16 50 7V32C35 41 28 25 15 32Z" fill="#06785b"/><path d="M25 18l5 6 10-10" fill="none" stroke="#fff9e9" stroke-width="3"/></svg><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M14 49V7" stroke="#044c39" stroke-width="3" stroke-linecap="round"/><path d="M15 7C28 0 35 16 50 7V32C35 41 28 25 15 32Z" fill="#06785b"/><path d="M25 18l5 6 10-10" fill="none" stroke="#fff9e9" stroke-width="3"/></svg>
+            </div>
+            <p>I built battlecards to help reps respond when buyers favored a competitor. The team turned around seven deals worth a combined $80,000 in monthly recurring revenue.</p>
+          </div>
+          <div class="result" id="replies" hidden>
+            <h4>Reply rate rose by 1.7 percentage points</h4>
+            <div class="chart" tabindex="0" role="img" aria-label="Reply rate rose from 1.3% to 3%" data-tip="For every 1,000 emails, that’s 30 replies compared with 13 at the previous rate.">
+              <div>Before<i style="width:43.333%"></i>1.3%</div><div>After<i></i>3%</div>
+            </div>
+            <p>I built about 23 Amplemarket cadences across several industries. Adding AI-generated snippets tailored to prospects helped lift replies from 1.3% to 3%.</p>
+          </div>
+          <div class="result" id="cost" hidden>
+            <h4>Cost per inbound lead fell by a fifth</h4>
+            <div class="chart" tabindex="0" role="img" aria-label="Cost per inbound lead fell to 80% of its original level" data-tip="The original cost is indexed to 100%. The new cost is 80% of that baseline.">
+              <div>Before<i></i>100%</div><div>After<i style="width:80%"></i>80%</div>
+            </div>
+            <p>For every dollar we used to spend acquiring an inbound lead, we now spend 80 cents.</p>
+          </div>
+        </section>
+        <details open><summary>Competitive intelligence</summary><p>I use Chorus.ai to catch competitor mentions and objections in sales calls. I send those insights and recent account news straight to reps’ inboxes so they can prepare for their next conversation.</p></details>
+        <details><summary>Outbound workflows</summary><p>I tailor Amplemarket sequences by industry and use Clay and Wiza to fill gaps in contact records. I track follow-ups in Outreach and opportunities in Salesforce.</p></details>
       </article>
       <article>
         <div class="company"><h3>ContextQA</h3><time>Feb – Mar 2026</time></div>
         <h4>Forward Deployed AI Engineer · Contract</h4>
         <p>I built a CRM in React and TypeScript that automated lead processing. In two weeks, the sales team identified 18 qualified prospects from over 115 AI-sourced leads.</p>
-        <div class="chart" role="img" aria-label="Processing time per lead fell 60 percent. After automation it was 40 percent of the original time.">
+        <div class="chart" tabindex="0" data-tip="For every 10 minutes spent processing a lead before automation, the team now spent 4." role="img" aria-label="Processing time per lead fell 60 percent. After automation it was 40 percent of the original time.">
           <strong>60% less time processing leads</strong>
-          <div>Before<i></i>100%</div><div>After<i></i>40%</div>
+          <div>Before<i></i>100%</div><div>After<i style="width:40%"></i>40%</div>
         </div>
       </article>
       <article>
@@ -87,5 +153,7 @@
   <a href="https://github.com/ad2546">GitHub ↗</a>
   <a href="#top">Back to top ↑</a>
 </footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="portfolio.js"></script>
 </body>
 </html>
