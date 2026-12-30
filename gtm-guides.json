@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "gtm-engineer",
+    "title": "GTM Engineer portfolio | Atharva Deshmukh",
+    "heading": "GTM Engineer portfolio",
+    "summary": "See how Atharva Deshmukh builds CRM workflows, sales intelligence and tools that help go-to-market teams decide what to do next.",
+    "sections": [
+      ["What I build", "I’m a GTM Analyst at Bectran. My engineering work connects sales conversations, pipeline data and competitive research so reps can check what happened and choose a next step. I’ve also worked as a Forward Deployed AI Engineer, building a CRM that automated lead processing."],
+      ["Flagship project: sales intelligence", "I built an internal workspace for pipeline reviews, call summaries and competitive research. The platform includes 3,000+ meeting records and 20+ work areas. Battlecards cover 90%+ of tracked competitors. These figures describe the platform’s scope. The public case study uses fictional deals to show how filtering, reviewing evidence and drafting a follow-up work."],
+      ["How I approach automation", "I start with a decision someone makes repeatedly. For inbound routing, that might be deciding which rep should follow up when an existing customer fills out a new form. I define the expected owner, write down what happens when the CRM disagrees and test the full path through the rep’s queue. A successful API call is only one part of the check."]
+    ]
+  },
+  {
+    "slug": "gtm-engineer-crm-lead-routing",
+    "title": "CRM lead routing with account ownership",
+    "heading": "How I design CRM lead routing",
+    "summary": "A worked example for matching inbound leads to accounts, handling ownership conflicts and measuring whether handoffs improve.",
+    "sections": [
+      ["Start with an order of operations", "Say a demo form arrives from a buyer at a company already in your CRM. First, look for an open opportunity and a valid owner. Next, check the account owner. Apply territory or a round-robin assignment only after those lookups. Confirm how to handle inactive owners and conflicting matches with the team that runs the queue."],
+      ["Give ambiguous records a review path", "A parent and subsidiary can have different owners. Two companies can use the same email provider. When several records match and you can’t pick one with confidence, create one review item carrying the possible matches and the source. Log which rule assigned each record so a rep can understand or correct it."],
+      ["Replay a batch before turning it on", "Take a sample of past submissions and compare the workflow’s proposed owners with the people who should have received them. Include a duplicate delivery, an inactive owner and a subsidiary whose parent has an opportunity. Measure median and 90th-percentile time to assignment, reassignment rate and the share left in review. Compare the same kinds of submissions before and after rollout."]
+    ]
+  },
+  {
+    "slug": "gtm-engineer-account-enrichment",
+    "title": "Account enrichment and ICP scoring for GTM teams",
+    "heading": "Account enrichment you can audit",
+    "summary": "A practical workflow for checking ICP fit, recording evidence and keeping uncertain matches out of automated outreach.",
+    "sections": [
+      ["Separate fit from timing", "For a fictional B2B workflow, the fit question might be whether the account runs a centralized billing team. The timing question might be whether it is hiring for that team now. Keep these as separate fields. The first helps decide who belongs in the audience. The second helps decide who should get attention this week."],
+      ["Store evidence with the value", "For each enriched field, keep the source URL, when you checked it and whether it refers to the parent company or a local unit. Distinguish unknown from false. If two sources conflict, preserve the conflict and send material cases to review rather than overwriting the value silently."],
+      ["Measure usable accounts", "If a sample of 100 accounts produces 72 usable profiles, 18 inconclusive results and 10 mismatches, usable coverage is 72%. Check how many of the 72 pass a manual spot check, and track which fields cause the most mismatches. Those two views tell you whether to spend time finding more records or improving the matching step."]
+    ]
+  },
+  {
+    "slug": "gtm-engineer-sales-ai-evaluation",
+    "title": "How to evaluate an AI sales assistant",
+    "heading": "Evaluate sales AI against the source",
+    "summary": "A scoring rubric for call summaries, deal risk and next-step suggestions, with examples of errors worth catching before rollout.",
+    "sections": [
+      ["Keep claims separate from recommendations", "In a fictional call, a buyer says security still needs to review the proposal. A useful summary preserves that fact. A suggestion can say to ask who owns the review. Treating Friday as a confirmed signature date invents a commitment. Review the evidence, the interpretation and the proposed action separately."],
+      ["Build a small review set", "Include calls with a clear next step, no next step, conflicting dates and unclear speaker attribution. For each important claim, label whether the source supports it. Also judge whether the suggested action has an owner and can actually be performed. Count unsupported commitments separately because they can cause a rep to act on bad information."],
+      ["Measure behavior after rollout", "Track how often reps inspect the source, edit a suggestion or dismiss it. Ask reviewers why they made changes. If reps routinely correct the buyer’s name, fix attribution before optimizing draft style. Compare review time on similar deals and keep quality checks in the loop when you measure time saved."]
+    ]
+  },
+  {
+    "slug": "gtm-engineer-pipeline-review",
+    "title": "Pipeline reviews that produce a next step",
+    "heading": "Design a pipeline review around decisions",
+    "summary": "Build a pipeline view that connects stage and close-date information to evidence from buyer conversations.",
+    "sections": [
+      ["Choose the question before the dashboard", "A sales manager with 20 minutes can ask which opportunities closing this month lack a confirmed buyer meeting. Filter to that group first, then sort by date and check each opportunity’s most recent buyer interaction. A stage label helps narrow the list. It cannot establish what the buyer said."],
+      ["Define what counts as booked", "A rep’s task to call the buyer is an internal reminder. A calendar invitation accepted by the buyer has different evidence behind it. Preserve both concepts and flag uncertainty if a meeting may have moved. Show when each signal was last refreshed so users can spot stale entries."],
+      ["Close the review with a decision", "Assign an owner and due date for each action. In the next review, check which actions were completed and which deals gained a confirmed buyer step. Track changes to close dates separately. A deal moving out of the month can reflect better forecasting even when revenue hasn’t moved."]
+    ]
+  }
+]

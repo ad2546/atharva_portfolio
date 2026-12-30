@@ -34,6 +34,8 @@ const today = new Date().toISOString().slice(0,10);
 const articles = JSON.parse(readFileSync('posts.json','utf8'))
   .filter(post => post.date <= today)
   .sort((a,b) => b.date.localeCompare(a.date));
+const guides = JSON.parse(readFileSync('gtm-guides.json','utf8'));
+const [engineeringProfile, ...engineeringGuides] = guides;
 const dated = item => new Date(item.date).toLocaleDateString('en-US',{dateStyle:'medium',timeZone:'UTC'});
 const links = articles.map(item => `<a class="project" href="${item.slug}/"><time datetime="${item.date}">${dated(item)}</time><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></a>`).join('\n');
 const home = readFileSync('index.html','utf8')
@@ -183,6 +185,7 @@ write('llms.txt',`# Atharva Deshmukh
 
 ## Portfolio
 - [Structured professional profile](${url('profile.json')})
+${guides.map(guide=>'- ['+guide.heading+']('+url(guide.slug+'/index.md')+')').join('\n')}
 - [Sales intelligence platform case study](${url("sales-intelligence/index.md")})
 - [Profile](${url('index.md')})
 - [Competitor brief](${url(toolPath+'index.md')})
@@ -260,7 +263,44 @@ write('gtm-pilot/index.html',`<!doctype html><html lang="en"><head><meta charset
 <meta name="robots" content="noindex"><link rel="canonical" href="${url(casePath)}">
 <meta http-equiv="refresh" content="0;url=../sales-intelligence/"></head>
 <body><a href="../sales-intelligence/">Open the case study</a></body></html>`);
-const paths = ['',casePath,toolPath,...articles.map(item => item.slug+'/')];
+const guidePath = guide => guide.slug + '/';
+for (const guide of guides) {
+  const path = guidePath(guide);
+  const related = guide === engineeringProfile ? engineeringGuides : [engineeringProfile];
+  const relatedLinks = [
+    ...related.map(item => [item.heading, guidePath(item)]),
+    ['Interactive sales intelligence case study', casePath],
+    ['CRM sync and duplicate leads', 'gtm-engineering-crm-retries/']
+  ];
+  const meta = metadata(path, guide.title, guide.summary, {
+    '@type':guide === engineeringProfile ? 'WebPage' : 'Article',
+    name:guide.heading, description:guide.summary, author:person
+  });
+  publish(path, `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${meta}
+<link rel="stylesheet" href="../styles/portfolio.css"><link rel="icon" href="../assets/mark.svg">
+</head><body><main class="study"><article>
+<a href="../">← Portfolio</a>
+<h1>${escape(guide.heading)}</h1>
+<p>${escape(guide.summary)} By <a href="../#about">Atharva Deshmukh</a>.</p>
+${guide.sections.map(([heading,body])=>`<h2>${escape(heading)}</h2><p>${escape(body)}</p>`).join('\n')}
+<h2>Related work</h2>
+<ul>${relatedLinks.map(([name,href])=>`<li><a href="../${href}">${escape(name)}</a></li>`).join('')}</ul>
+<p><a href="../#contact">Get in touch about GTM Engineer roles ↗</a></p>
+</article></main></body></html>`,
+  `# ${guide.heading}
+
+By ${profile.name}
+
+${guide.summary}
+
+${guide.sections.map(([heading,body])=>'## '+heading+'\n\n'+body).join('\n\n')}
+
+## Related work
+${relatedLinks.map(([name,href])=>'- ['+name+']('+url(href)+')').join('\n')}`);
+}
+const paths = ['',casePath,toolPath,...guides.map(guidePath),...articles.map(item => item.slug+'/')];
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(path => '<url><loc>'+escape(url(path))+'</loc></url>').join('\n')}
