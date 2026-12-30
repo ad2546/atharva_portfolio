@@ -32,9 +32,11 @@ jobs:
           PUBLIC_KEY: ${{ vars.PUBLIC_KEY }}
       - run: npm test
       - name: Verify Railway container and discovery endpoints
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           docker build -t portfolio .
-          docker run -d --name portfolio -p 127.0.0.1:3000:3000 portfolio
+          docker run -d -e SITE_URL --name portfolio -p 127.0.0.1:3000:3000 portfolio
           curl --retry 8 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:3000/health || { docker logs portfolio; exit 1; }
           node test-public.mjs
       - uses: actions/upload-pages-artifact@v4
