@@ -46,7 +46,7 @@ const backend = process.env.BACKEND_URL || '';
 const publicKey = process.env.PUBLIC_KEY || '';
 if ((backend || publicKey) && (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(backend) ||
     !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(publicKey))) throw Error('Expected Supabase URL and publishable key');
-const revisions = new Map(['assets/mark.svg','styles/portfolio.css','mode.js','research.js','portfolio.js','listen.js'].map(file =>
+const revisions = new Map(['case.js','assets/mark.svg','styles/portfolio.css','mode.js','research.js','portfolio.js','listen.js'].map(file =>
   [file,createHash('sha256').update(readFileSync('dist/'+file)).digest('hex').slice(0,16)]));
 // Keep the same two favicon outlines visible throughout the scroll.
 const mark = readFileSync('assets/mark.svg','utf8');
@@ -69,7 +69,8 @@ function publish(path, html, markdown) {
   const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
   const navbar = `<div class="site-bar"><header>
   <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><span class="wordmark" aria-hidden="true"><em>${initial('a','0 0 42 44')}<span class="tail">tharva&nbsp;</span></em><span class="surname">${initial('d','24 0 44 44')}<span class="tail">eshmukh</span></span></span></a>
-  <nav aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
+  <button id="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
+  <nav id="main-nav" aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a class="mobile-case" href="${prefix}gtm-pilot/">GTM Pilot</a><a class="mobile-case" href="${prefix}#contact">Get in touch</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
   <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
 </header></div>`;
   const panel=`</div>
@@ -159,7 +160,7 @@ ${toolGroups}
 ${profile.skills.join(', ')}.
 
 ## Projects
-- Featured project — Sales intelligence workspace. Atharva built an internal dashboard for call preparation, pipeline review and competitive research. The platform spans 20+ work areas and includes 3,000+ meeting records. Battlecards cover 90%+ of tracked competitors.
+- Featured project — [GTM Pilot](${url("gtm-pilot/")}). Atharva built an internal dashboard for call preparation, pipeline review and competitive research. The platform spans 20+ work areas and includes 3,000+ meeting records. Battlecards cover 90%+ of tracked competitors.
 - [Free competitor brief](${url(toolPath+'index.md')})
 - [Vizard AI](https://github.com/ad2546/data-visualization-platform)
 - [LendSafe](https://github.com/ad2546/LendSafe)
@@ -182,6 +183,7 @@ write('llms.txt',`# Atharva Deshmukh
 
 ## Portfolio
 - [Structured professional profile](${url('profile.json')})
+- [GTM Pilot case study](${url("gtm-pilot/index.md")})
 - [Profile](${url('index.md')})
 - [Competitor brief](${url(toolPath+'index.md')})
 
@@ -237,7 +239,22 @@ ${item.sections.map(([q,a])=>'## '+q+'\n\n'+a).join('\n\n')}
 
 [Free competitor brief](${url(toolPath)}) · [Portfolio](${base.href})`);
 }
-const paths = ['',toolPath,...articles.map(item => item.slug+'/')];
+const casePath='gtm-pilot/';
+const headline='GTM Pilot — an interactive sales intelligence case study';
+const overview='Explore how Atharva Deshmukh built a sales intelligence platform for pipeline review, conversation analysis and competitive research. Try two fictional demos.';
+publish(casePath,readFileSync('case.html','utf8').replace('<!-- metadata -->',metadata(casePath,headline,overview,{
+  '@type':'Article',headline,description:overview,author:person
+})),`# GTM Pilot
+${overview}
+
+## Scope
+3,000+ meeting records, battlecards for 90%+ of tracked competitors and 20+ work areas. These rounded counts describe scope, not revenue or performance improvements.
+
+## Interaction
+[Filter a sample pipeline](${url(casePath+'#pipeline-demo')}) by stage, owner or source. Select a deal and [review the evidence](${url(casePath+'#assistant-demo')}) behind a risk summary, suggested action and follow-up. All examples are fictional and use preset responses.
+
+[Portfolio](${base.href})`);
+const paths = ['',casePath,toolPath,...articles.map(item => item.slug+'/')];
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(path => '<url><loc>'+escape(url(path))+'</loc></url>').join('\n')}

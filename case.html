@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- metadata -->
+<link rel="stylesheet" href="../styles/portfolio.css">
+<link rel="icon" href="../assets/mark.svg">
+<script defer src="../case.js"></script>
+</head>
+<body class="pilot-site">
+<main class="pilot">
+  <a href="../#experience">← Experience</a>
+  <h1>GTM <em>Pilot</em></h1>
+  <p class="lead">A buyer asks for more time. Is the deal slipping, or does someone else need to sign off?</p>
+  <p>I built a sales intelligence platform to help reps answer questions like this. I connected the pipeline view to meeting history, next steps and competitive research so a rep can check the evidence behind a recommendation.</p>
+  <div class="gtm-scope">
+    <div><strong>3,000+</strong> Meeting records</div>
+    <div><strong>90%+</strong> Of tracked competitors have battlecards</div>
+    <div><strong>20+</strong> Work areas</div>
+  </div>
+  <p>These rounded figures describe platform scope. The demos below use invented accounts, conversations and rules. They run entirely in your browser.</p>
+  <section id="pipeline-demo">
+    <h2>01 / Pipeline</h2>
+    <p>Start with four deals. Filter by Decision to see two. Select the one with no booked next step and open it in DealBot.</p>
+    <div class="workbench">
+      <div class="filters">
+        <label>Stage<select id="step"><option>All stages</option><option>Discovery</option><option>Evaluation</option><option>Decision</option></select></label>
+        <label>Owner<select id="rep"><option>All owners</option><option>Maya</option><option>Leo</option></select></label>
+        <label>Source<select id="channel"><option>All sources</option><option>Referral</option><option>Inbound</option></select></label>
+        <button id="reset">Reset</button>
+      </div>
+      <p id="total" role="status"></p>
+      <div id="rows"></div>
+      <a href="#assistant-demo" id="inspect">Review selected deal ↓</a>
+    </div>
+  </section>
+  <section id="assistant-demo">
+    <h2>02 / DealBot</h2>
+    <p>Compare the recommendation with the buyer’s own words. Try another account to see how the advice changes.</p>
+    <div class="workbench">
+      <label>Sample account<select id="account"></select></label>
+      <div class="answers">
+        <button data-answer="risk" aria-pressed="true">What’s at risk?</button>
+        <button data-answer="action" aria-pressed="false">Next step</button>
+        <button data-answer="draft" aria-pressed="false">Draft follow-up</button>
+      </div>
+      <div aria-live="polite"><p id="answer"></p><blockquote id="quote"></blockquote></div>
+      <a href="#pipeline-demo">Back to pipeline ↑</a>
+    </div>
+    <noscript>Enable JavaScript to try the sample accounts and recommendations.</noscript>
+  </section>
+  <section>
+    <h2>Why I kept the evidence visible</h2>
+    <p>A close date tells a manager when a deal is expected to finish. A buyer’s request for a security review tells the rep what still needs to happen. I put both perspectives into the review process so the team can question a summary before acting on it.</p>
+    <p>For competitive questions, I paired battlecards with source links. A rep can check a claim and decide whether it matters to this buyer.</p>
+    <a href="../#contact">Discuss the project ↗</a>
+  </section>
+</main>
+</body></html>

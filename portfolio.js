@@ -117,3 +117,17 @@ const graphObserver = new IntersectionObserver(entries => {
   }
 }, {threshold:0.3});
 document.querySelectorAll('.landscape').forEach(figure => graphObserver.observe(figure));
+
+for (const card of document.querySelectorAll('.case-view')){
+  let start;
+  card.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  card.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    const dy=e.changedTouches[0].clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)<50 || Math.abs(dx)<2*Math.abs(dy))return;
+    const current=Array.from(views).findIndex(btn=>btn.getAttribute('aria-controls')===card.id);
+    views[(current-Math.sign(dx)+views.length)%views.length].click();
+  },{passive:true});
+}

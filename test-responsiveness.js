@@ -60,6 +60,7 @@ async function test() {
       assert(await page.isVisible('#tip'));
       await page.keyboard.press('Escape');
       assert(!await page.isVisible('#tip'));
+      if(width<=950) await page.click("#menu-toggle");
       await page.click('nav a[href="#experience"]');
       await page.waitForFunction(()=>Math.abs(document.querySelector('#experience').getBoundingClientRect().top-document.querySelector('.site-bar').offsetHeight-8)<2);
       for (const [panel, metric] of [['pipeline','20+'], ['intel','90%+'], ['deal-review','3,000+']]) {
@@ -77,6 +78,28 @@ async function test() {
       }
       if (process.env.PREVIEW) await page.screenshot({path: '/tmp/results-' + width + '.png'});
       assert.deepEqual(errors, []);
+      const demo = await browser.newPage({ viewport:{width,height}, reducedMotion:'reduce' });
+      await demo.goto(pathToFileURL('dist/gtm-pilot/index.html').href);
+      if(await demo.getByText('Essential only').isVisible()) await demo.getByText('Essential only').click();
+      assert.equal(await demo.isVisible('#menu-toggle'),width<=950);
+      if(width<=950){
+        await demo.click('#menu-toggle');
+        assert(await demo.isVisible('#main-nav'));
+        await demo.keyboard.press('Escape');
+        assert(!await demo.isVisible('#main-nav'));
+      }
+      await demo.selectOption('#step','Decision');
+      assert.equal(await demo.locator('#rows button').count(),2);
+      await demo.click('#rows button:last-child');
+      await demo.click('#inspect');
+      await demo.click('[data-answer=draft]');
+      assert.match(await demo.innerText('#answer'),/Thursday/);
+      await demo.selectOption('#channel','Inbound');
+      assert.equal(await demo.locator('#rows button').count(),0);
+      await demo.click('#reset');
+      assert.equal(await demo.locator('#rows button').count(),4);
+      assert.equal(await demo.evaluate(()=>document.documentElement.scrollWidth),width);
+      await demo.close();
       for (const link of await page.locator("#blog .project").all()) {
         const article = await link.getAttribute("href");
         await page.goto(pathToFileURL("dist/" + article + "index.html").href);
