@@ -586,3 +586,8 @@ html,#human-view{scroll-padding-top:var(--nav-offset,112px)}
 .pilot-site #human-view{padding-bottom:0}
 .pilot-site .pilot{padding-bottom:36px}
 html:not(.agent-open) .pilot-site .view-switch{position:relative;bottom:auto;left:auto;transform:none;width:max-content;margin:0 auto 36px}
+
+.archive-list{margin-top:32px}
+.archive-list .project{padding-block:18px;min-width:0}
+.archive-list .project+.project{margin-top:0}
+.archive-list .project p{margin:6px 0 0}

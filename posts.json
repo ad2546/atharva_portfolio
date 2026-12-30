@@ -8,10 +8,22 @@
     "title": "Why a better conversion rate can hide a weaker funnel",
     "summary": "Before celebrating a higher conversion rate, check whether the mix of leads changed. A small shift in who enters the funnel can reverse the story your dashboard tells.",
     "sections": [
-      ["How can both channels decline while the total improves?", "Take a fictional software company with two channels. In April, 40 of 100 referrals and 90 of 900 newsletter leads book a meeting. That gives the team 130 meetings from 1,000 leads, or 13% overall."],
-      ["Change the mix", "In May, 180 of 500 referrals and 40 of 500 newsletter leads book a meeting. The total climbs to 220 meetings, or 22%. Yet referrals fell from 40% to 36%, and newsletter leads fell from 10% to 8%. The company simply had more referrals, the higher-converting source."],
-      ["Hold the audience constant", "Apply May’s rates to April’s volumes. You get 36 referral meetings and 72 newsletter meetings. That’s 108 in total, or 10.8%. The same team that saw a nine-point gain overall now has a specific problem to investigate in each channel."],
-      ["What I would put in the review", "Show the actual meeting count beside a conversion rate calculated with a fixed channel mix. Keep the raw counts visible. Give both groups the same amount of time to book. Then ask two separate questions. Can we sustain the new referral volume? Why did fewer referrals convert?"]
+      [
+        "How can both channels decline while the total improves?",
+        "Take a fictional software company with two channels. In April, 40 of 100 referrals and 90 of 900 newsletter leads book a meeting. That gives the team 130 meetings from 1,000 leads, or 13% overall."
+      ],
+      [
+        "Change the mix",
+        "In May, 180 of 500 referrals and 40 of 500 newsletter leads book a meeting. The total climbs to 220 meetings, or 22%. Yet referrals fell from 40% to 36%, and newsletter leads fell from 10% to 8%. The company simply had more referrals, the higher-converting source."
+      ],
+      [
+        "Hold the audience constant",
+        "Apply May’s rates to April’s volumes. You get 36 referral meetings and 72 newsletter meetings. That’s 108 in total, or 10.8%. The same team that saw a nine-point gain overall now has a specific problem to investigate in each channel."
+      ],
+      [
+        "What I would put in the review",
+        "Show the actual meeting count beside a conversion rate calculated with a fixed channel mix. Keep the raw counts visible. Give both groups the same amount of time to book. Then ask two separate questions. Can we sustain the new referral volume? Why did fewer referrals convert?"
+      ]
     ]
   },
   {
@@ -23,10 +35,22 @@
     "title": "How to retry a CRM sync without creating duplicate leads",
     "summary": "Give each submission a stable identity and make repeated deliveries safe. A timeout can happen after a CRM has already saved the record.",
     "sections": [
-      ["Imagine a demo form that times out", "A visitor requests a demo. The CRM saves the contact, but the response never arrives. Your integration retries. A second contact appears, two tasks land in the sales queue and the prospect gets two introductions. This is the failure I would simulate before connecting a new form."],
-      ["Separate the person from the request", "Use one identifier for the contact and another for each submitted form. Two requests from the same person a month apart can both be legitimate. Two deliveries of the same request should produce one activity. An email address alone cannot tell those cases apart."],
-      ["Make ownership explicit", "Store a unique submission key on the destination activity when the CRM supports it. Use an atomic create-or-update operation keyed on that value. If the destination cannot enforce uniqueness, reconcile uncertain writes before replaying them. A local success flag alone leaves a gap between a remote save and a crash."],
-      ["Test the downstream effects", "Send the same test submission twice, then submit a genuinely new request from the same test contact. Look for one person, two activities and exactly one notification per request. Check the rep’s queue as well as the contact table. A clean table can still hide duplicate tasks."]
+      [
+        "Imagine a demo form that times out",
+        "A visitor requests a demo. The CRM saves the contact, but the response never arrives. Your integration retries. A second contact appears, two tasks land in the sales queue and the prospect gets two introductions. This is the failure I would simulate before connecting a new form."
+      ],
+      [
+        "Separate the person from the request",
+        "Use one identifier for the contact and another for each submitted form. Two requests from the same person a month apart can both be legitimate. Two deliveries of the same request should produce one activity. An email address alone cannot tell those cases apart."
+      ],
+      [
+        "Make ownership explicit",
+        "Store a unique submission key on the destination activity when the CRM supports it. Use an atomic create-or-update operation keyed on that value. If the destination cannot enforce uniqueness, reconcile uncertain writes before replaying them. A local success flag alone leaves a gap between a remote save and a crash."
+      ],
+      [
+        "Test the downstream effects",
+        "Send the same test submission twice, then submit a genuinely new request from the same test contact. Look for one person, two activities and exactly one notification per request. Check the rep’s queue as well as the contact table. A clean table can still hide duplicate tasks."
+      ]
     ]
   },
   {
@@ -38,10 +62,22 @@
     "title": "Can you trust the probabilities in a sales forecast?",
     "summary": "A forecast is calibrated when opportunities given a 60% chance of closing actually close about six times out of ten over many comparable predictions.",
     "sections": [
-      ["Freeze a prediction before checking it", "Suppose you want to know how accurate the forecast was 30 days before quarter-end. Save the probability, amount and expected close date as they stood that day. Reading today’s cleaned-up CRM records will give you information the forecaster never had."],
-      ["Define what counts as a win", "For a quarterly revenue forecast, a deal that closes next quarter misses the target even if the customer eventually signs. Keep separate columns for won by the deadline and won eventually. The difference helps distinguish timing problems from qualification problems."],
-      ["Compare similar predictions", "In a fictional sample, 12 of 30 opportunities assigned a 60% chance close on time. The observed rate is 40%. That gap is worth checking, but a single small group is a weak basis for changing every stage probability. Repeat the comparison across several quarters."],
-      ["Check the money separately", "A team might predict the number of wins accurately while missing its revenue target because the largest deals slip. Compare expected dollars with booked dollars alongside the count. When only one measure misses, you know where to start the next review."]
+      [
+        "Freeze a prediction before checking it",
+        "Suppose you want to know how accurate the forecast was 30 days before quarter-end. Save the probability, amount and expected close date as they stood that day. Reading today’s cleaned-up CRM records will give you information the forecaster never had."
+      ],
+      [
+        "Define what counts as a win",
+        "For a quarterly revenue forecast, a deal that closes next quarter misses the target even if the customer eventually signs. Keep separate columns for won by the deadline and won eventually. The difference helps distinguish timing problems from qualification problems."
+      ],
+      [
+        "Compare similar predictions",
+        "In a fictional sample, 12 of 30 opportunities assigned a 60% chance close on time. The observed rate is 40%. That gap is worth checking, but a single small group is a weak basis for changing every stage probability. Repeat the comparison across several quarters."
+      ],
+      [
+        "Check the money separately",
+        "A team might predict the number of wins accurately while missing its revenue target because the largest deals slip. Compare expected dollars with booked dollars alongside the count. When only one measure misses, you know where to start the next review."
+      ]
     ]
   },
   {
@@ -53,9 +89,398 @@
     "title": "Equal account counts can make sales territories uneven",
     "summary": "Estimate the time needed to serve a territory before splitting accounts evenly. A simple workload model makes the assumptions behind a territory plan visible.",
     "sections": [
-      ["Start with a weekly time budget", "Imagine two territories with 50 accounts each. In the first, ten accounts require an hour of work each week and 40 need fifteen minutes. That adds up to 20 hours. In the second, the proportions are reversed. The same number of accounts consumes 42.5 hours."],
-      ["Check the assumptions with the team", "Ask reps to sample their calendars for a week. Include preparation, follow-up and internal coordination. A short call can represent a much longer piece of work. Use ranges if the estimates vary widely."],
-      ["Keep opportunity and workload separate", "Plot estimated hours against potential revenue. A demanding territory with little upside needs a different response from a demanding territory full of high-value accounts. Review the outliers before moving relationships between reps."]
+      [
+        "Start with a weekly time budget",
+        "Imagine two territories with 50 accounts each. In the first, ten accounts require an hour of work each week and 40 need fifteen minutes. That adds up to 20 hours. In the second, the proportions are reversed. The same number of accounts consumes 42.5 hours."
+      ],
+      [
+        "Check the assumptions with the team",
+        "Ask reps to sample their calendars for a week. Include preparation, follow-up and internal coordination. A short call can represent a much longer piece of work. Use ranges if the estimates vary widely."
+      ],
+      [
+        "Keep opportunity and workload separate",
+        "Plot estimated hours against potential revenue. A demanding territory with little upside needs a different response from a demanding territory full of high-value accounts. Review the outliers before moving relationships between reps."
+      ]
+    ]
+  },
+  {
+    "slug": "crm-duplicate-audit",
+    "cover": "crm",
+    "alt": "A paper airplane loops toward a single mailbox in a meadow.",
+    "date": "2026-12-30",
+    "topic": "CRM data quality",
+    "title": "How to audit duplicate records in a CRM",
+    "summary": "Start with a sample you can review by hand. A duplicate contact and a second buying group at the same company require different fixes.",
+    "sections": [
+      [
+        "Pick the identity you want to protect",
+        "For contacts, look for overlapping email and employment history. For accounts, check domains alongside legal names and parent relationships. Two subsidiaries can share a domain and still need separate ownership. Count people, companies and open opportunities separately so a tidy contact list does not hide duplicate deals."
+      ],
+      [
+        "Measure the queue before merging",
+        "Take 100 new records from the same intake path. If eight are probable duplicates and five are ambiguous, send the five to review and report the eight as candidates. Inspect open tasks and campaign activity before merging. Run the sample again after fixing the intake rule and compare how many candidates enter the queue."
+      ]
+    ]
+  },
+  {
+    "slug": "crm-field-drift",
+    "cover": "crm",
+    "alt": "A paper airplane loops toward a single mailbox in a meadow.",
+    "date": "2026-12-30",
+    "topic": "CRM data quality",
+    "title": "How to catch CRM field changes before a sync breaks",
+    "summary": "A CRM field can keep its name while its accepted values change. Test the values the workflow actually sends.",
+    "sections": [
+      [
+        "Define a small contract",
+        "For each mapped field, record whether it is required, its type and what a blank means. A blank lead owner could mean unassigned, while a blank lead source could mean unknown. Store the mapping with the workflow so a change gets reviewed with the code that relies on it."
+      ],
+      [
+        "Dry-run a representative batch",
+        "Include a former picklist value, a missing owner and a free-text value with leading spaces. If the destination rejects one row, keep the original input and record which field failed so someone can correct and replay it. Watch rejection rates after release and check for silent defaults, which can be harder to spot than a failed write."
+      ]
+    ]
+  },
+  {
+    "slug": "crm-sync-reconciliation",
+    "cover": "crm",
+    "alt": "A paper airplane loops toward a single mailbox in a meadow.",
+    "date": "2026-12-30",
+    "topic": "GTM engineering",
+    "title": "How to reconcile a missed CRM sync",
+    "summary": "A good sync can explain which records arrived, which failed and which still need review.",
+    "sections": [
+      [
+        "Compare outcomes by stable ID",
+        "If intake accepted 240 requests and the CRM has 232 matching activities, start with the eight missing request IDs. Separate writes that failed from writes whose outcome the client never received. Count extra destination records too. A total of 240 can mask eight missing records and eight duplicates."
+      ],
+      [
+        "Close the loop safely",
+        "Replay only missing work and check whether a destination record appeared since the comparison ran. Keep a record of what was retried and who decided how to resolve ambiguous matches. Use a dashboard with the age of the oldest unresolved record so a quiet queue cannot hide an old problem."
+      ]
+    ]
+  },
+  {
+    "slug": "crm-automation-observability",
+    "cover": "routing",
+    "alt": "A small hilltop shelter overlooks branching paths through green countryside.",
+    "date": "2026-12-30",
+    "topic": "GTM engineering",
+    "title": "What to monitor in a GTM automation",
+    "summary": "Watch the handoff the sales team relies on as well as the status of each job.",
+    "sections": [
+      [
+        "Count completions at the destination",
+        "For a lead workflow, compare accepted submissions with owner assignments and follow-up tasks. A successfully queued job is an intermediate result. Track counts at each step with a shared identifier so you can tell where requests stop moving."
+      ],
+      [
+        "Alert on delay and missing work",
+        "Say a workflow normally assigns most leads in five minutes. Check age and backlog together before paging someone. Slow assignments during an import may recover on their own. A single lead stranded for an hour needs a clear owner and a way to replay it. Include a sample ID in the alert so the person on call has somewhere to start."
+      ]
+    ]
+  },
+  {
+    "slug": "account-routing-test-matrix",
+    "cover": "routing",
+    "alt": "A small hilltop shelter overlooks branching paths through green countryside.",
+    "date": "2026-12-30",
+    "topic": "GTM engineering",
+    "title": "A test matrix for account-based lead routing",
+    "summary": "Write down who should receive a lead before testing which branch the workflow takes.",
+    "sections": [
+      [
+        "Test priority collisions",
+        "Create fictional records for a new account, an existing customer, an account with an open deal and an account with an inactive owner. Add a contact whose company domain maps to two subsidiaries. For each row, name the expected owner or review queue and explain why."
+      ],
+      [
+        "Check downstream effects",
+        "Send one fixture twice and look for one assignment and one task. Reassign another record manually, then verify the workflow respects that decision on replay. Save the matrix with the mapping rules and run it when territories, ownership fields or matching rules change."
+      ]
+    ]
+  },
+  {
+    "slug": "website-intent-triage",
+    "cover": "routing",
+    "alt": "A small hilltop shelter overlooks branching paths through green countryside.",
+    "date": "2026-12-30",
+    "topic": "Inbound GTM",
+    "title": "How to triage website intent signals",
+    "summary": "A page visit can guide research. Decide which evidence earns an actual follow-up before sending a message.",
+    "sections": [
+      [
+        "Separate company fit and intent",
+        "For a fictional team, a fitting account visiting pricing once is worth reviewing. A poor-fit account visiting five times still may be a poor fit. Keep account matching confidence visible and distinguish a company signal from a known person who opted in or made an inquiry."
+      ],
+      [
+        "Calibrate the queue on outcomes",
+        "Sample the first 40 flagged accounts. Mark verified fits, uncertain matches and useful conversations separately. Track time spent reviewing the queue so you can tell whether extra volume helps or merely creates more work. Change one threshold at a time and keep refresh windows consistent when comparing batches."
+      ]
+    ]
+  },
+  {
+    "slug": "utm-crm-handoff",
+    "cover": "funnel",
+    "alt": "A golden stream joins a wider blue river in a green valley.",
+    "date": "2026-12-30",
+    "topic": "Marketing operations",
+    "title": "How to carry UTM data from a form into a CRM",
+    "summary": "Preserve campaign context at submission so later reports can explain where inquiries came from.",
+    "sections": [
+      [
+        "Keep the event and contact separate",
+        "A person can arrive through a partner link in April and submit another form from an email campaign in June. Attach campaign parameters to the inquiry event. Maintain first and latest touch fields only if their definitions and update rules are documented."
+      ],
+      [
+        "Test real navigation paths",
+        "Submit one direct visit, one tagged visit and one visit with a missing campaign. Test a return visit and a second submission in the same browser. Decide how to handle consent and retention, and compare the event record with the CRM activity. Avoid placing email addresses or other personal data in UTM parameters."
+      ]
+    ]
+  },
+  {
+    "slug": "lead-source-taxonomy",
+    "cover": "funnel",
+    "alt": "A golden stream joins a wider blue river in a green valley.",
+    "date": "2026-12-30",
+    "topic": "Marketing operations",
+    "title": "Build a lead source taxonomy that survives a CRM migration",
+    "summary": "A source should describe how a lead arrived. Preserve the detail needed to audit the mapping later.",
+    "sections": [
+      [
+        "Use a small set of reporting groups",
+        "Start with a short list such as referral, paid search, events and direct or unknown. Keep the original value and the normalized group as separate fields. Capture campaign, referral partner or event name separately so changes in naming do not break historical comparisons."
+      ],
+      [
+        "Review exceptions with examples",
+        "If a partner sends someone to a paid landing page, decide which value belongs in each attribution field and preserve the ambiguity when evidence is incomplete. Sample mismatches with marketing and sales and record the decisions. Report the unknown share alongside channel performance so missing data remains visible."
+      ]
+    ]
+  },
+  {
+    "slug": "funnel-cohort-windows",
+    "cover": "funnel",
+    "alt": "A golden stream joins a wider blue river in a green valley.",
+    "date": "2026-12-30",
+    "topic": "GTM analytics",
+    "title": "How to compare funnel cohorts with equal follow-up time",
+    "summary": "A newer group has had fewer days to convert. Give each cohort the same observation window.",
+    "sections": [
+      [
+        "Define entry and exit first",
+        "Imagine comparing leads created in May with leads created in June. Measure booked meetings within 14 days of each lead’s creation, using the same timezone and stage definitions. Exclude June entries that have not yet had their full 14 days or label them provisional."
+      ],
+      [
+        "Report both rate and count",
+        "Show 18 meetings out of 120 leads beside 24 out of 200. The meeting count rose even though the rate fell. Check whether routing delays or a change in channel mix explains part of the movement. Keep the raw counts visible and use a consistent cutoff so the comparison can be repeated."
+      ]
+    ]
+  },
+  {
+    "slug": "outbound-reply-measurement",
+    "cover": "funnel",
+    "alt": "A golden stream joins a wider blue river in a green valley.",
+    "date": "2026-12-30",
+    "topic": "Outbound GTM",
+    "title": "Measure outbound replies that lead to sales conversations",
+    "summary": "A reply is useful evidence, but a wrong-person referral needs a different follow-up from a buying question.",
+    "sections": [
+      [
+        "Classify responses by action",
+        "Use a few categories that change what happens next. A request for more information, a referral, a decline and an automated reply are enough for an initial review. Sample uncertain categories and check whether the labels lead to appropriate next steps in the rep’s inbox."
+      ],
+      [
+        "Compare at the account level",
+        "If two people from one company reply, count two replies and one responding account. Compare positive responses with the number of reached accounts, alongside delivery and opt-out rates. Use the same time window across variants and check the audience mix before giving a message change credit."
+      ]
+    ]
+  },
+  {
+    "slug": "sales-call-evidence-links",
+    "cover": "evidence",
+    "alt": "A notebook and compass rest on a fence overlooking rolling green hills.",
+    "date": "2026-12-30",
+    "topic": "Sales intelligence",
+    "title": "Give every AI sales summary a path back to the call",
+    "summary": "A rep should be able to check a claim before using it in a deal review or an email.",
+    "sections": [
+      [
+        "Break the summary into claims",
+        "Suppose a buyer says they need finance to approve the budget. The summary can preserve the dependency and attach the call timestamp. A proposal to meet finance belongs in the suggested actions. Keep the quote, interpretation and recommendation separate in the interface."
+      ],
+      [
+        "Score the costly mistakes",
+        "Review a sample for invented commitments, wrong speakers and missing objections. An incorrect promise matters more than a minor formatting error. Add a way for the reviewer to correct the record and track whether similar mistakes recur when the workflow or model changes."
+      ]
+    ]
+  },
+  {
+    "slug": "sales-ai-review-queue",
+    "cover": "forecast",
+    "alt": "A brass telescope overlooks layers of mist in a mountain valley.",
+    "date": "2026-12-30",
+    "topic": "Sales intelligence",
+    "title": "Design a review queue for AI-generated sales notes",
+    "summary": "A short review should put uncertain claims in front of the person who can resolve them.",
+    "sections": [
+      [
+        "Route by the decision at risk",
+        "If a draft mentions pricing, a contractual deadline or a buyer commitment, ask the rep to check the source before sharing it. Low-stakes summaries may only need a spot check. Keep the source, draft and reason for review together so someone can resolve the item without opening several tools."
+      ],
+      [
+        "Measure review burden",
+        "Track time in queue, time to resolve and which fields get changed. If reviewers keep deleting a recurring sentence, change the prompt or source data and retest a sample. Escalate old items to a backup reviewer, and record whether an item was approved, edited or rejected."
+      ]
+    ]
+  },
+  {
+    "slug": "deal-risk-labels",
+    "cover": "forecast",
+    "alt": "A brass telescope overlooks layers of mist in a mountain valley.",
+    "date": "2026-12-30",
+    "topic": "Pipeline intelligence",
+    "title": "How to label deal risk without inventing certainty",
+    "summary": "Use observable gaps so the label gives the team something it can investigate.",
+    "sections": [
+      [
+        "Choose a label with evidence",
+        "If a decision-stage opportunity closes this week and no buyer meeting is booked, surface those two facts with their dates. A buyer may have agreed to meet by email, so let the rep correct the summary and record the source. The label should start a question about the deal."
+      ],
+      [
+        "Evaluate against what happens next",
+        "Take a historical set of reviews and compare risk labels with later outcomes such as a delayed decision or a confirmed next step. Count false flags and missed risks. Track which labels actually changed a follow-up, because a correct but obvious label may add little value."
+      ]
+    ]
+  },
+  {
+    "slug": "pipeline-stage-exit-criteria",
+    "cover": "forecast",
+    "alt": "A brass telescope overlooks layers of mist in a mountain valley.",
+    "date": "2026-12-30",
+    "topic": "Pipeline intelligence",
+    "title": "Write pipeline stage exit criteria that reps can verify",
+    "summary": "Turn a stage name into a decision backed by observable evidence.",
+    "sections": [
+      [
+        "Define one checkpoint per stage",
+        "In a fictional evaluation stage, the buyer might need to agree on test criteria and name an evaluator. Record where the rep can find that evidence. A generic note like interested gives little guidance for the next review."
+      ],
+      [
+        "Handle exceptions explicitly",
+        "Sometimes a buyer skips the usual evaluation step. Let the rep advance with a reason and an evidence link. Review rejected and overridden stage changes to find where your definition is too rigid. Keep historical definitions visible when comparing conversion across periods after a process change."
+      ]
+    ]
+  },
+  {
+    "slug": "forecast-snapshot-diffs",
+    "cover": "forecast",
+    "alt": "A brass telescope overlooks layers of mist in a mountain valley.",
+    "date": "2026-12-30",
+    "topic": "Forecasting",
+    "title": "Compare forecast snapshots without losing the story",
+    "summary": "A forecast total can stay flat while individual deals and assumptions change underneath it.",
+    "sections": [
+      [
+        "Keep snapshots at the same time",
+        "Export the same deal fields at a fixed weekly cutoff. Use stable opportunity IDs and record stage, expected close date and amount. Compare added, removed, moved and resized opportunities separately. Capture corrections as events when you can so later reports can distinguish edits from actual changes."
+      ],
+      [
+        "Explain the change with evidence",
+        "If one deal moves out of the month and another enters it at the same amount, the total is unchanged but the risk profile may differ. Ask which buyer confirmed each date. Give the manager a short list of changes to validate and keep the calculation transparent enough to reproduce."
+      ]
+    ]
+  },
+  {
+    "slug": "battlecard-evidence-audit",
+    "cover": "evidence",
+    "alt": "A notebook and compass rest on a fence overlooking rolling green hills.",
+    "date": "2026-12-30",
+    "topic": "Competitive intelligence",
+    "title": "How to audit a competitive battlecard",
+    "summary": "A battlecard should give a rep a checkable claim and a useful question for the buyer.",
+    "sections": [
+      [
+        "Trace each claim to a source",
+        "For a fictional feature comparison, record the public product page, the date checked and the exact limitation the source supports. Separate a product claim from a rep’s impression or an inference about roadmap direction. Retire claims that the source no longer backs."
+      ],
+      [
+        "Test the card in context",
+        "Give someone a sample buyer objection and ask them to find the relevant section in under a minute. Check whether they can explain the evidence and ask a neutral question that helps the buyer clarify their priorities. Record overdue checks and fix the highest-use claims first."
+      ]
+    ]
+  },
+  {
+    "slug": "competitive-signal-taxonomy",
+    "cover": "evidence",
+    "alt": "A notebook and compass rest on a fence overlooking rolling green hills.",
+    "date": "2026-12-30",
+    "topic": "Competitive intelligence",
+    "title": "Which competitor updates deserve a sales alert?",
+    "summary": "Judge an update by what it changes for reps with active opportunities.",
+    "sections": [
+      [
+        "Classify the event and the evidence",
+        "A new feature announcement, a role change and a positioning page tell different stories. Record the publisher, date and type, and distinguish a confirmed launch from a teaser. Route repeated mentions of the same item to one record so a busy week does not inflate your sense of change."
+      ],
+      [
+        "Write the implication in one sentence",
+        "Ask which buyer concern the update touches and what a rep could ask next. If there is no clear action, a weekly digest may be enough. Sample alerts with reps and track which updates they used. Use the feedback to adjust what earns an immediate notification."
+      ]
+    ]
+  },
+  {
+    "slug": "competitive-brief-source-checklist",
+    "cover": "evidence",
+    "alt": "A notebook and compass rest on a fence overlooking rolling green hills.",
+    "date": "2026-12-30",
+    "topic": "Competitive intelligence",
+    "title": "A source checklist for weekly competitor briefs",
+    "summary": "Publish fewer claims with clear dates and sources so readers can verify a brief quickly.",
+    "sections": [
+      [
+        "Check source and timing",
+        "Start with the original product release, company post or documentation. Record the publication date and the date you found it. A resurfaced old article can matter, but label it as older context. If a source only mentions a feature, avoid claiming it shipped or applies to every plan."
+      ],
+      [
+        "Review the implication",
+        "For every item, ask what it would change about a sales conversation. Keep a question the reader can use and a source link they can follow. If sources conflict, show the uncertainty and assign someone to check again. Remove details about individuals that add nothing to the business question."
+      ]
+    ]
+  },
+  {
+    "slug": "gtm-workflow-rollout",
+    "cover": "routing",
+    "alt": "A small hilltop shelter overlooks branching paths through green countryside.",
+    "date": "2026-12-30",
+    "topic": "GTM engineering",
+    "title": "How to roll out a GTM workflow without surprising sales",
+    "summary": "A staged rollout gives reps a say before a workflow changes their queue.",
+    "sections": [
+      [
+        "Observe before writing",
+        "Run the workflow against a sample and log what it would do. Compare proposed owners or actions with the decisions reps actually make. Review unexpected cases with people who handle the queue and agree on a measured pilot before writing to live records."
+      ],
+      [
+        "Decide when to expand",
+        "Pick a small cohort and define stop conditions such as duplicate tasks, lost assignments or increased review time. Compare the pilot with similar work before rollout. Keep a pause switch and a manual route ready. Expand once reviewers agree the workflow meets the agreed quality and workload limits."
+      ]
+    ]
+  },
+  {
+    "slug": "gtm-automation-time-savings",
+    "cover": "territory",
+    "alt": "A winding road separates a flat orchard from steep terraced farmland.",
+    "date": "2026-12-30",
+    "topic": "GTM analytics",
+    "title": "How to measure time saved by GTM automation",
+    "summary": "Estimate the time people actually get back after review, exceptions and rework.",
+    "sections": [
+      [
+        "Use comparable batches",
+        "Time the same type of work before and after release. If manual review takes eight minutes per account and the new workflow takes four including verification, 60 comparable accounts imply about four hours of gross time saved. Record the sample size and check whether unusually complex accounts skew the typical time."
+      ],
+      [
+        "Subtract the work that moved",
+        "If exception handling and maintenance took an extra hour for that batch, the net estimate is three hours. Keep the estimate separate from revenue or productivity claims. Repeat the measurement with another reviewer and note where quality improved, stayed steady or declined."
+      ]
     ]
   }
 ]

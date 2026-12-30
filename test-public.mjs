@@ -13,6 +13,9 @@ const home = await get('');
 assert(home.includes('mailto:'+profile.email));
 assert(!home.includes('@rit.edu'));
 const sitemap = await get('sitemap.xml');
+const archive = await get('gtm-field-notes/');
+assert(home.includes('href="gtm-field-notes/"'));
+assert(sitemap.includes(profile.url+'gtm-field-notes/'));
 const feed = await get('feed.xml');
 for(const article of profile.articles){
   const slug = article.url.slice(profile.url.length);
@@ -21,7 +24,7 @@ for(const article of profile.articles){
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
   assert.equal(schema.headline,article.title);
   assert.equal(schema.author.name,profile.name);
-  assert(home.includes('href="'+slug+'"'));
+  assert(archive.includes('href="../'+slug+'"'));
   assert(sitemap.includes(article.url));
   assert(feed.includes(article.url));
 }
@@ -35,7 +38,7 @@ assert(home.includes('href="competitor-brief/"'));
 assert(tool.includes('WebApplication'));
 assert(sitemap.includes('/competitor-brief/'));
 assert((await get('llms.txt')).includes('competitor-brief/index.md'));
-for (const path of ['', 'sales-intelligence/', 'competitor-brief/', ...profile.articles.map(a=>a.url.slice(profile.url.length))]) {
+for (const path of ['', 'sales-intelligence/', 'gtm-field-notes/', 'competitor-brief/', ...profile.articles.map(a=>a.url.slice(profile.url.length))]) {
   const markdown = await get(path+'index.md');
   assert(markdown.startsWith('# '));
   const negotiated = await fetch(new URL(path,base),{headers:{Accept:'text/markdown'}});

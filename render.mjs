@@ -37,7 +37,9 @@ const articles = JSON.parse(readFileSync('posts.json','utf8'))
 const guides = JSON.parse(readFileSync('gtm-guides.json','utf8'));
 const [engineeringProfile, ...engineeringGuides] = guides;
 const dated = item => new Date(item.date).toLocaleDateString('en-US',{dateStyle:'medium',timeZone:'UTC'});
-const links = articles.map(item => `<a class="project" href="${item.slug}/"><time datetime="${item.date}">${dated(item)}</time><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></a>`).join('\n');
+const archivePath = 'gtm-field-notes/';
+const articleCard = (item, prefix = '') => `<a class="project" href="${prefix}${item.slug}/"><time datetime="${item.date}">${dated(item)}</time><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></a>`;
+const links = articles.slice(0,6).map(item=>articleCard(item)).join('\n');
 const home = readFileSync('index.html','utf8')
   .replace('<!-- metadata -->', metadata('', 'Atharva Deshmukh | GTM Analyst & GTM Engineer',
     'Explore Atharva Deshmukh’s portfolio in GTM analytics, CRM automation and applied AI. Read practical guides on funnel analysis, data quality and sales forecasting.',
@@ -188,6 +190,7 @@ write('llms.txt',`# Atharva Deshmukh
 ${guides.map(guide=>'- ['+guide.heading+']('+url(guide.slug+'/index.md')+')').join('\n')}
 - [Sales intelligence platform case study](${url("sales-intelligence/index.md")})
 - [Profile](${url('index.md')})
+- [GTM field notes archive](${url(archivePath+'index.md')})
 - [Competitor brief](${url(toolPath+'index.md')})
 
 ## Writing
@@ -195,7 +198,22 @@ ${workLinks}
 `);
 
 write('profile.json',JSON.stringify({...profile,url:base.href,articles:articles.map(({topic,title,slug})=>({topic,title,url:url(slug+'/')}))},null,2));
-for (const [index,item] of articles.entries()) {
+const guideByCover = {
+  crm: ['CRM lead routing guide','gtm-engineer-crm-lead-routing/'],
+  funnel: ['Account enrichment guide','gtm-engineer-account-enrichment/'],
+  forecast: ['Pipeline review guide','gtm-engineer-pipeline-review/'],
+  territory: ['Interactive sales intelligence case study','sales-intelligence/'],
+  routing: ['CRM lead routing guide','gtm-engineer-crm-lead-routing/'],
+  evidence: ['Interactive sales intelligence case study','sales-intelligence/']
+};
+const externalReading = {
+  'utm-crm-handoff': ['Google Analytics campaign URL parameters','https://support.google.com/analytics/answer/10917952'],
+  'gtm-engineering-crm-retries': ['Stripe’s API idempotency reference','https://docs.stripe.com/api/idempotent_requests'],
+  'crm-sync-reconciliation': ['Stripe’s API idempotency reference','https://docs.stripe.com/api/idempotent_requests'],
+  'sales-ai-review-queue': ['NIST AI Risk Management Framework','https://www.nist.gov/itl/ai-risk-management-framework'],
+  'sales-call-evidence-links': ['NIST AI Risk Management Framework','https://www.nist.gov/itl/ai-risk-management-framework']
+};
+for (const item of articles) {
   mkdirSync('dist/' + item.slug,{recursive:true});
   const audioPath='assets/audio/'+item.slug;
   const cues=JSON.parse(readFileSync(audioPath+'.json','utf8'));
@@ -205,7 +223,17 @@ for (const [index,item] of articles.entries()) {
     if (cues.blocks[i]?.join('')!==text) throw Error('Regenerate audio with narrate.py for '+item.slug);
     return cues.blocks[i].map(sentence=>`<span data-start="${cues.starts[cue++]}">${escape(sentence)}</span>`).join('');
   });
-  const next = articles[(index+1)%articles.length];
+  const related = articles.filter(other=>other!==item && other.cover===item.cover).slice(0,2);
+  const reading = [
+    ...related.map(other=>[other.title,other.slug+'/']),
+    guideByCover[item.cover] || ['GTM Engineer portfolio','gtm-engineer/'],
+    ...(externalReading[item.slug] ? [externalReading[item.slug]] : [])
+  ];
+  const readingLinks = reading.map(([name,href])=>({
+    name,
+    href:href.startsWith('https://') ? href : '../'+href,
+    canonical:url(href)
+  }));
   const meta = metadata(item.slug+'/', item.title + ' | ' + profile.name,
     item.summary, {'@type':'BlogPosting',headline:item.title,description:item.summary,author:person,datePublished:item.date,image:url('assets/blog/'+item.cover+'.jpg')});
   publish(item.slug+'/', `<!doctype html>
@@ -213,7 +241,7 @@ for (const [index,item] of articles.entries()) {
 ${meta}
 <link rel="stylesheet" href="../styles/portfolio.css"><link rel="icon" href="../assets/mark.svg"></head>
 <body>
-<main class="study"><article><a href="../#blog">← GTM field notes</a>
+<main class="study"><article><a href="../${archivePath}">← GTM field notes</a>
 <p>${escape(item.topic)} by <a href="../#about">Atharva Deshmukh</a> · <time datetime="${item.date}">${dated(item)}</time></p><h1>${blocks[0]}</h1>
 <div class="listen" hidden role="group" aria-label="Article narration">
   <audio preload="metadata" src="../assets/audio/${item.slug}.mp3?v=${revision}"></audio>
@@ -231,7 +259,9 @@ ${meta}
 <p>${blocks[1]}</p>
 <img class="note-art" width="1440" height="810" src="../assets/blog/${item.cover}.jpg" srcset="../assets/blog/${item.cover}-small.jpg 560w, ../assets/blog/${item.cover}.jpg 1440w" sizes="(max-width:818px) 88vw, 720px" alt="${escape(item.alt)}">
 ${item.sections.map((_,i)=>`<h2>${blocks[2+i*2]}</h2><p>${blocks[3+i*2]}</p>`).join('\n')}
-</article><a href="../${next.slug}/">${escape(next.title)} →</a><p><a href="../competitor-brief/">Track your competitors here ↗</a></p></main></body></html>`,
+<h2>Related reading</h2>
+<ul>${readingLinks.map(({name,href})=>`<li><a href="${escape(href)}">${escape(name)}</a></li>`).join('')}</ul>
+</article></main></body></html>`,
     `# ${item.title}
 
 By ${profile.name} · ${item.date}
@@ -240,7 +270,10 @@ ${item.summary}
 
 ${item.sections.map(([q,a])=>'## '+q+'\n\n'+a).join('\n\n')}
 
-[Free competitor brief](${url(toolPath)}) · [Portfolio](${base.href})`);
+## Related reading
+${readingLinks.map(({name,canonical})=>'- ['+name+']('+canonical+')').join('\n')}
+
+[All GTM field notes](${url(archivePath)}) · [Portfolio](${base.href})`);
 }
 const casePath='sales-intelligence/';
 const headline='Sales intelligence platform — interactive case study | Atharva Deshmukh';
@@ -264,11 +297,19 @@ write('gtm-pilot/index.html',`<!doctype html><html lang="en"><head><meta charset
 <meta http-equiv="refresh" content="0;url=../sales-intelligence/"></head>
 <body><a href="../sales-intelligence/">Open the case study</a></body></html>`);
 const guidePath = guide => guide.slug + '/';
+const fieldNotesByGuide = {
+  'gtm-engineer-crm-lead-routing':'account-routing-test-matrix',
+  'gtm-engineer-account-enrichment':'website-intent-triage',
+  'gtm-engineer-sales-ai-evaluation':'sales-ai-review-queue',
+  'gtm-engineer-pipeline-review':'pipeline-stage-exit-criteria'
+};
 for (const guide of guides) {
   const path = guidePath(guide);
   const related = guide === engineeringProfile ? engineeringGuides : [engineeringProfile];
+  const fieldNote = articles.find(item=>item.slug===fieldNotesByGuide[guide.slug]);
   const relatedLinks = [
     ...related.map(item => [item.heading, guidePath(item)]),
+    ...(fieldNote ? [[fieldNote.title,fieldNote.slug+'/']] : [['GTM field notes archive',archivePath]]),
     ['Interactive sales intelligence case study', casePath],
     ['CRM sync and duplicate leads', 'gtm-engineering-crm-retries/']
   ];
@@ -300,7 +341,26 @@ ${guide.sections.map(([heading,body])=>'## '+heading+'\n\n'+body).join('\n\n')}
 ## Related work
 ${relatedLinks.map(([name,href])=>'- ['+name+']('+url(href)+')').join('\n')}`);
 }
-const paths = ['',casePath,toolPath,...guides.map(guidePath),...articles.map(item => item.slug+'/')];
+const archiveTitle='GTM field notes | Atharva Deshmukh';
+const archiveSummary='Practical notes on CRM automation, pipeline analytics, competitive intelligence and sales AI.';
+publish(archivePath,`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${metadata(archivePath,archiveTitle,archiveSummary,{'@type':'CollectionPage',name:archiveTitle,description:archiveSummary})}
+<link rel="stylesheet" href="../styles/portfolio.css"><link rel="icon" href="../assets/mark.svg">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="GTM field notes">
+</head><body><main class="pilot">
+<a href="../">← Portfolio</a>
+<h1>GTM field notes</h1>
+<p>${archiveSummary}</p>
+<p><a href="../gtm-engineer/">GTM Engineer portfolio ↗</a> · <a href="../feed.xml">RSS feed ↗</a></p>
+<div class="archive-list">${articles.map(item=>articleCard(item,'../')).join('\n')}</div>
+</main></body></html>`,
+`# GTM field notes
+
+${archiveSummary}
+
+${workLinks}`);
+const paths = ['',casePath,toolPath,archivePath,...guides.map(guidePath),...articles.map(item => item.slug+'/')];
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(path => '<url><loc>'+escape(url(path))+'</loc></url>').join('\n')}
