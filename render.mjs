@@ -143,7 +143,7 @@ Atharva Deshmukh is a GTM Analyst at Bectran with prior experience as a Forward 
 - [GTM engineering field notes](${url('gtm-engineering-crm-retries/')}). A worked example of recovering failed CRM updates without creating duplicate records.
 
 ## Where can a hiring team evaluate the work?
-- [Experience and interactive examples](${url('#experience')}). The charts illustrate methods with fictional data. They do not represent employer results.
+- [Experience and interactive examples](${url('#experience')}). Rounded figures describe platform scope.
 - [Projects and source links](${url('#projects')}).
 - [Contact Atharva about either role](mailto:${profile.email}).
 
@@ -151,7 +151,7 @@ Atharva Deshmukh is a GTM Analyst at Bectran with prior experience as a Forward 
 ${toolGroups}
 
 ## Experience
-- Bectran — Go-to-Market Analyst. Audience research, campaign design, funnel analysis and sales enablement. The portfolio charts use fictional data.
+- Bectran — Go-to-Market Analyst. Built an internal sales intelligence platform connecting pipeline reviews, call summaries, deal risk and suggested follow-ups.
 - ContextQA — Forward Deployed AI Engineer. Built a CRM for 115+ leads and reduced lead processing time by 60%.
 - CrowdDoing — Data Scientist. Built wildfire detection models using satellite imagery and sensor data.
 
@@ -159,7 +159,7 @@ ${toolGroups}
 ${profile.skills.join(', ')}.
 
 ## Projects
-- Featured project — Sales intelligence workspace. Atharva built an internal dashboard for call preparation, pipeline review and competitive research. It spans 20+ work areas with 8 quick links on one home screen. These counts describe product scope.
+- Featured project — Sales intelligence workspace. Atharva built an internal dashboard for call preparation, pipeline review and competitive research. The platform spans 20+ work areas and includes 3,000+ meeting records. Battlecards cover 90%+ of tracked competitors.
 - [Free competitor brief](${url(toolPath+'index.md')})
 - [Vizard AI](https://github.com/ad2546/data-visualization-platform)
 - [LendSafe](https://github.com/ad2546/LendSafe)

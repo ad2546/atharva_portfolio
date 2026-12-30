@@ -62,12 +62,12 @@ async function test() {
       assert(!await page.isVisible('#tip'));
       await page.click('nav a[href="#experience"]');
       await page.waitForFunction(()=>Math.abs(document.querySelector('#experience').getBoundingClientRect().top-document.querySelector('.site-bar').offsetHeight-8)<2);
-      for (const panel of ['automation', 'research-view', 'funnel']) {
+      for (const [panel, metric] of [['pipeline','20+'], ['intel','90%+'], ['deal-review','3,000+']]) {
         await page.click('[aria-controls="' + panel + '"]');
         assert.equal(await page.locator('.case-view:visible').count(), 1);
         const view = page.locator('#' + panel);
         assert(await view.isVisible());
-        assert.match(await view.innerText(), /Illustrative data/);
+        assert.equal(await view.locator('.scope-stat strong').innerText(), metric);
         const point = view.locator('[data-tip]').first();
         await point.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
         await point.click();

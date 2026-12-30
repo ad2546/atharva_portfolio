@@ -42,72 +42,53 @@
         <h3>Bectran</h3>
         <p>Go-to-Market Analyst <small>Current role</small></p>
       </div>
-      <p>I build tools for sales and marketing teams. My largest project brings pipeline reviews, call notes and competitor research into one workspace.</p>
+      <p>I built an internal sales intelligence platform that connects pipeline data with buyer conversations. Reps can see which deals need attention and why.</p>
     </div>
-    <div class="focus-switch" role="group" aria-label="Explore my work">
-      <button aria-pressed="true" aria-controls="funnel">GTM analytics</button>
-      <button aria-pressed="false" aria-controls="automation">Automation</button>
-      <button aria-pressed="false" aria-controls="research-view">Buyer research</button>
+    <div class="focus-switch" role="group" aria-label="Explore my sales intelligence platform">
+      <button aria-pressed="true" aria-controls="deal-review">Deal review</button>
+      <button aria-pressed="false" aria-controls="pipeline">Pipeline</button>
+      <button aria-pressed="false" aria-controls="intel">Battlecards</button>
     </div>
-    <div class="case-view" id="funnel">
+    <div class="case-view" id="deal-review">
       <figure class="landscape">
-        <figcaption>Qualified conversations per week</figcaption>
-        <p>Illustrative data · Fictional campaign</p>
-        <div class="trend" role="group" aria-label="Weekly qualified conversations, scale from zero to twenty">
-          <svg viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#f8d68a" stop-opacity=".42"/><stop offset="1" stop-color="#f8d68a" stop-opacity=".02"/></linearGradient></defs>
-            <path d="M0 140L100 110L200 120L300 70L400 80L500 30V200H0Z" fill="url(#wash)"/>
-            <path class="rising" pathLength="1" d="M0 140L100 110L200 120L300 70L400 80L500 30" stroke="#ffdc90" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/>
-          </svg>
-          <button style="left:0%;bottom:30%" data-tip="Week 1 · 6 qualified conversations"><b>6</b></button><span style="left:0%">W1</span>
-          <button style="left:20%;bottom:45%" data-tip="Week 2 · 9 qualified conversations"><b>9</b></button><span style="left:20%">W2</span>
-          <button style="left:40%;bottom:40%" data-tip="Week 3 · 8 qualified conversations"><b>8</b></button><span style="left:40%">W3</span>
-          <button style="left:60%;bottom:65%" data-tip="Week 4 · 13 qualified conversations"><b>13</b></button><span style="left:60%">W4</span>
-          <button style="left:80%;bottom:60%" data-tip="Week 5 · 12 qualified conversations"><b>12</b></button><span style="left:80%">W5</span>
-          <button style="left:100%;bottom:85%" data-tip="Week 6 · 17 qualified conversations"><b>17</b></button><span style="left:100%">W6</span>
-        </div>
+        <figcaption>Sales intelligence platform</figcaption>
+        <button class="scope-stat" data-tip="Meeting records available in the workspace. This counts records, not individual buyers or calls analyzed." aria-label="3,000+ meeting records. Meeting records available in the workspace. A record may exist without a transcript.">
+          <strong>3,000+</strong><span>meeting records ⓘ</span>
+        </button>
       </figure>
       <div class="reading">
-        <h4>Which replies become real conversations?</h4>
-        <p>I track how often replies turn into qualified conversations.</p>
-        <p>Week six shows 17 conversations. Did we reach more buyers, or did a larger share convert?</p>
-        <a href="gtm-analyst-funnel-audit/">Read my funnel analysis ↗</a>
+        <h4>Which deal needs attention?</h4>
+        <p>I built a deal assistant that summarizes recent conversations, flags risks and suggests a next step.</p>
+        <p>Reps can check the underlying calls before acting on a recommendation.</p>
+        <a href="#projects">Walk through a deal review ↓</a>
       </div>
     </div>
-    <div class="case-view" id="automation" hidden>
+    <div class="case-view" id="pipeline" hidden>
       <figure class="landscape">
-        <figcaption>Time per account</figcaption>
-        <p>Illustrative data · Fictional workflow</p>
-        <div class="duration">
-          <button data-tip="Manual research, record entry and review take 12 minutes per account in this example.">Manual <b>12 min</b><i></i></button>
-          <button data-tip="Automating repetitive steps leaves five minutes for human review.">With automation <b>5 min</b><i style="width:41.667%"></i></button>
-        </div>
+        <figcaption>Sales intelligence platform</figcaption>
+        <button class="scope-stat" data-tip="This counts distinct areas of the workspace, including pipeline review, meetings and research." aria-label="20+ work areas across the platform. This counts distinct areas of the workspace, including pipeline review, meetings and research.">
+          <strong>20+</strong><span>work areas across the platform ⓘ</span>
+        </button>
       </figure>
       <div class="reading">
-        <h4>What should a rep still review?</h4>
-        <p>I automate repetitive data entry and leave routing decisions open to review.</p>
-        <p>Seven minutes saved across 60 accounts gives a rep seven hours back. I also check for duplicates and routing errors.</p>
-        <a href="gtm-engineering-crm-retries/">Explore my CRM example ↗</a>
+        <h4>Where did the deal stall?</h4>
+        <p>I added filters for stage, owner and lead source so reps can narrow a review to the right opportunities.</p>
+        <p>A manager can compare close dates with recent conversations and ask what the buyer has actually committed to.</p>
+        <a href="#projects">Walk through a deal review ↓</a>
       </div>
     </div>
-    <div class="case-view" id="research-view" hidden>
+    <div class="case-view" id="intel" hidden>
       <figure class="landscape">
-        <figcaption>What buyers ask about</figcaption>
-        <p>Illustrative data · 20 fictional conversations</p>
-        <div class="questions">
-          <div class="ring" role="img" aria-label="20 conversations, 45% setup, 35% integrations, 20% pricing"><strong>20</strong></div>
-          <div>
-            <button data-tip="9 of 20 conversations focused on getting started.">Setup <b>45%</b></button>
-            <button data-tip="7 of 20 conversations focused on integrations.">Integrations <b>35%</b></button>
-            <button data-tip="4 of 20 conversations focused on cost.">Pricing <b>20%</b></button>
-          </div>
-        </div>
+        <figcaption>Sales intelligence platform</figcaption>
+        <button class="scope-stat" data-tip="Coverage is the share of tracked competitors with a battlecard. It does not measure win rate." aria-label="90%+ of tracked competitors covered. Coverage is the share of tracked competitors with a battlecard. It does not measure win rate.">
+          <strong>90%+</strong><span>of tracked competitors covered ⓘ</span>
+        </button>
       </figure>
       <div class="reading">
-        <h4>What would make the next call easier?</h4>
-        <p>I turn recurring buyer questions into competitive talking points for reps.</p>
-        <p>Nearly half the questions concern setup. I’d show what happens on day one.</p>
-        <a href="competitor-brief/">Explore the competitor brief ↗</a>
+        <h4>What changed since the last call?</h4>
+        <p>I brought competitive research and battlecards into the same workspace as deal reviews.</p>
+        <p>Reps can follow a news item to its source and check whether it changes how they answer a buyer’s question.</p>
+        <a href="#projects">Walk through a deal review ↓</a>
       </div>
     </div>
     </div>
@@ -195,16 +176,16 @@
       <article class="project featured-gtm">
         <span>Featured project · GTM engineering</span>
         <h3>Sales intelligence workspace</h3>
-        <p>Before a call, a rep needs to know what changed since the last conversation. I built an internal dashboard that brings recent calls, deals that need attention and market news together.</p>
+        <p>A buyer raises a concern on Monday. By Friday, the rep needs to remember the exact question, see who owns the follow-up and check whether a competitor’s claim holds up. Here’s how I designed the workspace around that moment.</p>
         <div class="gtm-scope">
+          <div><strong>3,000+</strong> Meeting records</div>
+          <div><strong>90%+</strong> Battlecard coverage</div>
           <div><strong>20+</strong> Work areas</div>
-          <div><strong>8</strong> Quick links</div>
-          <div><strong>1</strong> Home screen</div>
         </div>
-        <details>
-          <summary>How a rep prepares for a call</summary>
+        <details open>
+          <summary>Example deal review</summary>
           <p>Start with a deal flagged for review. Check the last conversation for an unresolved objection, then open the relevant battlecard. If a competitor has made a new claim, follow the source link before bringing it up with the buyer.</p>
-          <p>I kept the home screen focused on what needs attention today. Quick links put the deeper research within reach without crowding the daily view.</p>
+          <p>Use the assistant’s suggested next step to draft a follow-up. Check it against what the buyer actually said before sending.</p>
         </details>
       </article>
       <a class="project" href="competitor-brief/"><h3>Free competitor brief</h3><p>Explore a competitor’s website, public leadership profiles and recent updates in one sourced report.</p></a>
