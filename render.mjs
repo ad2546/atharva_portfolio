@@ -226,7 +226,11 @@ for (const item of articles) {
     if (cues.blocks[i]?.join('')!==text) throw Error('Regenerate audio with narrate.py for '+item.slug);
     return cues.blocks[i].map(sentence=>`<span data-start="${cues.starts[cue++]}">${escape(sentence)}</span>`).join('');
   });
-  const related = articles.filter(other=>other!==item && other.cover===item.cover).slice(0,2);
+  // Follow the funnel audit with notes that explain how to compare cohorts and sources.
+  const funnelFollowUps = ['funnel-cohort-windows','lead-source-taxonomy'];
+  const related = item.slug === 'gtm-analyst-funnel-audit'
+    ? funnelFollowUps.map(slug=>articles.find(other=>other.slug===slug)).filter(Boolean)
+    : articles.filter(other=>other!==item && other.cover===item.cover).slice(0,2);
   const reading = [
     ...related.map(other=>[other.title,other.slug+'/']),
     guideByCover[item.cover] || ['GTM Engineer portfolio','gtm-engineer/'],
