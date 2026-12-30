@@ -20,7 +20,7 @@ const server = createServer((req,res) => {
     res.writeHead(status,{'Content-Type':type});
     res.end(req.method==='HEAD' ? undefined : body);
   };
-  if (req.url === "/api/brief" && process.env.ENABLE_BRIEFS === "1") return handleBrief(req,res);
+  if (req.url === "/api/brief" && process.env.ENABLE_BRIEFS === "1" && files.has("/competitor-brief/index.html")) return handleBrief(req,res);
   if (req.method === "POST" && req.url === "/events") return track(req,res);
   if (!['GET','HEAD'].includes(req.method)) return send(405,'Method not allowed');
   let url;

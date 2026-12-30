@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 
 const profile = JSON.parse(readFileSync('profile.json', 'utf8'));
 const base = new URL(process.env.SITE_URL || 'https://ad2546.github.io/atharva_portfolio/');
@@ -96,15 +96,17 @@ function publish(path, html, markdown) {
   write(path+'index.html',page);
 }
 const toolPath='competitor-brief/';
-const toolTitle='Free competitor brief for sales teams | Atharva Deshmukh';
-const toolSummary='Research company pages, leadership profiles and recent public updates. Get a weekly competitor brief with sources and sales questions.';
-const tool=readFileSync('brief.html','utf8').replaceAll('{{email}}',profile.email)
-  .replace('<!-- metadata -->',metadata(toolPath,toolTitle,toolSummary,{
-    '@type':'WebApplication',name:'Free competitor brief',description:toolSummary,
-    applicationCategory:'BusinessApplication',operatingSystem:'Web',creator:person,
-    offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}
-  }));
-publish(toolPath,tool,`# Free competitor brief
+const publishCompetitorBrief = process.env.PUBLISH_COMPETITOR_BRIEF === '1';
+if (publishCompetitorBrief) {
+  const toolTitle='Free competitor brief for sales teams | Atharva Deshmukh';
+  const toolSummary='Research company pages, leadership profiles and recent public updates. Get a weekly competitor brief with sources and sales questions.';
+  const tool=readFileSync('brief.html','utf8').replaceAll('{{email}}',profile.email)
+    .replace('<!-- metadata -->',metadata(toolPath,toolTitle,toolSummary,{
+      '@type':'WebApplication',name:'Free competitor brief',description:toolSummary,
+      applicationCategory:'BusinessApplication',operatingSystem:'Web',creator:person,
+      offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}
+    }));
+  publish(toolPath,tool,`# Free competitor brief
 ${toolSummary}
 
 [Open the research tool](${url(toolPath)})
@@ -119,7 +121,11 @@ Enter your name, email, company and a competitor domain. Explicit consent is req
 - Suggested sales questions linked to evidence. Verify all claims with the original sources.
 
 [Author: Atharva Deshmukh](${base.href})
-`);
+  `);
+} else {
+  // Rebuilding into an existing dist directory must not retain the old form.
+  rmSync('dist/'+toolPath,{recursive:true,force:true});
+}
 const groups = new Map();
 for (const [,group,name] of home.matchAll(/data-group="([^"]+)".*?<span>([^<]+)/g)) {
   if (!groups.has(group)) groups.set(group,[]);
@@ -144,7 +150,6 @@ Atharva Deshmukh is a GTM Analyst at Bectran with prior experience as a Forward 
 ### GTM Engineer
 - CRM workflows. Map enrichment fields, identify duplicate records and design safe retries for failed CRM writes.
 - Sales automation. Connect public research, structured data and AI summaries with a review step before outreach.
-- [Competitor research demonstration](${url(toolPath)}). The local application uses Python, Scrapling, SQLite and Node.js. It separates dated updates from older website pages and links suggested actions to public sources.
 - [GTM engineering field notes](${url('gtm-engineering-crm-retries/')}). A worked example of recovering failed CRM updates without creating duplicate records.
 
 ## Where can a hiring team evaluate the work?
@@ -165,7 +170,6 @@ ${profile.skills.join(', ')}.
 
 ## Projects
 - Featured project — [Sales intelligence platform](${url("sales-intelligence/")}). Atharva built an internal dashboard for call preparation, pipeline review and competitive research. The platform spans 20+ work areas and includes 3,000+ meeting records. Battlecards cover 90%+ of tracked competitors.
-- [Free competitor brief](${url(toolPath+'index.md')})
 - [Vizard AI](https://github.com/ad2546/data-visualization-platform)
 - [LendSafe](https://github.com/ad2546/LendSafe)
 - [Sloppy-Stoppie](https://github.com/ad2546/sloppy-stoppie-plugin)
@@ -191,7 +195,6 @@ ${guides.map(guide=>'- ['+guide.heading+']('+url(guide.slug+'/index.md')+')').jo
 - [Sales intelligence platform case study](${url("sales-intelligence/index.md")})
 - [Profile](${url('index.md')})
 - [GTM field notes archive](${url(archivePath+'index.md')})
-- [Competitor brief](${url(toolPath+'index.md')})
 
 ## Writing
 ${workLinks}
@@ -360,7 +363,7 @@ ${metadata(archivePath,archiveTitle,archiveSummary,{'@type':'CollectionPage',nam
 ${archiveSummary}
 
 ${workLinks}`);
-const paths = ['',casePath,toolPath,archivePath,...guides.map(guidePath),...articles.map(item => item.slug+'/')];
+const paths = ['',casePath,...(publishCompetitorBrief ? [toolPath] : []),archivePath,...guides.map(guidePath),...articles.map(item => item.slug+'/')];
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(path => '<url><loc>'+escape(url(path))+'</loc></url>').join('\n')}

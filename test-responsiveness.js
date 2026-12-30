@@ -5,10 +5,6 @@ const { pathToFileURL } = require('node:url');
 async function test() {
   const browser = await chromium.launch();
   try {
-    const brief = await browser.newPage({ reducedMotion:'reduce', viewport:{width:1280,height:650} });
-    await brief.goto(pathToFileURL('dist/competitor-brief/index.html').href);
-    assert.equal(await brief.locator('nav .free-link').count(),0);
-    await brief.close();
     for (const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[667,320],[1024,768],[1440,900]]) {
       const page = await browser.newPage({ viewport: { width, height } });
       const errors = [];
@@ -36,7 +32,7 @@ async function test() {
       assert(await page.evaluate(() => Array.from(document.images).every(img => img.naturalWidth)));
       assert(await page.evaluate(() => Array.from(document.querySelectorAll('a[href^="#"]')).every(a => document.querySelector(a.hash))));
       if (process.env.PREVIEW) await page.screenshot({path: '/tmp/portfolio-' + width + '.png'});
-      assert.equal(await page.locator('.hero .free-link').getAttribute('href'),'competitor-brief/');
+      assert.equal(await page.locator('a[href="competitor-brief/"]').count(),0);
       assert(await page.isVisible('.hero a[download]'));
       await page.waitForFunction(()=>document.querySelector('video').currentTime>0,{},{timeout:5000});
       await page.click('#pause');

@@ -1,4 +1,3 @@
-if (location.hash === '#brief') location.replace('competitor-brief/');
 const machine = document.querySelector('#machine');
 const pause = document.querySelector('#pause');
 let inView = true;
