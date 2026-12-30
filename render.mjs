@@ -159,6 +159,7 @@ ${toolGroups}
 ${profile.skills.join(', ')}.
 
 ## Projects
+- Featured project — Sales intelligence workspace. Atharva built an internal dashboard for call preparation, pipeline review and competitive research. It spans 20+ work areas with 8 quick links on one home screen. These counts describe product scope.
 - [Free competitor brief](${url(toolPath+'index.md')})
 - [Vizard AI](https://github.com/ad2546/data-visualization-platform)
 - [LendSafe](https://github.com/ad2546/LendSafe)
