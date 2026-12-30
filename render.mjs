@@ -70,7 +70,7 @@ function publish(path, html, markdown) {
   const navbar = `<div class="site-bar"><header>
   <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><span class="wordmark" aria-hidden="true"><em>${initial('a','0 0 42 44')}<span class="tail">tharva&nbsp;</span></em><span class="surname">${initial('d','24 0 44 44')}<span class="tail">eshmukh</span></span></span></a>
   <button id="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
-  <nav id="main-nav" aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a class="mobile-case" href="${prefix}gtm-pilot/">GTM Pilot</a><a class="mobile-case" href="${prefix}#contact">Get in touch</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
+  <nav id="main-nav" aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a class="mobile-case" href="${prefix}sales-intelligence/">Case study</a><a class="mobile-case" href="${prefix}#contact">Get in touch</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
   <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
 </header></div>`;
   const panel=`</div>
@@ -160,7 +160,7 @@ ${toolGroups}
 ${profile.skills.join(', ')}.
 
 ## Projects
-- Featured project — [GTM Pilot](${url("gtm-pilot/")}). Atharva built an internal dashboard for call preparation, pipeline review and competitive research. The platform spans 20+ work areas and includes 3,000+ meeting records. Battlecards cover 90%+ of tracked competitors.
+- Featured project — [Sales intelligence platform](${url("sales-intelligence/")}). Atharva built an internal dashboard for call preparation, pipeline review and competitive research. The platform spans 20+ work areas and includes 3,000+ meeting records. Battlecards cover 90%+ of tracked competitors.
 - [Free competitor brief](${url(toolPath+'index.md')})
 - [Vizard AI](https://github.com/ad2546/data-visualization-platform)
 - [LendSafe](https://github.com/ad2546/LendSafe)
@@ -183,7 +183,7 @@ write('llms.txt',`# Atharva Deshmukh
 
 ## Portfolio
 - [Structured professional profile](${url('profile.json')})
-- [GTM Pilot case study](${url("gtm-pilot/index.md")})
+- [Sales intelligence platform case study](${url("sales-intelligence/index.md")})
 - [Profile](${url('index.md')})
 - [Competitor brief](${url(toolPath+'index.md')})
 
@@ -239,12 +239,12 @@ ${item.sections.map(([q,a])=>'## '+q+'\n\n'+a).join('\n\n')}
 
 [Free competitor brief](${url(toolPath)}) · [Portfolio](${base.href})`);
 }
-const casePath='gtm-pilot/';
-const headline='GTM Pilot — an interactive sales intelligence case study';
+const casePath='sales-intelligence/';
+const headline='Sales intelligence platform — interactive case study | Atharva Deshmukh';
 const overview='Explore how Atharva Deshmukh built a sales intelligence platform for pipeline review, conversation analysis and competitive research. Try two fictional demos.';
 publish(casePath,readFileSync('case.html','utf8').replace('<!-- metadata -->',metadata(casePath,headline,overview,{
   '@type':'Article',headline,description:overview,author:person
-})),`# GTM Pilot
+})),`# Sales intelligence platform
 ${overview}
 
 ## Scope
@@ -254,6 +254,12 @@ ${overview}
 [Filter a sample pipeline](${url(casePath+'#pipeline-demo')}) by stage, owner or source. Select a deal and [review the evidence](${url(casePath+'#assistant-demo')}) behind a risk summary, suggested action and follow-up. All examples are fictional and use preset responses.
 
 [Portfolio](${base.href})`);
+// Preserve previously shared links without indexing the retired address.
+mkdirSync('dist/gtm-pilot',{recursive:true});
+write('gtm-pilot/index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sales intelligence platform</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="${url(casePath)}">
+<meta http-equiv="refresh" content="0;url=../sales-intelligence/"></head>
+<body><a href="../sales-intelligence/">Open the case study</a></body></html>`);
 const paths = ['',casePath,toolPath,...articles.map(item => item.slug+'/')];
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

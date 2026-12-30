@@ -79,7 +79,7 @@ async function test() {
       if (process.env.PREVIEW) await page.screenshot({path: '/tmp/results-' + width + '.png'});
       assert.deepEqual(errors, []);
       const demo = await browser.newPage({ viewport:{width,height}, reducedMotion:'reduce' });
-      await demo.goto(pathToFileURL('dist/gtm-pilot/index.html').href);
+      await demo.goto(pathToFileURL('dist/sales-intelligence/index.html').href);
       if(await demo.getByText('Essential only').isVisible()) await demo.getByText('Essential only').click();
       assert.equal(await demo.isVisible('#menu-toggle'),width<=950);
       if(width<=950){
