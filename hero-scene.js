@@ -1,4 +1,4 @@
-const scene = document.querySelector('.hero-scene');
+const scene = document.querySelector('.pipeline-scene');
 const canvas = scene.querySelector('canvas');
 const context = canvas.getContext('2d');
 const stageButtons = [...scene.querySelectorAll('[data-scene-step]')];
@@ -12,11 +12,31 @@ const captions = [
 
 if (context) createScene();
 
+const cover = document.querySelector('#top .cover');
+const meadow = cover.querySelector('.meadow-film');
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+cover.addEventListener('pointermove',event=>{
+  if(!finePointer.matches || reducedMotion.matches ||
+     document.body.classList.contains('paused') || event.pointerType==='touch') return;
+  const bounds=cover.getBoundingClientRect();
+  meadow.style.setProperty('--meadow-x',((event.clientX-bounds.left)/bounds.width-.5)*12+'px');
+  meadow.style.setProperty('--meadow-y',((event.clientY-bounds.top)/bounds.height-.5)*12+'px');
+},{passive:true});
+cover.addEventListener('pointerleave',resetMeadow);
+new MutationObserver(()=>{
+  if(document.body.classList.contains('paused')) resetMeadow();
+}).observe(document.body,{attributes:true,attributeFilter:['class']});
+
+function resetMeadow(){
+  meadow.style.removeProperty('--meadow-x');
+  meadow.style.removeProperty('--meadow-y');
+}
+
 function createScene() {
   const stages = [-2.4, 0, 2.4];
-  const chipColors = ['#6de9bb', '#9ee9ff', '#f8d891'];
+  const chipColors = ['#b8ec9f', '#93dfc5', '#f8d891'];
   const faces = [[0, 1, 2, 3], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0], [4, 7, 6, 5]];
-  const platformColors = ['#1c5050', '#163e47', '#102c34', '#112e35', '#23515a', '#091d28'];
+  const platformColors = ['#315b42', '#244632', '#1d3a2b', '#1c362d', '#42684d', '#152b23'];
   const lanes = Array.from({ length: 3 }, (_, lane) =>
     Array.from({ length: 51 }, (_, i) => route(i / 50, lane))
   );
