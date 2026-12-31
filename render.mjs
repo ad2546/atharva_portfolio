@@ -17,18 +17,29 @@ const person = {
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Rochester Institute of Technology' },
   email: profile.email, sameAs: profile.profiles, knowsAbout: profile.skills
 };
+const webSite = {
+  '@context':'https://schema.org',
+  '@type':'WebSite',
+  '@id':url('#website'),
+  url:base.href,
+  name:profile.name,
+  alternateName:'Atharva GTM',
+  publisher:{'@id':person['@id']}
+};
+const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>`;
 function metadata(path, title, description, entity) {
   const schema = { '@context': 'https://schema.org', url: url(path), ...entity };
   return `<title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${escape(url(path))}">
 <meta property="og:type" content="${path === 'competitor-brief/' ? 'website' : path ? 'article' : 'profile'}">
+<meta property="og:site_name" content="${escape(profile.name)}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${escape(url(path))}">
 <meta property="og:image" content="${escape(entity.image || url('assets/preview.png'))}">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
+${jsonLd(schema)}${path ? '' : '\n'+jsonLd(webSite)}`;
 }
 const today = new Date().toISOString().slice(0,10);
 const articles = JSON.parse(readFileSync('posts.json','utf8'))
@@ -42,7 +53,7 @@ const articleCard = (item, prefix = '') => `<a class="project" href="${prefix}${
 const links = articles.slice(0,6).map(item=>articleCard(item)).join('\n');
 const home = readFileSync('index.html','utf8')
   .replace('<!-- metadata -->', metadata('', 'Atharva Deshmukh | GTM Analyst & GTM Engineer',
-    'Explore Atharva Deshmukh’s portfolio in GTM analytics, CRM automation and applied AI. Read practical guides on funnel analysis, data quality and sales forecasting.',
+    'Atharva Deshmukh’s official portfolio. Explore his work in GTM analysis, CRM automation and sales intelligence, plus practical guides for GTM engineers.',
     {'@type':'ProfilePage', mainEntity:person}))
   .replace('<!-- studies -->', links)
   .replaceAll('{{email}}',profile.email);
@@ -87,7 +98,10 @@ function publish(path, html, markdown) {
       <button aria-pressed="false" aria-controls="agent-view">Agent</button>
     </div>
     <script src="${prefix}mode.js"></script></body>`;
-  let page = html.replace('</head>',alt+'\n</head>')
+  const icons = `<link rel="icon" type="image/png" sizes="96x96" href="${prefix}assets/brand.png">
+<link rel="icon" type="image/png" sizes="96x96" href="${prefix}assets/brand-dark.png" media="(prefers-color-scheme: dark)">`;
+  let page = html.replace(/<link rel="icon" href="(?:\.\.\/)?assets\/mark\.svg">/,icons)
+    .replace('</head>',alt+'\n</head>')
     .replace(/<body[^>]*>/,match=>match+'<div id="human-view">'+navbar).replace('</body>',()=>panel);
   for (const [file,hash] of revisions) {
     const attr = !file.endsWith('.js') ? 'href' : 'src';
