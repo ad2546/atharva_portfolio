@@ -48,10 +48,12 @@ new ResizeObserver(() => {
 
 const tip = document.querySelector('#tip');
 let active;
+let pinned = false;
 function hide() {
   tip.hidden = true;
   active?.removeAttribute('aria-describedby');
   active = null;
+  pinned = false;
 }
 function show(target, event) {
   if (active !== target) {
@@ -73,10 +75,13 @@ for (const target of document.querySelectorAll('[data-tip]')) {
     if (e.pointerType === 'mouse') show(target, e);
   });
   target.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'mouse') hide();
+    if (e.pointerType === 'mouse' && !pinned) hide();
   });
   target.addEventListener('focus', e => show(target, e));
-  target.addEventListener('click', e => show(target, e));
+  target.addEventListener('click', e => {
+    show(target, e);
+    pinned = true;
+  });
   target.addEventListener('blur', hide);
 }
 document.addEventListener('pointerdown', e => {
@@ -85,7 +90,15 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') hide();
 });
-window.addEventListener('scroll', hide);
+window.addEventListener('scroll', () => {
+  if (!pinned || !active) {
+    hide();
+    return;
+  }
+  const rect=active.getBoundingClientRect();
+  if (!rect.height || rect.bottom <= 0 || rect.top >= innerHeight) hide();
+  else show(active,{});
+},{passive:true});
 window.addEventListener('resize', hide);
 
 const filters=document.querySelectorAll('.tool-filters button');

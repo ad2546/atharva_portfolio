@@ -61,7 +61,7 @@ const backend = process.env.BACKEND_URL || '';
 const publicKey = process.env.PUBLIC_KEY || '';
 if ((backend || publicKey) && (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(backend) ||
     !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(publicKey))) throw Error('Expected Supabase URL and publishable key');
-const revisions = new Map(['case.js','assets/mark.svg','styles/portfolio.css','mode.js','research.js','portfolio.js','listen.js'].map(file =>
+const revisions = new Map(['hero-scene.js','case.js','assets/mark.svg','styles/portfolio.css','mode.js','research.js','portfolio.js','listen.js'].map(file =>
   [file,createHash('sha256').update(readFileSync('dist/'+file)).digest('hex').slice(0,16)]));
 // Keep the same two favicon outlines visible throughout the scroll.
 const mark = readFileSync('assets/mark.svg','utf8');

@@ -15,21 +15,32 @@
 <div class="cover">
 <video class="meadow-film" muted loop playsinline preload="none" poster="assets/meadow.jpg" aria-hidden="true"></video>
 <section class="hero" aria-label="Introduction">
-  <h1>GTM <em>Analyst</em></h1>
-  <p>I build tools that help sales teams</p>
-  <div class="tasks">
-    <span>find the right accounts</span>
-    <span>make sense of buyer signals</span>
-    <span>spend less time on admin</span>
+  <div class="hero-copy">
+    <h1>GTM <em>Analyst</em></h1>
+    <p>I build sales tools that turn buyer signals into the next move.</p>
+    <div class="actions">
+      <a class="primary" href="#experience">View my work ↓</a>
+      <a class="hero-demo" href="sales-intelligence/">Try the deal demo ↗</a>
+    </div>
+    <div class="profile-links">
+      <a download href="assets/Atharva-Deshmukh-GTM.pdf">Download resume ↓</a>
+      <a href="https://www.linkedin.com/in/atharva-s-deshmukh/">LinkedIn ↗</a>
+    </div>
   </div>
-  <div class="actions">
-    <a class="primary" href="#experience">View my work ↓</a>
-  </div>
-  <div class="profile-links">
-    <a download href="assets/Atharva-Deshmukh-GTM.pdf">Download resume ↓</a>
-    <a href="https://www.linkedin.com/in/atharva-s-deshmukh/">LinkedIn ↗</a>
-  </div>
+  <figure class="hero-scene" aria-label="How buyer signals become sales actions">
+    <div class="scene-viewport">
+      <canvas aria-hidden="true"></canvas>
+      <figcaption>From signal to next step</figcaption>
+    </div>
+    <div class="scene-controls" role="group" aria-label="Explore pipeline stages">
+      <button type="button" data-scene-step="0" aria-pressed="true">Capture</button>
+      <button type="button" data-scene-step="1" aria-pressed="false">Enrich</button>
+      <button type="button" data-scene-step="2" aria-pressed="false">Act</button>
+    </div>
+    <p class="scene-detail" aria-live="polite">Collect signals from website visits, forms and sales calls.</p>
+  </figure>
 </section>
+<script src="hero-scene.js" defer></script>
 <button id="pause" aria-label="Pause motion">Ⅱ</button>
 </div>
 <main>

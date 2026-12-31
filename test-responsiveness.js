@@ -34,6 +34,9 @@ async function test() {
       if (process.env.PREVIEW) await page.screenshot({path: '/tmp/portfolio-' + width + '.png'});
       assert.equal(await page.locator('a[href="competitor-brief/"]').count(),0);
       assert(await page.isVisible('.hero a[download]'));
+      await page.getByRole('button',{name:'Enrich',exact:true}).click();
+      assert.equal(await page.locator('[data-scene-step="1"]').getAttribute('aria-pressed'),'true');
+      assert.match(await page.locator('.scene-detail').innerText(),/Match signals to an account/);
       await page.waitForFunction(()=>document.querySelector('video').currentTime>0,{},{timeout:5000});
       await page.click('#pause');
       assert(await page.evaluate(() => document.body.classList.contains('paused')));
