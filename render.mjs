@@ -83,7 +83,7 @@ function publish(path, html, markdown) {
   write(path+'index.md',markdown.trim()+'\n');
   const alt='<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">';
   const navbar = `<div class="site-bar"><header>
-  <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><img class="site-symbol" src="${prefix}assets/brand.png" alt="" width="36" height="36"><span class="wordmark" aria-hidden="true"><em>${initial('a','0 0 42 44')}<span class="tail">tharva&nbsp;</span></em><span class="surname">${initial('d','24 0 44 44')}<span class="tail">eshmukh</span></span></span></a>
+  <a class="identity" href="${prefix}#top" aria-label="Atharva Deshmukh"><span class="wordmark" aria-hidden="true"><em>${initial('a','0 0 42 44')}<span class="tail">tharva&nbsp;</span></em><span class="surname">${initial('d','24 0 44 44')}<span class="tail">eshmukh</span></span></span></a>
   <button id="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
   <nav id="main-nav" aria-label="Main"><a href="${prefix}#experience">Experience</a><a href="${prefix}#projects">Projects</a><a class="mobile-case" href="${prefix}sales-intelligence/">Case study</a><a class="mobile-case" href="${prefix}#contact">Get in touch</a><a href="${prefix}#blog">Blog</a><a href="${prefix}#about">About</a></nav>
   <a class="contact" href="${prefix}#contact">Get in touch ↗</a>
